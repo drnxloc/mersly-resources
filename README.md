@@ -37,7 +37,7 @@ The unified catalog is published at `voices/manifest.json` (raw URL: `https://ra
 | `vifasttts-vi` | ViFastTts | `vifasttts` | `vi` | ~56 MB | CC-BY-NC-4.0 | Ultra-fast Vietnamese (INT8+FP32, research only, disabled pending runner) |
 | `vifasttts-vi-original` | ViFastTts | `vifasttts` | `vi` | ~76 MB | CC-BY-NC-4.0 | Ultra-fast FP32 (research only, disabled pending runner) |
 
-Each model JSON declares both `summary` (short localized subtitle shown in app lists) and `description` (full localized text including architecture, voice count, and upstream repository URL).
+Each model JSON declares both `summary` (short localized subtitle shown in app lists) and `description` (concise localized description of the pack without repeating structured fields such as `upstream` or `license`).
 
 ## Current Dictionary Pairs
 

@@ -7,8 +7,8 @@
     "vi": "Truyền cảm & giàu cảm xúc"
   },
   "description": {
-    "en": "INT8 quantized bilingual Vietnamese/English ZeroTTS (48 kHz preset voices) tuned for expressive storytelling. Upstream: https://huggingface.co/zeroweight-ai/ZeroTTS (project: https://github.com/zeroweight-ai/ZeroTTS).",
-    "vi": "Gói giọng đọc song ngữ Việt/Anh ZeroTTS lượng tử hóa INT8 (48 kHz) giàu cảm xúc cho kể chuyện. Nguồn gốc: https://huggingface.co/zeroweight-ai/ZeroTTS (dự án: https://github.com/zeroweight-ai/ZeroTTS)."
+    "en": "Quantized 48 kHz bilingual Vietnamese/English TTS tuned for expressive storytelling.",
+    "vi": "Gói giọng đọc song ngữ Việt/Anh 48 kHz lượng tử hóa nhẹ giàu cảm xúc cho kể chuyện."
   },
   "version": "models-v1",
   "languages": [

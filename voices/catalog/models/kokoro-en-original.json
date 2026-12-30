@@ -7,8 +7,8 @@
     "vi": "Mượt mà & sắc nét"
   },
   "description": {
-    "en": "Unquantized FP32 English Kokoro-82M v1.0 ONNX pack with 8 US/UK voices and Misaki lexicons. Upstream: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX (project: https://github.com/hexgrad/kokoro).",
-    "vi": "Gói giọng đọc tiếng Anh Kokoro-82M v1.0 ONNX gốc FP32 gồm 8 giọng Mỹ/Anh và từ điển Misaki. Nguồn gốc: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX (dự án: https://github.com/hexgrad/kokoro)."
+    "en": "Original FP32 English Kokoro-82M pack with 8 US/UK voices.",
+    "vi": "Gói giọng đọc tiếng Anh Kokoro-82M bản gốc FP32 gồm 8 giọng Mỹ/Anh."
   },
   "version": "models-v6",
   "languages": [

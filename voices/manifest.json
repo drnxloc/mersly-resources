@@ -12,8 +12,8 @@
         "vi": "Nhanh & siêu nhẹ"
       },
       "description": {
-        "en": "Selective INT8+FP32 Vietnamese VITS ONNX pack with 4 generic default voices (Ngọc Huyền, Nữ dịu dàng, Nam trầm, Mạnh Dũng), bundled VietNormalizer dictionaries, and 22 optional downloadable voices. HiFi-GAN vocoder (/dec/) and duration predictor (/dp/) stay in FP32. Upstream: https://github.com/nghimestudio/nghitts and https://github.com/nghimestudio/vietnormalizer.",
-        "vi": "Gói giọng đọc tiếng Việt VITS ONNX lượng tử hóa chọn lọc INT8+FP32 gồm 4 giọng mặc định (Ngọc Huyền, Nữ dịu dàng, Nam trầm, Mạnh Dũng), từ điển VietNormalizer tích hợp sẵn và 22 giọng tùy chọn tải thêm. Bộ giải mã âm thanh (/dec/) và dự đoán thời lượng (/dp/) giữ FP32. Nguồn gốc: https://github.com/nghimestudio/nghitts và https://github.com/nghimestudio/vietnormalizer."
+        "en": "Quantized Vietnamese NghiTTS pack with 4 default voices and 19 optional downloadable voices.",
+        "vi": "Gói giọng đọc tiếng Việt NghiTTS lượng tử hóa nhẹ gồm 4 giọng mặc định và 19 giọng tùy chọn tải thêm."
       },
       "version": "models-v6",
       "languages": [
@@ -70,32 +70,6 @@
               "sha256": "bb419982d3624560eef5ee9b77b5b5e7bf935d046155ce5ec991e678fbb3f06d",
               "sourceType": "github",
               "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/duyoryx3175.onnx"
-            }
-          ]
-        },
-        {
-          "id": "tranthanh3870",
-          "name": "Trấn Thành",
-          "files": [
-            {
-              "path": "tranthanh3870.onnx",
-              "sizeBytes": 23988215,
-              "sha256": "b1058fae6b8ed00b6408e4604648863cf68575655d66739df8334825823861e5",
-              "sourceType": "github",
-              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/tranthanh3870.onnx"
-            }
-          ]
-        },
-        {
-          "id": "mytam2794",
-          "name": "Mỹ Tâm",
-          "files": [
-            {
-              "path": "mytam2794.onnx",
-              "sizeBytes": 23988215,
-              "sha256": "a83c6ff47f96dccd6616943e18bd6c89e15b1fd3d4acc5cf91ccc94951ad6bb4",
-              "sourceType": "github",
-              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/mytam2794.onnx"
             }
           ]
         },
@@ -306,19 +280,6 @@
               "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/kinhphat.onnx"
             }
           ]
-        },
-        {
-          "id": "trumpviet",
-          "name": "Trump Việt",
-          "files": [
-            {
-              "path": "trumpviet.onnx",
-              "sizeBytes": 24008869,
-              "sha256": "58a2ca7468cb8bb9d84b722b1afa45ecded3742e78c4045fa1259611e8201ed9",
-              "sourceType": "github",
-              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/trumpviet.onnx"
-            }
-          ]
         }
       ]
     },
@@ -331,8 +292,8 @@
         "vi": "Nhanh & trong trẻo"
       },
       "description": {
-        "en": "Unquantized FP32 Vietnamese VITS ONNX pack with 4 generic default voices (Ngọc Huyền, Nữ dịu dàng, Nam trầm, Mạnh Dũng), bundled VietNormalizer dictionaries, and 22 optional downloadable FP32 voices. Upstream: https://github.com/nghimestudio/nghitts and https://github.com/nghimestudio/vietnormalizer.",
-        "vi": "Gói giọng đọc tiếng Việt VITS ONNX gốc FP32 gồm 4 giọng mặc định (Ngọc Huyền, Nữ dịu dàng, Nam trầm, Mạnh Dũng), từ điển VietNormalizer tích hợp sẵn và 22 giọng tùy chọn FP32 tải thêm. Nguồn gốc: https://github.com/nghimestudio/nghitts và https://github.com/nghimestudio/vietnormalizer."
+        "en": "Original FP32 Vietnamese NghiTTS pack with 4 default voices and 19 optional downloadable voices.",
+        "vi": "Gói giọng đọc tiếng Việt NghiTTS bản gốc FP32 gồm 4 giọng mặc định và 19 giọng tùy chọn tải thêm."
       },
       "version": "models-v4",
       "languages": [
@@ -389,32 +350,6 @@
               "sha256": "0d6f6b95eee7256f18115c09ad1cbdb69acddf87761549ec1a7decd19a4eba5c",
               "sourceType": "github",
               "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-duyoryx3175.onnx"
-            }
-          ]
-        },
-        {
-          "id": "tranthanh3870",
-          "name": "Trấn Thành",
-          "files": [
-            {
-              "path": "original-tranthanh3870.onnx",
-              "sizeBytes": 63516050,
-              "sha256": "c3235ad51d99f5ce7d147ceb28db2ad2fe3500131d8ec77e804e6451ec293759",
-              "sourceType": "github",
-              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-tranthanh3870.onnx"
-            }
-          ]
-        },
-        {
-          "id": "mytam2794",
-          "name": "Mỹ Tâm",
-          "files": [
-            {
-              "path": "original-mytam2794.onnx",
-              "sizeBytes": 63516050,
-              "sha256": "9a0c576d3366aa336ab56d782e2a0db174a26f6a1629cf418d2cf059d45ff6c1",
-              "sourceType": "github",
-              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-mytam2794.onnx"
             }
           ]
         },
@@ -625,19 +560,6 @@
               "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-kinhphat.onnx"
             }
           ]
-        },
-        {
-          "id": "trumpviet",
-          "name": "Trump Việt",
-          "files": [
-            {
-              "path": "original-trumpviet.onnx",
-              "sizeBytes": 63531379,
-              "sha256": "5c10ead42416bf160257ecaa0a092b8b9af8277750b93fccdffd2e7c7ea36428",
-              "sourceType": "github",
-              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-trumpviet.onnx"
-            }
-          ]
         }
       ]
     },
@@ -650,8 +572,8 @@
         "vi": "Ấm áp & tự nhiên"
       },
       "description": {
-        "en": "Selective INT8+FP32 Vietnamese Kokoro ONNX pack with 14 preset voices. Encoder/decoder quantized to INT8 while the iSTFTNet generator (/decoder/generator/) stays FP32 for clean audio. Upstream: https://huggingface.co/contextboxai/Kokoro-Vietnamese (project: https://github.com/iamdinhthuan/Kokoro-Vietnamese).",
-        "vi": "Gói giọng đọc tiếng Việt Kokoro ONNX lượng tử hóa chọn lọc INT8+FP32 gồm 14 giọng. Bộ mã hóa/giải mã dùng INT8 trong khi bộ tạo sóng iSTFTNet (/decoder/generator/) giữ FP32 để âm thanh sạch. Nguồn gốc: https://huggingface.co/contextboxai/Kokoro-Vietnamese (dự án: https://github.com/iamdinhthuan/Kokoro-Vietnamese)."
+        "en": "Quantized Vietnamese Kokoro pack with 14 preset voices.",
+        "vi": "Gói giọng đọc tiếng Việt Kokoro lượng tử hóa nhẹ gồm 14 giọng."
       },
       "version": "models-v6",
       "languages": [
@@ -681,8 +603,8 @@
         "vi": "Ấm áp & sắc nét"
       },
       "description": {
-        "en": "Unquantized FP32 Vietnamese Kokoro ONNX pack with 14 preset voices. Upstream: https://huggingface.co/contextboxai/Kokoro-Vietnamese (project: https://github.com/iamdinhthuan/Kokoro-Vietnamese).",
-        "vi": "Gói giọng đọc tiếng Việt Kokoro ONNX gốc FP32 gồm 14 giọng. Nguồn gốc: https://huggingface.co/contextboxai/Kokoro-Vietnamese (dự án: https://github.com/iamdinhthuan/Kokoro-Vietnamese)."
+        "en": "Original FP32 Vietnamese Kokoro pack with 14 preset voices.",
+        "vi": "Gói giọng đọc tiếng Việt Kokoro bản gốc FP32 gồm 14 giọng."
       },
       "version": "models-v2",
       "languages": [
@@ -712,8 +634,8 @@
         "vi": "Nhanh & siêu nhẹ"
       },
       "description": {
-        "en": "Selective INT8+FP32 English Rhasspy Piper ONNX pack with Lessac (US) and Cori (UK) voices plus Misaki US/GB lexicons. HiFi-GAN vocoder (/dec/) and duration predictor (/dp/) stay FP32. Upstream: https://huggingface.co/rhasspy/piper-voices and https://github.com/hexgrad/misaki.",
-        "vi": "Gói giọng đọc tiếng Anh Rhasspy Piper ONNX lượng tử hóa chọn lọc INT8+FP32 gồm giọng Lessac (Mỹ) và Cori (Anh) kèm từ điển Misaki US/GB. Bộ giải mã âm thanh (/dec/) và dự đoán thời lượng (/dp/) giữ FP32. Nguồn gốc: https://huggingface.co/rhasspy/piper-voices và https://github.com/hexgrad/misaki."
+        "en": "Quantized English Piper pack with US and UK voices.",
+        "vi": "Gói giọng đọc tiếng Anh Piper lượng tử hóa nhẹ gồm giọng Mỹ và Anh."
       },
       "version": "models-v5",
       "languages": [
@@ -743,8 +665,8 @@
         "vi": "Nhanh & trong trẻo"
       },
       "description": {
-        "en": "Unquantized FP32 English Rhasspy Piper ONNX pack with Lessac (US) and Cori (UK) voices plus Misaki US/GB lexicons. Upstream: https://huggingface.co/rhasspy/piper-voices and https://github.com/hexgrad/misaki.",
-        "vi": "Gói giọng đọc tiếng Anh Rhasspy Piper ONNX gốc FP32 gồm giọng Lessac (Mỹ) và Cori (Anh) kèm từ điển Misaki US/GB. Nguồn gốc: https://huggingface.co/rhasspy/piper-voices và https://github.com/hexgrad/misaki."
+        "en": "Original FP32 English Piper pack with US and UK voices.",
+        "vi": "Gói giọng đọc tiếng Anh Piper bản gốc FP32 gồm giọng Mỹ và Anh."
       },
       "version": "models-v2",
       "languages": [
@@ -774,8 +696,8 @@
         "vi": "Mượt mà & tự nhiên"
       },
       "description": {
-        "en": "Selective INT8+FP32 English Kokoro-82M v1.0 ONNX pack with 8 US/UK voices and Misaki lexicons. iSTFTNet generator (/decoder/decoder/generator/) stays FP32. Upstream: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX (project: https://github.com/hexgrad/kokoro).",
-        "vi": "Gói giọng đọc tiếng Anh Kokoro-82M v1.0 ONNX lượng tử hóa chọn lọc INT8+FP32 gồm 8 giọng Mỹ/Anh và từ điển Misaki. Bộ tạo sóng iSTFTNet (/decoder/decoder/generator/) giữ FP32. Nguồn gốc: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX (dự án: https://github.com/hexgrad/kokoro)."
+        "en": "Quantized English Kokoro-82M pack with 8 US/UK voices.",
+        "vi": "Gói giọng đọc tiếng Anh Kokoro-82M lượng tử hóa nhẹ gồm 8 giọng Mỹ/Anh."
       },
       "version": "models-v6",
       "languages": [
@@ -805,8 +727,8 @@
         "vi": "Mượt mà & sắc nét"
       },
       "description": {
-        "en": "Unquantized FP32 English Kokoro-82M v1.0 ONNX pack with 8 US/UK voices and Misaki lexicons. Upstream: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX (project: https://github.com/hexgrad/kokoro).",
-        "vi": "Gói giọng đọc tiếng Anh Kokoro-82M v1.0 ONNX gốc FP32 gồm 8 giọng Mỹ/Anh và từ điển Misaki. Nguồn gốc: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX (dự án: https://github.com/hexgrad/kokoro)."
+        "en": "Original FP32 English Kokoro-82M pack with 8 US/UK voices.",
+        "vi": "Gói giọng đọc tiếng Anh Kokoro-82M bản gốc FP32 gồm 8 giọng Mỹ/Anh."
       },
       "version": "models-v6",
       "languages": [
@@ -836,8 +758,8 @@
         "vi": "Cân bằng & song ngữ"
       },
       "description": {
-        "en": "Selective INT8+FP32 bilingual Vietnamese/English VieNeu v3 Nano (24 kHz, 11 preset voices). text_encoder and vector_estimator are INT8 while duration_predictor and codec_decoder stay FP32. Upstream: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano (project: https://github.com/pnnbao97/VieNeu-TTS).",
-        "vi": "Gói giọng đọc song ngữ Việt/Anh VieNeu v3 Nano (24 kHz, 11 giọng) lượng tử hóa chọn lọc INT8+FP32. text_encoder và vector_estimator dùng INT8 trong khi duration_predictor và codec_decoder giữ FP32. Nguồn gốc: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano (dự án: https://github.com/pnnbao97/VieNeu-TTS)."
+        "en": "Quantized 24 kHz bilingual Vietnamese/English TTS with 11 preset voices.",
+        "vi": "Gói giọng đọc song ngữ Việt/Anh 24 kHz lượng tử hóa nhẹ gồm 11 giọng."
       },
       "version": "models-v6",
       "languages": [
@@ -868,8 +790,8 @@
         "vi": "Sắc nét & song ngữ"
       },
       "description": {
-        "en": "Unquantized FP32 bilingual Vietnamese/English VieNeu v3 Nano (24 kHz, 11 preset voices). Upstream: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano (project: https://github.com/pnnbao97/VieNeu-TTS).",
-        "vi": "Gói giọng đọc song ngữ Việt/Anh VieNeu v3 Nano gốc FP32 (24 kHz, 11 giọng). Nguồn gốc: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano (dự án: https://github.com/pnnbao97/VieNeu-TTS)."
+        "en": "Original FP32 24 kHz bilingual Vietnamese/English TTS with 11 preset voices.",
+        "vi": "Gói giọng đọc song ngữ Việt/Anh 24 kHz bản gốc FP32 gồm 11 giọng."
       },
       "version": "models-v1",
       "languages": [
@@ -900,8 +822,8 @@
         "vi": "Chân thực & sống động"
       },
       "description": {
-        "en": "Bilingual Vietnamese/English VieNeu v3 Turbo (48 kHz preset voices) with high expressiveness. Upstream: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo (project: https://github.com/pnnbao97/VieNeu-TTS).",
-        "vi": "Gói giọng đọc song ngữ Việt/Anh VieNeu v3 Turbo (48 kHz) với độ chân thực và biểu cảm cao. Nguồn gốc: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo (dự án: https://github.com/pnnbao97/VieNeu-TTS)."
+        "en": "48 kHz bilingual Vietnamese/English TTS with rich expressiveness.",
+        "vi": "Gói giọng đọc song ngữ Việt/Anh 48 kHz có độ chân thực và biểu cảm cao."
       },
       "version": "models-v1",
       "languages": [
@@ -932,8 +854,8 @@
         "vi": "Truyền cảm & giàu cảm xúc"
       },
       "description": {
-        "en": "INT8 quantized bilingual Vietnamese/English ZeroTTS (48 kHz preset voices) tuned for expressive storytelling. Upstream: https://huggingface.co/zeroweight-ai/ZeroTTS (project: https://github.com/zeroweight-ai/ZeroTTS).",
-        "vi": "Gói giọng đọc song ngữ Việt/Anh ZeroTTS lượng tử hóa INT8 (48 kHz) giàu cảm xúc cho kể chuyện. Nguồn gốc: https://huggingface.co/zeroweight-ai/ZeroTTS (dự án: https://github.com/zeroweight-ai/ZeroTTS)."
+        "en": "Quantized 48 kHz bilingual Vietnamese/English TTS tuned for expressive storytelling.",
+        "vi": "Gói giọng đọc song ngữ Việt/Anh 48 kHz lượng tử hóa nhẹ giàu cảm xúc cho kể chuyện."
       },
       "version": "models-v1",
       "languages": [
@@ -964,8 +886,8 @@
         "vi": "Truyền cảm chuẩn phòng thu"
       },
       "description": {
-        "en": "Unquantized FP32 bilingual Vietnamese/English ZeroTTS (48 kHz preset voices) for maximum storytelling fidelity. Upstream: https://huggingface.co/zeroweight-ai/ZeroTTS (project: https://github.com/zeroweight-ai/ZeroTTS).",
-        "vi": "Gói giọng đọc song ngữ Việt/Anh ZeroTTS gốc FP32 (48 kHz) chuẩn phòng thu cho kể chuyện. Nguồn gốc: https://huggingface.co/zeroweight-ai/ZeroTTS (dự án: https://github.com/zeroweight-ai/ZeroTTS)."
+        "en": "Original FP32 48 kHz bilingual Vietnamese/English TTS for studio-grade storytelling.",
+        "vi": "Gói giọng đọc song ngữ Việt/Anh 48 kHz bản gốc FP32 chuẩn phòng thu cho kể chuyện."
       },
       "version": "models-v2",
       "languages": [
@@ -996,8 +918,8 @@
         "vi": "Song ngữ mượt & nhẹ"
       },
       "description": {
-        "en": "Selective INT8+FP32 Vietnamese-first 44.1 kHz flow-matching TTS with English code-switching (Supertonic 3 architecture trained from scratch) and 10 voices: Bảo Kim, Gia Bảo, Hoàng Nam, Hữu Đạt, Khánh Vy, Ngọc Huyền, Phương Linh, Quang Huy, Quỳnh Như, Thanh Phong. duration_predictor.onnx and vocoder.onnx stay in FP32. Upstream: https://huggingface.co/dogenthq/KorvaTTS and https://github.com/dogenthq/KorvaTTS.",
-        "vi": "Gói giọng đọc tiếng Việt 44.1 kHz (kiến trúc Supertonic 3 flow-matching tự huấn luyện) lượng tử hóa chọn lọc INT8+FP32, đọc tự nhiên từ tiếng Anh xen kẽ, gồm 10 giọng: Bảo Kim, Gia Bảo, Hoàng Nam, Hữu Đạt, Khánh Vy, Ngọc Huyền, Phương Linh, Quang Huy, Quỳnh Như, Thanh Phong. duration_predictor.onnx và vocoder.onnx giữ FP32. Nguồn gốc: https://huggingface.co/dogenthq/KorvaTTS và https://github.com/dogenthq/KorvaTTS."
+        "en": "Quantized 44.1 kHz Vietnamese-first TTS with natural English code-switching and 10 preset voices.",
+        "vi": "Gói giọng đọc tiếng Việt 44.1 kHz lượng tử hóa nhẹ, đọc tự nhiên từ tiếng Anh xen kẽ, gồm 10 giọng."
       },
       "version": "models-v7",
       "languages": [
@@ -1028,8 +950,8 @@
         "vi": "Song ngữ mượt & sắc nét"
       },
       "description": {
-        "en": "Unquantized FP32 Vietnamese-first 44.1 kHz flow-matching TTS with English code-switching (Supertonic 3 architecture trained from scratch) and 10 voices: Bảo Kim, Gia Bảo, Hoàng Nam, Hữu Đạt, Khánh Vy, Ngọc Huyền, Phương Linh, Quang Huy, Quỳnh Như, Thanh Phong. Upstream: https://huggingface.co/dogenthq/KorvaTTS and https://github.com/dogenthq/KorvaTTS.",
-        "vi": "Gói giọng đọc tiếng Việt 44.1 kHz gốc FP32 (kiến trúc Supertonic 3 flow-matching tự huấn luyện), đọc tự nhiên từ tiếng Anh xen kẽ, gồm 10 giọng: Bảo Kim, Gia Bảo, Hoàng Nam, Hữu Đạt, Khánh Vy, Ngọc Huyền, Phương Linh, Quang Huy, Quỳnh Như, Thanh Phong. Nguồn gốc: https://huggingface.co/dogenthq/KorvaTTS và https://github.com/dogenthq/KorvaTTS."
+        "en": "Original FP32 44.1 kHz Vietnamese-first TTS with natural English code-switching and 10 preset voices.",
+        "vi": "Gói giọng đọc tiếng Việt 44.1 kHz bản gốc FP32, đọc tự nhiên từ tiếng Anh xen kẽ, gồm 10 giọng."
       },
       "version": "models-v7",
       "languages": [
@@ -1060,8 +982,8 @@
         "vi": "31 ngôn ngữ & nhanh"
       },
       "description": {
-        "en": "Selective INT8+FP32 multilingual 44.1 kHz flow-matching ONNX TTS supporting 31 languages with 10 preset voice styles (F1-F5, M1-M5). duration_predictor.onnx and vocoder.onnx stay in FP32. Licensed under OpenRAIL-M. Upstream: https://huggingface.co/supertone-oss-archive/supertonic-3 and https://github.com/supertone-oss-archive/supertonic.",
-        "vi": "Gói giọng đọc đa ngôn ngữ 44.1 kHz Supertonic 3 lượng tử hóa chọn lọc INT8+FP32, hỗ trợ 31 ngôn ngữ với 10 phong cách giọng (F1-F5, M1-M5). duration_predictor.onnx và vocoder.onnx giữ FP32. Giấy phép OpenRAIL-M. Nguồn gốc: https://huggingface.co/supertone-oss-archive/supertonic-3 và https://github.com/supertone-oss-archive/supertonic."
+        "en": "Quantized 44.1 kHz multilingual TTS supporting 31 languages with 10 voice styles.",
+        "vi": "Gói giọng đọc đa ngôn ngữ 44.1 kHz lượng tử hóa nhẹ, hỗ trợ 31 ngôn ngữ với 10 phong cách giọng."
       },
       "version": "models-v7",
       "languages": [
@@ -1121,8 +1043,8 @@
         "vi": "31 ngôn ngữ & sắc nét"
       },
       "description": {
-        "en": "Unquantized FP32 multilingual 44.1 kHz flow-matching ONNX TTS supporting 31 languages with 10 preset voice styles (F1-F5, M1-M5). Licensed under OpenRAIL-M. Upstream: https://huggingface.co/supertone-oss-archive/supertonic-3 and https://github.com/supertone-oss-archive/supertonic.",
-        "vi": "Gói giọng đọc đa ngôn ngữ 44.1 kHz gốc FP32 Supertonic 3, hỗ trợ 31 ngôn ngữ với 10 phong cách giọng (F1-F5, M1-M5). Giấy phép OpenRAIL-M. Nguồn gốc: https://huggingface.co/supertone-oss-archive/supertonic-3 và https://github.com/supertone-oss-archive/supertonic."
+        "en": "Original FP32 44.1 kHz multilingual TTS supporting 31 languages with 10 voice styles.",
+        "vi": "Gói giọng đọc đa ngôn ngữ 44.1 kHz bản gốc FP32, hỗ trợ 31 ngôn ngữ với 10 phong cách giọng."
       },
       "version": "models-v7",
       "languages": [
@@ -1182,8 +1104,8 @@
         "vi": "Siêu nhanh (nghiên cứu)"
       },
       "description": {
-        "en": "Selective INT8+FP32 Vietnamese 24 kHz TTS (6.1M syllable-ID acoustic model + 13.5M Vocos ONNX vocoder). acoustic.onnx is quantized to INT8 while preserving ONNX metadata and vocoder.onnx stays in FP32. Non-commercial / research only under CC-BY-NC-4.0 due to the pnnbao-ump/ngochuyen_voice dataset. Upstream: https://huggingface.co/dvchd/vifasttts-ngochuyen-small and https://github.com/vifast-oss/ViFastTts.",
-        "vi": "Gói giọng đọc tiếng Việt 24 kHz ViFastTts lượng tử hóa chọn lọc INT8+FP32 (acoustic 6.1M + Vocos vocoder 13.5M). acoustic.onnx dùng INT8 (giữ nguyên metadata ONNX) và vocoder.onnx giữ FP32. Chỉ dùng cho nghiên cứu / phi thương mại theo giấy phép CC-BY-NC-4.0 (dataset pnnbao-ump/ngochuyen_voice). Nguồn gốc: https://huggingface.co/dvchd/vifasttts-ngochuyen-small và https://github.com/vifast-oss/ViFastTts."
+        "en": "Quantized ultra-fast 24 kHz Vietnamese TTS (non-commercial / research use only).",
+        "vi": "Gói giọng đọc tiếng Việt 24 kHz siêu nhanh lượng tử hóa nhẹ (chỉ dùng cho nghiên cứu / phi thương mại)."
       },
       "version": "models-v7",
       "languages": [
@@ -1213,8 +1135,8 @@
         "vi": "Siêu nhanh FP32 (nghiên cứu)"
       },
       "description": {
-        "en": "Unquantized FP32 Vietnamese 24 kHz TTS (6.1M syllable-ID acoustic model + 13.5M Vocos ONNX vocoder). Non-commercial / research only under CC-BY-NC-4.0 due to the pnnbao-ump/ngochuyen_voice dataset. Upstream: https://huggingface.co/dvchd/vifasttts-ngochuyen-small and https://github.com/vifast-oss/ViFastTts.",
-        "vi": "Gói giọng đọc tiếng Việt 24 kHz gốc FP32 ViFastTts (acoustic 6.1M + Vocos vocoder 13.5M). Chỉ dùng cho nghiên cứu / phi thương mại theo giấy phép CC-BY-NC-4.0 (dataset pnnbao-ump/ngochuyen_voice). Nguồn gốc: https://huggingface.co/dvchd/vifasttts-ngochuyen-small và https://github.com/vifast-oss/ViFastTts."
+        "en": "Original FP32 ultra-fast 24 kHz Vietnamese TTS (non-commercial / research use only).",
+        "vi": "Gói giọng đọc tiếng Việt 24 kHz siêu nhanh bản gốc FP32 (chỉ dùng cho nghiên cứu / phi thương mại)."
       },
       "version": "models-v7",
       "languages": [

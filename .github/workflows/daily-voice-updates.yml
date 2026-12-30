@@ -1,0 +1,98 @@
+name: Daily Voice Catalog Updates
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-voice-updates
+  cancel-in-progress: false
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+jobs:
+  daily-update:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Build Mersly.VoiceBuilder
+        run: dotnet build voices/src/Mersly.VoiceBuilder --configuration Release
+
+      - name: Check curated upstream updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          dotnet run --configuration Release --no-build --project voices/src/Mersly.VoiceBuilder -- check-updates \
+            --write-snapshot \
+            --summary-file /tmp/upstream-updates.md
+
+      - name: Validate catalog
+        run: |
+          dotnet run --configuration Release --no-build --project voices/src/Mersly.VoiceBuilder -- validate \
+            --check-sync \
+            --summary-file /tmp/validate-summary.md
+
+      - name: Publish job summary
+        shell: bash
+        run: |
+          for f in /tmp/upstream-updates.md /tmp/validate-summary.md; do
+            if [ -f "$f" ]; then
+              cat "$f" >> "$GITHUB_STEP_SUMMARY"
+              echo "" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+
+      - name: Open or update PR if changes detected
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          CHANGED="$(git status --porcelain voices/catalog/upstream-snapshot.json)"
+          if [ -z "$CHANGED" ]; then
+            echo "No voice catalog updates detected."
+            exit 0
+          fi
+
+          BODY_FILE=/tmp/daily-voice-pr-body.md
+          {
+            echo "Automated daily voice upstream check from GitHub Actions run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}."
+            echo ""
+            if [ -f /tmp/upstream-updates.md ]; then
+              cat /tmp/upstream-updates.md
+              echo ""
+            fi
+          } > "$BODY_FILE"
+
+          BRANCH="chore/daily-voice-updates"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add voices/catalog/upstream-snapshot.json
+          git commit -m "chore(voices): update upstream snapshot"
+          git push -f origin "$BRANCH"
+
+          EXISTING_PR="$(gh pr list --base main --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --body-file "$BODY_FILE"
+            echo "Updated existing PR #${EXISTING_PR}."
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(voices): update upstream snapshot" \
+              --body-file "$BODY_FILE"
+          fi

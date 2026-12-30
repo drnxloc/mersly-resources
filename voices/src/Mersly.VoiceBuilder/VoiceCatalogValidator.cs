@@ -495,7 +495,7 @@ internal static partial class VoiceCatalogValidator
                     (f.Archive == true) || f.Path.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)));
             }
 
-            foreach (var opt in model.OptionalVoices ?? [])
+            foreach (var opt in (model.OptionalVoices ?? []).Where(o => o.Enabled != false))
             {
                 foreach (var f in opt.Files)
                 {

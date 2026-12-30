@@ -7,8 +7,8 @@
     "vi": "Nhanh & siêu nhẹ"
   },
   "description": {
-    "en": "Selective INT8+FP32 English Rhasspy Piper ONNX pack with Lessac (US) and Cori (UK) voices plus Misaki US/GB lexicons. HiFi-GAN vocoder (/dec/) and duration predictor (/dp/) stay FP32. Upstream: https://huggingface.co/rhasspy/piper-voices and https://github.com/hexgrad/misaki.",
-    "vi": "Gói giọng đọc tiếng Anh Rhasspy Piper ONNX lượng tử hóa chọn lọc INT8+FP32 gồm giọng Lessac (Mỹ) và Cori (Anh) kèm từ điển Misaki US/GB. Bộ giải mã âm thanh (/dec/) và dự đoán thời lượng (/dp/) giữ FP32. Nguồn gốc: https://huggingface.co/rhasspy/piper-voices và https://github.com/hexgrad/misaki."
+    "en": "Quantized English Piper pack with US and UK voices.",
+    "vi": "Gói giọng đọc tiếng Anh Piper lượng tử hóa nhẹ gồm giọng Mỹ và Anh."
   },
   "version": "models-v5",
   "languages": [

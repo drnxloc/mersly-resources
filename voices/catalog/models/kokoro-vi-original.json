@@ -7,8 +7,8 @@
     "vi": "Ấm áp & sắc nét"
   },
   "description": {
-    "en": "Unquantized FP32 Vietnamese Kokoro ONNX pack with 14 preset voices. Upstream: https://huggingface.co/contextboxai/Kokoro-Vietnamese (project: https://github.com/iamdinhthuan/Kokoro-Vietnamese).",
-    "vi": "Gói giọng đọc tiếng Việt Kokoro ONNX gốc FP32 gồm 14 giọng. Nguồn gốc: https://huggingface.co/contextboxai/Kokoro-Vietnamese (dự án: https://github.com/iamdinhthuan/Kokoro-Vietnamese)."
+    "en": "Original FP32 Vietnamese Kokoro pack with 14 preset voices.",
+    "vi": "Gói giọng đọc tiếng Việt Kokoro bản gốc FP32 gồm 14 giọng."
   },
   "version": "models-v2",
   "languages": [

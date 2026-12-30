@@ -7,8 +7,8 @@
     "vi": "31 ngôn ngữ & nhanh"
   },
   "description": {
-    "en": "Selective INT8+FP32 multilingual 44.1 kHz flow-matching ONNX TTS supporting 31 languages with 10 preset voice styles (F1-F5, M1-M5). duration_predictor.onnx and vocoder.onnx stay in FP32. Licensed under OpenRAIL-M. Upstream: https://huggingface.co/supertone-oss-archive/supertonic-3 and https://github.com/supertone-oss-archive/supertonic.",
-    "vi": "Gói giọng đọc đa ngôn ngữ 44.1 kHz Supertonic 3 lượng tử hóa chọn lọc INT8+FP32, hỗ trợ 31 ngôn ngữ với 10 phong cách giọng (F1-F5, M1-M5). duration_predictor.onnx và vocoder.onnx giữ FP32. Giấy phép OpenRAIL-M. Nguồn gốc: https://huggingface.co/supertone-oss-archive/supertonic-3 và https://github.com/supertone-oss-archive/supertonic."
+    "en": "Quantized 44.1 kHz multilingual TTS supporting 31 languages with 10 voice styles.",
+    "vi": "Gói giọng đọc đa ngôn ngữ 44.1 kHz lượng tử hóa nhẹ, hỗ trợ 31 ngôn ngữ với 10 phong cách giọng."
   },
   "version": "models-v7",
   "languages": [

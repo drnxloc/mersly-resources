@@ -232,7 +232,7 @@ internal static class GenericVoiceBuilder
 
                 foreach (var opt in sourceModel.OptionalVoices ?? [])
                 {
-                    if (opt.Files.Count == 0)
+                    if (opt.Enabled == false || opt.Files.Count == 0)
                         continue;
                     var srcFile = opt.Files[0];
                     var srcUrl = VoiceCatalogValidator.ResolveFileUrl(sourceModel, srcFile, opt.Version);

@@ -7,8 +7,8 @@
     "vi": "Nhanh & trong trẻo"
   },
   "description": {
-    "en": "Unquantized FP32 Vietnamese VITS ONNX pack with 4 generic default voices (Ngọc Huyền, Nữ dịu dàng, Nam trầm, Mạnh Dũng), bundled VietNormalizer dictionaries, and 22 optional downloadable FP32 voices. Upstream: https://github.com/nghimestudio/nghitts and https://github.com/nghimestudio/vietnormalizer.",
-    "vi": "Gói giọng đọc tiếng Việt VITS ONNX gốc FP32 gồm 4 giọng mặc định (Ngọc Huyền, Nữ dịu dàng, Nam trầm, Mạnh Dũng), từ điển VietNormalizer tích hợp sẵn và 22 giọng tùy chọn FP32 tải thêm. Nguồn gốc: https://github.com/nghimestudio/nghitts và https://github.com/nghimestudio/vietnormalizer."
+    "en": "Original FP32 Vietnamese NghiTTS pack with 4 default voices and 19 optional downloadable voices.",
+    "vi": "Gói giọng đọc tiếng Việt NghiTTS bản gốc FP32 gồm 4 giọng mặc định và 19 giọng tùy chọn tải thêm."
   },
   "version": "models-v4",
   "languages": [
@@ -71,6 +71,7 @@
     {
       "id": "tranthanh3870",
       "name": "Trấn Thành",
+      "enabled": false,
       "files": [
         {
           "path": "original-tranthanh3870.onnx",
@@ -84,6 +85,7 @@
     {
       "id": "mytam2794",
       "name": "Mỹ Tâm",
+      "enabled": false,
       "files": [
         {
           "path": "original-mytam2794.onnx",
@@ -305,6 +307,7 @@
     {
       "id": "trumpviet",
       "name": "Trump Việt",
+      "enabled": false,
       "files": [
         {
           "path": "original-trumpviet.onnx",

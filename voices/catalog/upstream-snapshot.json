@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "upstreams": [
+    {
+      "sourceType": "github",
+      "repository": "nghimestudio/nghitts",
+      "branch": "main",
+      "latestRevision": "46d160da32041f7e176607203b958069265df7da",
+      "hasUpdate": false,
+      "liveVoices": [
+        "adam",
+        "Ban Mai",
+        "Chiếu Thành",
+        "Duy Onyx (mới)",
+        "Duy Oryx",
+        "Lạc Phi",
+        "Mai Phương",
+        "Minh Khang",
+        "Minh Quang",
+        "Mạnh Dũng",
+        "Mỹ Tâm",
+        "Mỹ Tâm Real",
+        "Ngọc Huyền (mới)",
+        "Ngọc Ngạn",
+        "Phương Trang",
+        "Thanh Phương Viettel",
+        "Thiện Tâm",
+        "Trấn Thành",
+        "Tài An",
+        "Việt Thảo"
+      ],
+      "affectedModels": [
+        "piper-vi",
+        "piper-vi-original"
+      ]
+    },
+    {
+      "sourceType": "huggingface",
+      "repository": "contextboxai/Kokoro-Vietnamese",
+      "branch": "main",
+      "latestRevision": "9f210d622209fcc216fe2ac6159fed2ff381cb8a",
+      "hasUpdate": false,
+      "affectedModels": [
+        "kokoro-vi",
+        "kokoro-vi-original"
+      ]
+    },
+    {
+      "sourceType": "huggingface",
+      "repository": "dogenthq/KorvaTTS",
+      "branch": "main",
+      "latestRevision": "e5c8c218e93c1d8daa53bfe0e62b8fbc5a5e991d",
+      "pinnedRevision": "e5c8c218e93c1d8daa53bfe0e62b8fbc5a5e991d",
+      "hasUpdate": false,
+      "affectedModels": [
+        "korva-vi",
+        "korva-vi-original"
+      ]
+    },
+    {
+      "sourceType": "huggingface",
+      "repository": "dvchd/vifasttts-ngochuyen-small",
+      "branch": "main",
+      "latestRevision": "f596bd4d139471463d1eb9c85d73307fe0e864d4",
+      "pinnedRevision": "f596bd4d139471463d1eb9c85d73307fe0e864d4",
+      "hasUpdate": false,
+      "affectedModels": [
+        "vifasttts-vi",
+        "vifasttts-vi-original"
+      ]
+    },
+    {
+      "sourceType": "huggingface",
+      "repository": "onnx-community/Kokoro-82M-v1.0-ONNX",
+      "branch": "main",
+      "latestRevision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+      "pinnedRevision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+      "hasUpdate": false,
+      "affectedModels": [
+        "kokoro-en",
+        "kokoro-en-original"
+      ]
+    },
+    {
+      "sourceType": "huggingface",
+      "repository": "pnnbao-ump/VieNeu-TTS-v3-Nano",
+      "branch": "main",
+      "latestRevision": "58743fbdfbc6675cfdbe7b6f6d75489660cb16d9",
+      "pinnedRevision": "aba295eb96a6fa6003ebe417cc1f2802a7adc1dc",
+      "hasUpdate": true,
+      "affectedModels": [
+        "vieneu-nano",
+        "vieneu-nano-original"
+      ]
+    },
+    {
+      "sourceType": "huggingface",
+      "repository": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "branch": "main",
+      "latestRevision": "b5daee790bf7f94da74232259b4d8388dd2b80a7",
+      "hasUpdate": false,
+      "affectedModels": [
+        "vieneu-turbo"
+      ]
+    },
+    {
+      "sourceType": "huggingface",
+      "repository": "rhasspy/piper-voices",
+      "branch": "main",
+      "latestRevision": "b35e8d70c72a6e090b48d2886a80bce91d8a9593",
+      "pinnedRevision": "3aa81dc90fa03bbac332095ba85e1f705d495d13",
+      "hasUpdate": true,
+      "affectedModels": [
+        "piper-en",
+        "piper-en-original"
+      ]
+    },
+    {
+      "sourceType": "huggingface",
+      "repository": "supertone-oss-archive/supertonic-3",
+      "branch": "main",
+      "latestRevision": "aafc6e32416a594460b32413efc49d7fe4ce6d46",
+      "pinnedRevision": "aafc6e32416a594460b32413efc49d7fe4ce6d46",
+      "hasUpdate": false,
+      "affectedModels": [
+        "supertonic-3",
+        "supertonic-3-original"
+      ]
+    },
+    {
+      "sourceType": "huggingface",
+      "repository": "zeroweight-ai/ZeroTTS",
+      "branch": "main",
+      "latestRevision": "674a143179bd19f358328d205286a33c21c5723d",
+      "pinnedRevision": "18d6681518a4becaed3c125ceb3c7db59905fe86",
+      "hasUpdate": true,
+      "affectedModels": [
+        "zerotts",
+        "zerotts-original"
+      ]
+    }
+  ]
+}

@@ -7,8 +7,8 @@
     "vi": "Mượt mà & tự nhiên"
   },
   "description": {
-    "en": "Selective INT8+FP32 English Kokoro-82M v1.0 ONNX pack with 8 US/UK voices and Misaki lexicons. iSTFTNet generator (/decoder/decoder/generator/) stays FP32. Upstream: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX (project: https://github.com/hexgrad/kokoro).",
-    "vi": "Gói giọng đọc tiếng Anh Kokoro-82M v1.0 ONNX lượng tử hóa chọn lọc INT8+FP32 gồm 8 giọng Mỹ/Anh và từ điển Misaki. Bộ tạo sóng iSTFTNet (/decoder/decoder/generator/) giữ FP32. Nguồn gốc: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX (dự án: https://github.com/hexgrad/kokoro)."
+    "en": "Quantized English Kokoro-82M pack with 8 US/UK voices.",
+    "vi": "Gói giọng đọc tiếng Anh Kokoro-82M lượng tử hóa nhẹ gồm 8 giọng Mỹ/Anh."
   },
   "version": "models-v6",
   "languages": [

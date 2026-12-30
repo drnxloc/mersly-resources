@@ -7,8 +7,8 @@
     "vi": "Song ngữ mượt & nhẹ"
   },
   "description": {
-    "en": "Selective INT8+FP32 Vietnamese-first 44.1 kHz flow-matching TTS with English code-switching (Supertonic 3 architecture trained from scratch) and 10 voices: Bảo Kim, Gia Bảo, Hoàng Nam, Hữu Đạt, Khánh Vy, Ngọc Huyền, Phương Linh, Quang Huy, Quỳnh Như, Thanh Phong. duration_predictor.onnx and vocoder.onnx stay in FP32. Upstream: https://huggingface.co/dogenthq/KorvaTTS and https://github.com/dogenthq/KorvaTTS.",
-    "vi": "Gói giọng đọc tiếng Việt 44.1 kHz (kiến trúc Supertonic 3 flow-matching tự huấn luyện) lượng tử hóa chọn lọc INT8+FP32, đọc tự nhiên từ tiếng Anh xen kẽ, gồm 10 giọng: Bảo Kim, Gia Bảo, Hoàng Nam, Hữu Đạt, Khánh Vy, Ngọc Huyền, Phương Linh, Quang Huy, Quỳnh Như, Thanh Phong. duration_predictor.onnx và vocoder.onnx giữ FP32. Nguồn gốc: https://huggingface.co/dogenthq/KorvaTTS và https://github.com/dogenthq/KorvaTTS."
+    "en": "Quantized 44.1 kHz Vietnamese-first TTS with natural English code-switching and 10 preset voices.",
+    "vi": "Gói giọng đọc tiếng Việt 44.1 kHz lượng tử hóa nhẹ, đọc tự nhiên từ tiếng Anh xen kẽ, gồm 10 giọng."
   },
   "version": "models-v7",
   "languages": [

@@ -7,8 +7,8 @@
     "vi": "Sắc nét & song ngữ"
   },
   "description": {
-    "en": "Unquantized FP32 bilingual Vietnamese/English VieNeu v3 Nano (24 kHz, 11 preset voices). Upstream: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano (project: https://github.com/pnnbao97/VieNeu-TTS).",
-    "vi": "Gói giọng đọc song ngữ Việt/Anh VieNeu v3 Nano gốc FP32 (24 kHz, 11 giọng). Nguồn gốc: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano (dự án: https://github.com/pnnbao97/VieNeu-TTS)."
+    "en": "Original FP32 24 kHz bilingual Vietnamese/English TTS with 11 preset voices.",
+    "vi": "Gói giọng đọc song ngữ Việt/Anh 24 kHz bản gốc FP32 gồm 11 giọng."
   },
   "version": "models-v1",
   "languages": [

@@ -14,7 +14,7 @@ Adding a new model in a supported family requires **zero code changes** (no C# o
    - `family`: one of `piper`, `kokoro`, `piper-en`, `kokoro-en`, `vieneu`, `vieneu-turbo`, `zerotts`, `supertonic`, `vifasttts`.
    - `name`: display name shown in clients (for example `NghiTTS`, `Piper TTS`, `Kokoro TTS`).
    - `summary`: short localized map shown in the app engine list (`<= 200` chars per locale).
-   - `description`: full localized map (`<= 1000` chars per locale) describing architecture, voices, and upstream origin URLs.
+   - `description`: concise localized map (`<= 1000` chars per locale) describing the pack without repeating structured fields such as `upstream` or `license`.
    - `upstream`: required object identifying the original GitHub or Hugging Face repository (`sourceType`, `repository`, `revision`, `url`, optional `projectUrl`). Stripped from compiled `voices/manifest.json`.
    - `build` (optional): declarative build recipe executed by `Mersly.VoiceBuilder` (`outputArchive`, `baseArchive`, `assets`, `csvMerges`, `splitVoices`, `quantize`, `optionalSourcesFromModel`). Stripped from compiled `voices/manifest.json`.
    - `files`: non-empty list with safe relative `path`, exact `sizeBytes`, lowercase 64-char hex `sha256`, and `https://` URL (no credentials).

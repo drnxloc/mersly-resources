@@ -82,7 +82,10 @@ internal static class ManifestCompiler
             BaseUrl: m.BaseUrl,
             Enabled: m.Enabled,
             Files: m.Files,
-            OptionalVoices: m.OptionalVoices)).ToArray();
+            OptionalVoices: m.OptionalVoices?
+                .Where(opt => opt.Enabled != false)
+                .Select(opt => opt with { Enabled = null })
+                .ToArray())).ToArray();
 
         return new CompiledManifest(
             config.SchemaVersion,

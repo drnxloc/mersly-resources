@@ -7,8 +7,8 @@
     "vi": "Siêu nhanh (nghiên cứu)"
   },
   "description": {
-    "en": "Selective INT8+FP32 Vietnamese 24 kHz TTS (6.1M syllable-ID acoustic model + 13.5M Vocos ONNX vocoder). acoustic.onnx is quantized to INT8 while preserving ONNX metadata and vocoder.onnx stays in FP32. Non-commercial / research only under CC-BY-NC-4.0 due to the pnnbao-ump/ngochuyen_voice dataset. Upstream: https://huggingface.co/dvchd/vifasttts-ngochuyen-small and https://github.com/vifast-oss/ViFastTts.",
-    "vi": "Gói giọng đọc tiếng Việt 24 kHz ViFastTts lượng tử hóa chọn lọc INT8+FP32 (acoustic 6.1M + Vocos vocoder 13.5M). acoustic.onnx dùng INT8 (giữ nguyên metadata ONNX) và vocoder.onnx giữ FP32. Chỉ dùng cho nghiên cứu / phi thương mại theo giấy phép CC-BY-NC-4.0 (dataset pnnbao-ump/ngochuyen_voice). Nguồn gốc: https://huggingface.co/dvchd/vifasttts-ngochuyen-small và https://github.com/vifast-oss/ViFastTts."
+    "en": "Quantized ultra-fast 24 kHz Vietnamese TTS (non-commercial / research use only).",
+    "vi": "Gói giọng đọc tiếng Việt 24 kHz siêu nhanh lượng tử hóa nhẹ (chỉ dùng cho nghiên cứu / phi thương mại)."
   },
   "version": "models-v7",
   "languages": [

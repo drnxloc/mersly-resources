@@ -23,7 +23,8 @@ internal sealed record VoiceOptionalVoice(
     string Name,
     IReadOnlyList<VoiceModelFile> Files,
     string? Version = null,
-    string? Region = null);
+    string? Region = null,
+    bool? Enabled = null);
 
 internal sealed record UpstreamSource(
     string SourceType,
@@ -155,5 +156,6 @@ internal static class VoicePaths
     public static string ConfigPath(string voicesRoot) => Path.Combine(voicesRoot, "catalog", "config.json");
     public static string ModelsDir(string voicesRoot) => Path.Combine(voicesRoot, "catalog", "models");
     public static string ManifestPath(string voicesRoot) => Path.Combine(voicesRoot, "manifest.json");
+    public static string UpstreamSnapshotPath(string voicesRoot) => Path.Combine(voicesRoot, "catalog", "upstream-snapshot.json");
     public static string QuantizeScriptPath(string voicesRoot) => Path.Combine(voicesRoot, "scripts", "quantize_onnx.py");
 }

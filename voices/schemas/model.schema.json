@@ -81,7 +81,7 @@
           "propertyNames": {
             "pattern": "^[a-z]{2,3}(-[a-z0-9]{2,8})*$"
           },
-          "description": "Full localized description including architecture, voice count, and upstream origin (<= 1000 chars)."
+          "description": "Concise localized description of the pack without duplicating structured fields like upstream or license (<= 1000 chars)."
         },
         {
           "type": "null"
@@ -350,6 +350,10 @@
         "region": {
           "type": ["string", "null"],
           "enum": ["bac", "trung", "nam", null]
+        },
+        "enabled": {
+          "type": ["boolean", "null"],
+          "description": "When false, keeps the entry in catalog/models/<id>.json for reference while omitting it from compiled voices/manifest.json and builds."
         },
         "files": {
           "type": "array",

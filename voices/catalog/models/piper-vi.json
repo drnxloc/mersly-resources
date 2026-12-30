@@ -7,8 +7,8 @@
     "vi": "Nhanh & siêu nhẹ"
   },
   "description": {
-    "en": "Selective INT8+FP32 Vietnamese VITS ONNX pack with 4 generic default voices (Ngọc Huyền, Nữ dịu dàng, Nam trầm, Mạnh Dũng), bundled VietNormalizer dictionaries, and 22 optional downloadable voices. HiFi-GAN vocoder (/dec/) and duration predictor (/dp/) stay in FP32. Upstream: https://github.com/nghimestudio/nghitts and https://github.com/nghimestudio/vietnormalizer.",
-    "vi": "Gói giọng đọc tiếng Việt VITS ONNX lượng tử hóa chọn lọc INT8+FP32 gồm 4 giọng mặc định (Ngọc Huyền, Nữ dịu dàng, Nam trầm, Mạnh Dũng), từ điển VietNormalizer tích hợp sẵn và 22 giọng tùy chọn tải thêm. Bộ giải mã âm thanh (/dec/) và dự đoán thời lượng (/dp/) giữ FP32. Nguồn gốc: https://github.com/nghimestudio/nghitts và https://github.com/nghimestudio/vietnormalizer."
+    "en": "Quantized Vietnamese NghiTTS pack with 4 default voices and 19 optional downloadable voices.",
+    "vi": "Gói giọng đọc tiếng Việt NghiTTS lượng tử hóa nhẹ gồm 4 giọng mặc định và 19 giọng tùy chọn tải thêm."
   },
   "version": "models-v6",
   "languages": [
@@ -71,6 +71,7 @@
     {
       "id": "tranthanh3870",
       "name": "Trấn Thành",
+      "enabled": false,
       "files": [
         {
           "path": "tranthanh3870.onnx",
@@ -84,6 +85,7 @@
     {
       "id": "mytam2794",
       "name": "Mỹ Tâm",
+      "enabled": false,
       "files": [
         {
           "path": "mytam2794.onnx",
@@ -305,6 +307,7 @@
     {
       "id": "trumpviet",
       "name": "Trump Việt",
+      "enabled": false,
       "files": [
         {
           "path": "trumpviet.onnx",

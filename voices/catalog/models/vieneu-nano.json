@@ -7,8 +7,8 @@
     "vi": "Cân bằng & song ngữ"
   },
   "description": {
-    "en": "Selective INT8+FP32 bilingual Vietnamese/English VieNeu v3 Nano (24 kHz, 11 preset voices). text_encoder and vector_estimator are INT8 while duration_predictor and codec_decoder stay FP32. Upstream: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano (project: https://github.com/pnnbao97/VieNeu-TTS).",
-    "vi": "Gói giọng đọc song ngữ Việt/Anh VieNeu v3 Nano (24 kHz, 11 giọng) lượng tử hóa chọn lọc INT8+FP32. text_encoder và vector_estimator dùng INT8 trong khi duration_predictor và codec_decoder giữ FP32. Nguồn gốc: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano (dự án: https://github.com/pnnbao97/VieNeu-TTS)."
+    "en": "Quantized 24 kHz bilingual Vietnamese/English TTS with 11 preset voices.",
+    "vi": "Gói giọng đọc song ngữ Việt/Anh 24 kHz lượng tử hóa nhẹ gồm 11 giọng."
   },
   "version": "models-v6",
   "languages": [

@@ -60,6 +60,36 @@ public sealed class ManifestCompilerTests : IDisposable
         ManifestCompiler.CheckSync(voicesRoot, out _).Should().BeTrue();
     }
 
+    [Fact]
+    public void BuildCompiledManifest_omits_disabled_optional_voices_and_strips_enabled_flag()
+    {
+        var voicesRoot = SeedCatalog();
+        var modelPath = Path.Combine(voicesRoot, "catalog", "models", "piper-vi.json");
+        var (_, models) = ManifestCompiler.LoadCatalog(voicesRoot);
+        var sha = new string('a', 64);
+        var updated = models.Single() with
+        {
+            OptionalVoices =
+            [
+                new VoiceOptionalVoice("active-voice", "Active", [new VoiceModelFile("active.onnx", 500, sha, "github", "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/active.onnx")], Enabled: true),
+                new VoiceOptionalVoice("disabled-voice", "Disabled", [new VoiceModelFile("disabled.onnx", 500, sha, "github", "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/disabled.onnx")], Enabled: false)
+            ]
+        };
+        File.WriteAllText(modelPath, ManifestCompiler.SerializeJson(updated));
+
+        var manifestPath = ManifestCompiler.WriteManifest(voicesRoot);
+        var manifestJson = File.ReadAllText(manifestPath);
+
+        manifestJson.Should().Contain("\"active-voice\"");
+        manifestJson.Should().NotContain("\"disabled-voice\"");
+        // Model-level "enabled": true stays, while optionalVoices entries must not carry an "enabled" flag.
+        var compiled = System.Text.Json.JsonDocument.Parse(manifestJson).RootElement;
+        var optVoice = compiled.GetProperty("models")[0].GetProperty("optionalVoices")[0];
+        optVoice.TryGetProperty("enabled", out _).Should().BeFalse();
+        // Verify disabled voice stays in catalog JSON for reference
+        File.ReadAllText(modelPath).Should().Contain("\"disabled-voice\"");
+    }
+
     private string SeedCatalog()
     {
         var root = Path.Combine(_dir, "voices");

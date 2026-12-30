@@ -7,8 +7,8 @@
     "vi": "Nhanh & trong trẻo"
   },
   "description": {
-    "en": "Unquantized FP32 English Rhasspy Piper ONNX pack with Lessac (US) and Cori (UK) voices plus Misaki US/GB lexicons. Upstream: https://huggingface.co/rhasspy/piper-voices and https://github.com/hexgrad/misaki.",
-    "vi": "Gói giọng đọc tiếng Anh Rhasspy Piper ONNX gốc FP32 gồm giọng Lessac (Mỹ) và Cori (Anh) kèm từ điển Misaki US/GB. Nguồn gốc: https://huggingface.co/rhasspy/piper-voices và https://github.com/hexgrad/misaki."
+    "en": "Original FP32 English Piper pack with US and UK voices.",
+    "vi": "Gói giọng đọc tiếng Anh Piper bản gốc FP32 gồm giọng Mỹ và Anh."
   },
   "version": "models-v2",
   "languages": [

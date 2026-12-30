@@ -7,8 +7,8 @@
     "vi": "Chân thực & sống động"
   },
   "description": {
-    "en": "Bilingual Vietnamese/English VieNeu v3 Turbo (48 kHz preset voices) with high expressiveness. Upstream: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo (project: https://github.com/pnnbao97/VieNeu-TTS).",
-    "vi": "Gói giọng đọc song ngữ Việt/Anh VieNeu v3 Turbo (48 kHz) với độ chân thực và biểu cảm cao. Nguồn gốc: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo (dự án: https://github.com/pnnbao97/VieNeu-TTS)."
+    "en": "48 kHz bilingual Vietnamese/English TTS with rich expressiveness.",
+    "vi": "Gói giọng đọc song ngữ Việt/Anh 48 kHz có độ chân thực và biểu cảm cao."
   },
   "version": "models-v1",
   "languages": [

@@ -7,8 +7,8 @@
     "vi": "Siêu nhanh FP32 (nghiên cứu)"
   },
   "description": {
-    "en": "Unquantized FP32 Vietnamese 24 kHz TTS (6.1M syllable-ID acoustic model + 13.5M Vocos ONNX vocoder). Non-commercial / research only under CC-BY-NC-4.0 due to the pnnbao-ump/ngochuyen_voice dataset. Upstream: https://huggingface.co/dvchd/vifasttts-ngochuyen-small and https://github.com/vifast-oss/ViFastTts.",
-    "vi": "Gói giọng đọc tiếng Việt 24 kHz gốc FP32 ViFastTts (acoustic 6.1M + Vocos vocoder 13.5M). Chỉ dùng cho nghiên cứu / phi thương mại theo giấy phép CC-BY-NC-4.0 (dataset pnnbao-ump/ngochuyen_voice). Nguồn gốc: https://huggingface.co/dvchd/vifasttts-ngochuyen-small và https://github.com/vifast-oss/ViFastTts."
+    "en": "Original FP32 ultra-fast 24 kHz Vietnamese TTS (non-commercial / research use only).",
+    "vi": "Gói giọng đọc tiếng Việt 24 kHz siêu nhanh bản gốc FP32 (chỉ dùng cho nghiên cứu / phi thương mại)."
   },
   "version": "models-v7",
   "languages": [

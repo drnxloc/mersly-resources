@@ -7,8 +7,8 @@
     "vi": "Truyền cảm chuẩn phòng thu"
   },
   "description": {
-    "en": "Unquantized FP32 bilingual Vietnamese/English ZeroTTS (48 kHz preset voices) for maximum storytelling fidelity. Upstream: https://huggingface.co/zeroweight-ai/ZeroTTS (project: https://github.com/zeroweight-ai/ZeroTTS).",
-    "vi": "Gói giọng đọc song ngữ Việt/Anh ZeroTTS gốc FP32 (48 kHz) chuẩn phòng thu cho kể chuyện. Nguồn gốc: https://huggingface.co/zeroweight-ai/ZeroTTS (dự án: https://github.com/zeroweight-ai/ZeroTTS)."
+    "en": "Original FP32 48 kHz bilingual Vietnamese/English TTS for studio-grade storytelling.",
+    "vi": "Gói giọng đọc song ngữ Việt/Anh 48 kHz bản gốc FP32 chuẩn phòng thu cho kể chuyện."
   },
   "version": "models-v2",
   "languages": [

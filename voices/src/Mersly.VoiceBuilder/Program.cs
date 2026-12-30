@@ -11,6 +11,7 @@ internal static class Program
         root.Subcommands.Add(CreateValidateCommand());
         root.Subcommands.Add(CreateBuildCommand());
         root.Subcommands.Add(CreateListModelsCommand());
+        root.Subcommands.Add(CreateCheckUpdatesCommand());
         return root.Parse(args).InvokeAsync();
     }
 
@@ -221,6 +222,48 @@ internal static class Program
             {
                 cfg.Error.WriteLine($"list-models: {ex.Message}");
                 return Task.FromResult(1);
+            }
+        });
+        return command;
+    }
+
+    private static Command CreateCheckUpdatesCommand()
+    {
+        var command = new Command("check-updates", "Check curated upstream repositories for newer revisions.");
+        var voicesRootOption = VoicesRootOption();
+        var writeSnapshotOption = new Option<bool>("--write-snapshot") { Description = "Update voices/catalog/upstream-snapshot.json." };
+        var summaryFileOption = new Option<string?>("--summary-file") { Description = "Write Markdown update report to this file." };
+        var jsonOutOption = new Option<string?>("--json-out") { Description = "Write JSON snapshot report to this file." };
+
+        command.Options.Add(voicesRootOption);
+        command.Options.Add(writeSnapshotOption);
+        command.Options.Add(summaryFileOption);
+        command.Options.Add(jsonOutOption);
+
+        command.SetAction(async (result, cancellationToken) =>
+        {
+            var cfg = result.InvocationConfiguration;
+            try
+            {
+                var root = VoicePaths.ResolveVoicesRoot(result.GetValue(voicesRootOption));
+                using var httpClient = new HttpClient { Timeout = TimeSpan.FromMinutes(2) };
+                var diff = await UpstreamUpdateChecker.CheckAsync(
+                    root,
+                    result.GetValue(writeSnapshotOption),
+                    result.GetValue(summaryFileOption),
+                    result.GetValue(jsonOutOption),
+                    httpClient,
+                    cfg.Output,
+                    cancellationToken);
+
+                foreach (var w in diff.Warnings)
+                    cfg.Error.WriteLine($"WARNING: {w}");
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                cfg.Error.WriteLine($"check-updates: {ex.Message}");
+                return 1;
             }
         });
         return command;
