@@ -71,7 +71,7 @@ class MisakiEnglishPhonemizerTest {
     }
 
     @Test
-    fun `handles doubled consonants, ied, and common derivational suffixes`() {
+    fun `handles doubled consonants ied and common derivational suffixes`() {
         val phon = MisakiEnglishPhonemizer.parse(lexicon)
         assertEquals("ɹˈʌnɪŋ stˈɑpt", phon.toKokoroPhonemes("running stopped"))
         assertEquals("kˈæɹid kwˈIətli dˈɑɹknəs", phon.toKokoroPhonemes("carried quietly darkness"))

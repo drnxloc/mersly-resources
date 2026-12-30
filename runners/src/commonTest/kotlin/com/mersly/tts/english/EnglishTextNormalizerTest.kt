@@ -5,7 +5,7 @@ import kotlin.test.assertEquals
 
 class EnglishTextNormalizerTest {
     @Test
-    fun `expands integers, decimals, negatives, ranges, and fractions`() {
+    fun `expands integers decimals negatives ranges and fractions`() {
         assertEquals("zero", EnglishTextNormalizer.normalize("0"))
         assertEquals("forty two", EnglishTextNormalizer.normalize("42"))
         assertEquals(
@@ -19,7 +19,7 @@ class EnglishTextNormalizerTest {
     }
 
     @Test
-    fun `expands ordinals, years, and decades`() {
+    fun `expands ordinals years and decades`() {
         assertEquals("first, second, third, fourth", EnglishTextNormalizer.normalize("1st, 2nd, 3rd, 4th"))
         assertEquals("twenty first and one hundred second", EnglishTextNormalizer.normalize("21st and 102nd"))
         assertEquals("nineteen ninety five", EnglishTextNormalizer.normalize("1995"))
@@ -30,7 +30,7 @@ class EnglishTextNormalizerTest {
     }
 
     @Test
-    fun `expands currency, time, percentages, and units`() {
+    fun `expands currency time percentages and units`() {
         assertEquals("one dollar and fifty dollars", EnglishTextNormalizer.normalize("$1 and $50"))
         assertEquals("twelve dollars and fifty cents", EnglishTextNormalizer.normalize("$12.50"))
         assertEquals("two point five million dollars", EnglishTextNormalizer.normalize("$2.5M"))
@@ -46,7 +46,7 @@ class EnglishTextNormalizerTest {
     }
 
     @Test
-    fun `expands abbreviations, typography, and context-gated roman numerals while keeping pronoun I`() {
+    fun `expands abbreviations typography and context-gated roman numerals while keeping pronoun I`() {
         assertEquals(
             "Mister Smith and Doctor Jones read Chapter four, World War two, and I stayed.",
             EnglishTextNormalizer.normalize("Mr. Smith & Dr. Jones read Chapter IV, World War II, & I stayed.")

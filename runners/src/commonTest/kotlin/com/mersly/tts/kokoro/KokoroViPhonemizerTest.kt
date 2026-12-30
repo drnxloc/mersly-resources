@@ -54,7 +54,7 @@ class KokoroViPhonemizerTest {
     }
 
     @Test
-    fun `handles coda rules, diphthongs, triphthongs, glides, and special unmarked au`() {
+    fun `handles coda rules diphthongs triphthongs glides and special unmarked au`() {
         assertEquals("kˈɔ↗k kˈo↗k kˈu↗c", KokoroViPhonemizer.toPhonemes("cóc cốc cúc"))
         assertEquals("bˈaː↗c bˈaː↗t bˈaː↗p", KokoroViPhonemizer.toPhonemes("bác bát báp"))
         assertEquals("bˈəɪ ʝˈəɪ↗", KokoroViPhonemizer.toPhonemes("bây giấy"))
