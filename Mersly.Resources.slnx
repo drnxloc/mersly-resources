@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="voices/src/Mersly.VoiceBuilder/Mersly.VoiceBuilder.csproj" />
+  <Project Path="voices/tests/Mersly.VoiceBuilder.Tests/Mersly.VoiceBuilder.Tests.csproj" />
+  <Project Path="dictionaries/src/Mersly.DictionaryBuilder/Mersly.DictionaryBuilder.csproj" />
+  <Project Path="dictionaries/tests/Mersly.DictionaryBuilder.Tests/Mersly.DictionaryBuilder.Tests.csproj" />
+</Solution>

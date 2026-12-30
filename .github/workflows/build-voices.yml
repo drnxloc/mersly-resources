@@ -1,0 +1,119 @@
+name: Build and Release Voices
+
+on:
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: "Comma-separated model IDs with build recipes (for example piper-en,kokoro-vi) or 'all'"
+        required: true
+        default: "piper-en"
+        type: string
+      tag:
+        description: "Target GitHub Release tag (for example models-v7)"
+        required: true
+        type: string
+      publish_release:
+        description: "Upload built assets to GitHub Release"
+        required: false
+        default: false
+        type: boolean
+      update_catalog:
+        description: "Open a PR updating voices/catalog/models/*.json and voices/manifest.json (requires publish_release=true)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.11"
+          enable-cache: true
+      - name: Free disk space for large builds
+        if: inputs.targets == 'all' || contains(inputs.targets, 'kokoro') || contains(inputs.targets, 'piper-vi') || contains(inputs.targets, 'vieneu')
+        shell: bash
+        run: |
+          sudo rm -rf /usr/local/lib/android /opt/ghc || true
+          df -h
+      - name: Build selected models from catalog recipes
+        shell: bash
+        run: |
+          TARGETS="${{ inputs.targets }}"
+          if [ "$TARGETS" = "all" ]; then
+            ONLY_ARGS=()
+          else
+            read -r -a TARGET_ARR <<< "$(echo "$TARGETS" | tr ',' ' ')"
+            ONLY_ARGS=(--only "${TARGET_ARR[@]}")
+          fi
+          dotnet run --configuration Release --project voices/src/Mersly.VoiceBuilder -- build \
+            --work-dir /tmp/mersly-voice-build \
+            "${ONLY_ARGS[@]}"
+          ls -lh /tmp/mersly-voice-build/out
+      - name: Upload build summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-build-${{ inputs.tag }}
+          path: /tmp/mersly-voice-build/out/summary.json
+          retention-days: 7
+      - name: Publish assets to GitHub Release
+        if: inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        shell: bash
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Voice models $TAG" --notes "Built via GitHub Actions workflow run ${{ github.run_id }}."
+          fi
+          FILES=(/tmp/mersly-voice-build/out/*.zip)
+          for opt_dir in /tmp/mersly-voice-build/out/*_optional; do
+            if [ -d "$opt_dir" ]; then
+              FILES+=("$opt_dir"/*.onnx)
+            fi
+          done
+          gh release upload "$TAG" "${FILES[@]}" --clobber
+      - name: Update catalog and open PR
+        if: inputs.publish_release && inputs.update_catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        shell: bash
+        run: |
+          dotnet run --configuration Release --no-build --project voices/src/Mersly.VoiceBuilder -- build-manifest \
+            --update-from-summary /tmp/mersly-voice-build/out/summary.json \
+            --tag "$TAG"
+          dotnet run --configuration Release --no-build --project voices/src/Mersly.VoiceBuilder -- validate \
+            --check-sync --verify-urls --summary-file "$GITHUB_STEP_SUMMARY"
+          gh release upload "$TAG" voices/manifest.json --clobber
+
+          BRANCH="release/${TAG}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add voices/catalog/config.json voices/catalog/models/ voices/manifest.json
+          if git diff --cached --quiet; then
+            echo "No catalog changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(voices): release ${TAG}"
+          git push -f origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore(voices): release ${TAG}" \
+            --body "Automated voice catalog update from GitHub Actions run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}." \
+            || echo "PR already exists for $BRANCH"

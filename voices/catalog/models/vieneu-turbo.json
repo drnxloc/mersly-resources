@@ -1,0 +1,39 @@
+{
+  "id": "vieneu-turbo",
+  "family": "vieneu-turbo",
+  "name": "VieNeu v3 Turbo",
+  "summary": {
+    "en": "Rich & lifelike",
+    "vi": "Chân thực & sống động"
+  },
+  "description": {
+    "en": "Bilingual Vietnamese/English VieNeu v3 Turbo (48 kHz preset voices) with high expressiveness. Upstream: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo (project: https://github.com/pnnbao97/VieNeu-TTS).",
+    "vi": "Gói giọng đọc song ngữ Việt/Anh VieNeu v3 Turbo (48 kHz) với độ chân thực và biểu cảm cao. Nguồn gốc: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo (dự án: https://github.com/pnnbao97/VieNeu-TTS)."
+  },
+  "version": "models-v1",
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "license": "Apache-2.0",
+  "sourceType": "github",
+  "repository": "drnxloc/mersly-resources",
+  "enabled": true,
+  "files": [
+    {
+      "path": "vieneu-v3-turbo.zip",
+      "sizeBytes": 169211760,
+      "sha256": "dc124523d61d97536d8b197be89b0de1cca7fffb011b0c370b926dd9986f3bc3",
+      "sourceType": "github",
+      "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v1/vieneu-v3-turbo.zip",
+      "archive": true
+    }
+  ],
+  "upstream": {
+    "sourceType": "huggingface",
+    "repository": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+    "revision": "main",
+    "url": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
+    "projectUrl": "https://github.com/pnnbao97/VieNeu-TTS"
+  }
+}

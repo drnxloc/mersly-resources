@@ -1,0 +1,149 @@
+name: Validate PR
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-validate-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      voices: ${{ steps.filter.outputs.voices }}
+      dictionaries: ${{ steps.filter.outputs.dictionaries }}
+      runners: ${{ steps.filter.outputs.runners }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ github.event_name == 'pull_request' && 0 || 1 }}
+      - name: Detect changed areas
+        id: filter
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "voices=true" >> "$GITHUB_OUTPUT"
+            echo "dictionaries=true" >> "$GITHUB_OUTPUT"
+            echo "runners=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git fetch --no-tags origin "${{ github.base_ref }}"
+          CHANGED="$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")"
+          echo "$CHANGED"
+          if echo "$CHANGED" | grep -qE '^(voices/|global\.json|Mersly\.Resources\.slnx|\.github/workflows/pr-validate\.yml)'; then
+            echo "voices=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "voices=false" >> "$GITHUB_OUTPUT"
+          fi
+          if echo "$CHANGED" | grep -qE '^(dictionaries/|global\.json|Mersly\.Resources\.slnx|\.github/workflows/pr-validate\.yml)'; then
+            echo "dictionaries=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "dictionaries=false" >> "$GITHUB_OUTPUT"
+          fi
+          if echo "$CHANGED" | grep -qE '^(runners/|\.github/workflows/pr-validate\.yml)'; then
+            echo "runners=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "runners=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  voices:
+    needs: changes
+    if: needs.changes.outputs.voices == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ github.event_name == 'pull_request' && 0 || 1 }}
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Syntax-check generic quantizer helper
+        run: python3 -m py_compile voices/scripts/quantize_onnx.py
+      - name: Run voice builder unit tests
+        run: dotnet test voices/Mersly.VoiceBuilder.slnx --configuration Release
+      - name: Validate full catalog and manifest sync
+        run: dotnet run --configuration Release --no-build --project voices/src/Mersly.VoiceBuilder -- validate --check-sync
+      - name: Find changed voice model files
+        id: changed
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch --no-tags origin "${{ github.base_ref }}"
+            FILES="$(git diff --name-only --diff-filter=ACMR "origin/${{ github.base_ref }}...HEAD" -- 'voices/catalog/models/*.json' | tr '\n' ' ')"
+            echo "files=$FILES" >> "$GITHUB_OUTPUT"
+            if [ -n "${FILES// /}" ]; then
+              echo "has_models=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "has_models=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "files=" >> "$GITHUB_OUTPUT"
+            echo "has_models=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check URL reachability and Content-Length
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ] && [ "${{ steps.changed.outputs.has_models }}" = "true" ]; then
+            dotnet run --configuration Release --no-build --project voices/src/Mersly.VoiceBuilder -- validate --verify-urls --files ${{ steps.changed.outputs.files }} --summary-file "$GITHUB_STEP_SUMMARY"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            dotnet run --configuration Release --no-build --project voices/src/Mersly.VoiceBuilder -- validate --verify-urls --summary-file "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No voice model JSON files changed; skipped remote URL check." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Verify SHA-256, zip safety, and ONNX Runtime loadability
+        if: github.event_name == 'pull_request' && steps.changed.outputs.has_models == 'true'
+        shell: bash
+        run: |
+          dotnet run --configuration Release --no-build --project voices/src/Mersly.VoiceBuilder -- validate \
+            --verify-onnx \
+            --max-download-mb 350 \
+            --files ${{ steps.changed.outputs.files }} \
+            --summary-file "$GITHUB_STEP_SUMMARY"
+
+  dictionaries:
+    needs: changes
+    if: needs.changes.outputs.dictionaries == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Run dictionary builder unit tests
+        run: dotnet test dictionaries/Mersly.DictionaryBuilder.slnx --configuration Release
+      - name: Validate dictionary registry and list pairs
+        shell: bash
+        run: |
+          echo "### Dictionary validation" >> "$GITHUB_STEP_SUMMARY"
+          dotnet run --configuration Release --no-build --project dictionaries/src/Mersly.DictionaryBuilder -- validate-registry | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          dotnet run --configuration Release --no-build --project dictionaries/src/Mersly.DictionaryBuilder -- list-pairs | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+  runners:
+    needs: changes
+    if: needs.changes.outputs.runners == 'true'
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: runners
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run Kotlin runner unit tests on JVM
+        run: ./gradlew jvmTest

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Mersly.VoiceBuilder/Mersly.VoiceBuilder.csproj" />
+  <Project Path="tests/Mersly.VoiceBuilder.Tests/Mersly.VoiceBuilder.Tests.csproj" />
+</Solution>

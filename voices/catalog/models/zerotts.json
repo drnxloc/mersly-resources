@@ -1,0 +1,39 @@
+{
+  "id": "zerotts",
+  "family": "zerotts",
+  "name": "ZeroTTS",
+  "summary": {
+    "en": "Expressive storytelling",
+    "vi": "Truyền cảm & giàu cảm xúc"
+  },
+  "description": {
+    "en": "INT8 quantized bilingual Vietnamese/English ZeroTTS (48 kHz preset voices) tuned for expressive storytelling. Upstream: https://huggingface.co/zeroweight-ai/ZeroTTS (project: https://github.com/zeroweight-ai/ZeroTTS).",
+    "vi": "Gói giọng đọc song ngữ Việt/Anh ZeroTTS lượng tử hóa INT8 (48 kHz) giàu cảm xúc cho kể chuyện. Nguồn gốc: https://huggingface.co/zeroweight-ai/ZeroTTS (dự án: https://github.com/zeroweight-ai/ZeroTTS)."
+  },
+  "version": "models-v1",
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "license": "MIT",
+  "sourceType": "github",
+  "repository": "drnxloc/mersly-resources",
+  "enabled": true,
+  "files": [
+    {
+      "path": "zerotts-int8.zip",
+      "sizeBytes": 280254776,
+      "sha256": "f8808af3e4ac01ef3935cea9a6be808ec5be96631603f61bb09a9ddf8770af6f",
+      "sourceType": "github",
+      "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v1/zerotts-int8.zip",
+      "archive": true
+    }
+  ],
+  "upstream": {
+    "sourceType": "huggingface",
+    "repository": "zeroweight-ai/ZeroTTS",
+    "revision": "18d6681518a4becaed3c125ceb3c7db59905fe86",
+    "url": "https://huggingface.co/zeroweight-ai/ZeroTTS",
+    "projectUrl": "https://github.com/zeroweight-ai/ZeroTTS"
+  }
+}

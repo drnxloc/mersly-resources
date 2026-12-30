@@ -1,0 +1,121 @@
+{
+  "id": "korva-vi",
+  "family": "supertonic",
+  "name": "KorvaTTS",
+  "summary": {
+    "en": "Code-switching & lightweight",
+    "vi": "Song ngữ mượt & nhẹ"
+  },
+  "description": {
+    "en": "Selective INT8+FP32 Vietnamese-first 44.1 kHz flow-matching TTS with English code-switching (Supertonic 3 architecture trained from scratch) and 10 voices: Bảo Kim, Gia Bảo, Hoàng Nam, Hữu Đạt, Khánh Vy, Ngọc Huyền, Phương Linh, Quang Huy, Quỳnh Như, Thanh Phong. duration_predictor.onnx and vocoder.onnx stay in FP32. Upstream: https://huggingface.co/dogenthq/KorvaTTS and https://github.com/dogenthq/KorvaTTS.",
+    "vi": "Gói giọng đọc tiếng Việt 44.1 kHz (kiến trúc Supertonic 3 flow-matching tự huấn luyện) lượng tử hóa chọn lọc INT8+FP32, đọc tự nhiên từ tiếng Anh xen kẽ, gồm 10 giọng: Bảo Kim, Gia Bảo, Hoàng Nam, Hữu Đạt, Khánh Vy, Ngọc Huyền, Phương Linh, Quang Huy, Quỳnh Như, Thanh Phong. duration_predictor.onnx và vocoder.onnx giữ FP32. Nguồn gốc: https://huggingface.co/dogenthq/KorvaTTS và https://github.com/dogenthq/KorvaTTS."
+  },
+  "version": "models-v7",
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "license": "Apache-2.0",
+  "sourceType": "github",
+  "repository": "drnxloc/mersly-resources",
+  "enabled": false,
+  "files": [
+    {
+      "path": "korva-vi.zip",
+      "sizeBytes": 153834306,
+      "sha256": "e6e6ea4b775ae45d3b4b9845345b1ffbd8c0e3521e79d739c0f55341d3d7ac75",
+      "sourceType": "github",
+      "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v7/korva-vi.zip",
+      "archive": true
+    }
+  ],
+  "upstream": {
+    "sourceType": "huggingface",
+    "url": "https://huggingface.co/dogenthq/KorvaTTS",
+    "repository": "dogenthq/KorvaTTS",
+    "revision": "e5c8c218e93c1d8daa53bfe0e62b8fbc5a5e991d",
+    "projectUrl": "https://github.com/dogenthq/KorvaTTS"
+  },
+  "build": {
+    "outputArchive": "korva-vi.zip",
+    "assets": [
+      {
+        "targetPath": "onnx/duration_predictor.onnx",
+        "sourcePath": "onnx/duration_predictor.onnx"
+      },
+      {
+        "targetPath": "onnx/text_encoder.onnx",
+        "sourcePath": "onnx/text_encoder.onnx"
+      },
+      {
+        "targetPath": "onnx/vector_estimator.onnx",
+        "sourcePath": "onnx/vector_estimator.onnx"
+      },
+      {
+        "targetPath": "onnx/vocoder.onnx",
+        "sourcePath": "onnx/vocoder.onnx"
+      },
+      {
+        "targetPath": "onnx/tts.json",
+        "sourcePath": "onnx/tts.json"
+      },
+      {
+        "targetPath": "onnx/unicode_indexer.json",
+        "sourcePath": "onnx/unicode_indexer.json"
+      },
+      {
+        "targetPath": "voice_styles/bao_kim.json",
+        "sourcePath": "voice_styles/bao_kim.json"
+      },
+      {
+        "targetPath": "voice_styles/gia_bao.json",
+        "sourcePath": "voice_styles/gia_bao.json"
+      },
+      {
+        "targetPath": "voice_styles/hoang_nam.json",
+        "sourcePath": "voice_styles/hoang_nam.json"
+      },
+      {
+        "targetPath": "voice_styles/huu_dat.json",
+        "sourcePath": "voice_styles/huu_dat.json"
+      },
+      {
+        "targetPath": "voice_styles/khanh_vy.json",
+        "sourcePath": "voice_styles/khanh_vy.json"
+      },
+      {
+        "targetPath": "voice_styles/ngoc_huyen.json",
+        "sourcePath": "voice_styles/ngoc_huyen.json"
+      },
+      {
+        "targetPath": "voice_styles/phuong_linh.json",
+        "sourcePath": "voice_styles/phuong_linh.json"
+      },
+      {
+        "targetPath": "voice_styles/quang_huy.json",
+        "sourcePath": "voice_styles/quang_huy.json"
+      },
+      {
+        "targetPath": "voice_styles/quynh_nhu.json",
+        "sourcePath": "voice_styles/quynh_nhu.json"
+      },
+      {
+        "targetPath": "voice_styles/thanh_phong.json",
+        "sourcePath": "voice_styles/thanh_phong.json"
+      }
+    ],
+    "quantize": {
+      "opTypes": [
+        "MatMul",
+        "Gemm",
+        "Conv"
+      ],
+      "foldBasic": true,
+      "keepFp32Files": [
+        "duration_predictor.onnx",
+        "vocoder.onnx"
+      ],
+      "verifySimilarity": true
+    }
+  }
+}

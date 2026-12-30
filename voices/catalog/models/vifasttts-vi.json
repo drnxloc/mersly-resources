@@ -1,0 +1,79 @@
+{
+  "id": "vifasttts-vi",
+  "family": "vifasttts",
+  "name": "ViFastTts",
+  "summary": {
+    "en": "Ultra-fast Vietnamese (research)",
+    "vi": "Siêu nhanh (nghiên cứu)"
+  },
+  "description": {
+    "en": "Selective INT8+FP32 Vietnamese 24 kHz TTS (6.1M syllable-ID acoustic model + 13.5M Vocos ONNX vocoder). acoustic.onnx is quantized to INT8 while preserving ONNX metadata and vocoder.onnx stays in FP32. Non-commercial / research only under CC-BY-NC-4.0 due to the pnnbao-ump/ngochuyen_voice dataset. Upstream: https://huggingface.co/dvchd/vifasttts-ngochuyen-small and https://github.com/vifast-oss/ViFastTts.",
+    "vi": "Gói giọng đọc tiếng Việt 24 kHz ViFastTts lượng tử hóa chọn lọc INT8+FP32 (acoustic 6.1M + Vocos vocoder 13.5M). acoustic.onnx dùng INT8 (giữ nguyên metadata ONNX) và vocoder.onnx giữ FP32. Chỉ dùng cho nghiên cứu / phi thương mại theo giấy phép CC-BY-NC-4.0 (dataset pnnbao-ump/ngochuyen_voice). Nguồn gốc: https://huggingface.co/dvchd/vifasttts-ngochuyen-small và https://github.com/vifast-oss/ViFastTts."
+  },
+  "version": "models-v7",
+  "languages": [
+    "vi"
+  ],
+  "license": "CC-BY-NC-4.0",
+  "sourceType": "github",
+  "repository": "drnxloc/mersly-resources",
+  "enabled": false,
+  "files": [
+    {
+      "path": "vifasttts-vi.zip",
+      "sizeBytes": 59153051,
+      "sha256": "f429fba83eb770e50c7506dc2aaf39e51606ba822d42be8067a24197bea0a9ee",
+      "sourceType": "github",
+      "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v7/vifasttts-vi.zip",
+      "archive": true
+    }
+  ],
+  "upstream": {
+    "sourceType": "huggingface",
+    "url": "https://huggingface.co/dvchd/vifasttts-ngochuyen-small",
+    "repository": "dvchd/vifasttts-ngochuyen-small",
+    "revision": "f596bd4d139471463d1eb9c85d73307fe0e864d4",
+    "projectUrl": "https://github.com/vifast-oss/ViFastTts"
+  },
+  "build": {
+    "outputArchive": "vifasttts-vi.zip",
+    "assets": [
+      {
+        "targetPath": "onnx/acoustic.onnx",
+        "sourcePath": "onnx/acoustic.onnx"
+      },
+      {
+        "targetPath": "onnx/vocoder.onnx",
+        "sourcePath": "onnx/vocoder.onnx"
+      },
+      {
+        "targetPath": "resolved_config.json",
+        "sourcePath": "resolved_config.json"
+      },
+      {
+        "targetPath": "models.json",
+        "sourcePath": "models.json"
+      },
+      {
+        "targetPath": "data/ngochuyen/f0_stats_v2.json",
+        "sourcePath": "data/ngochuyen/f0_stats_v2.json"
+      },
+      {
+        "targetPath": "data/ngochuyen/mel_stats.json",
+        "sourcePath": "data/ngochuyen/mel_stats.json"
+      }
+    ],
+    "quantize": {
+      "opTypes": [
+        "MatMul",
+        "Gemm",
+        "Conv"
+      ],
+      "foldBasic": true,
+      "keepFp32Files": [
+        "vocoder.onnx"
+      ],
+      "verifySimilarity": true
+    }
+  }
+}

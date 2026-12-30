@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/drnxloc/mersly-resources/main/dictionaries/schemas/dictionary-registry.schema.json",
+  "title": "Mersly Dictionary Registry",
+  "description": "Languages, source adapters, and language pairs supported by Mersly.DictionaryBuilder.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["languages", "sources", "pairs", "defaults"],
+  "properties": {
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "segmentation", "maxWindow", "foldDiacritics", "aliases", "inflection"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": ["en", "ja", "ja-ro", "ko", "vi", "zh", "zh-hk", "zh-ro"]
+          },
+          "segmentation": {
+            "type": "string",
+            "enum": ["words", "chars", "prefix"]
+          },
+          "maxWindow": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16
+          },
+          "foldDiacritics": {
+            "type": "boolean"
+          },
+          "aliases": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "enum": ["en", "ja", "ja-ro", "ko", "vi", "zh", "zh-hk", "zh-ro"]
+            }
+          },
+          "inflection": {
+            "type": "string",
+            "enum": ["none", "ja", "ko"]
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "adapter", "name", "url", "licence", "licenceUrl", "attribution"],
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "adapter": {
+            "type": "string",
+            "enum": ["cedict", "fvdp", "kaikki", "jmdict", "krdict"]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 500
+          },
+          "licence": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "licenceUrl": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 500
+          },
+          "attribution": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "options": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "pairs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "sources"],
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "licence": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "licenceUrl": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 500
+          },
+          "maxExamplesPerSense": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          }
+        }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["licence", "licenceUrl", "maxExamplesPerSense"],
+      "properties": {
+        "licence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "licenceUrl": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 500
+        },
+        "maxExamplesPerSense": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        }
+      }
+    }
+  }
+}

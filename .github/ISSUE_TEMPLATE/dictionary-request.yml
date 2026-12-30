@@ -1,0 +1,31 @@
+name: Dictionary source or pair request
+description: Suggest a new open-license dictionary source or language pair for Mersly.
+title: "[Dictionary] "
+labels: ["dictionary"]
+body:
+  - type: input
+    id: pair
+    attributes:
+      label: Language pair
+      placeholder: e.g. zh-vi, ja-vi, ko-en
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Source URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      placeholder: CC BY-SA 4.0, GPL-2.0-or-later, etc.
+    validations:
+      required: true
+  - type: textarea
+    id: format
+    attributes:
+      label: Dump format and notes
+      description: Format (CC-CEDICT, JMdict XML, KRDict LMF, dictd, Kaikki JSONL, or other) and size estimate.

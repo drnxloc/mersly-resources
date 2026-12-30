@@ -1,0 +1,46 @@
+name: Publish TTS Runners
+
+on:
+  push:
+    tags:
+      - "runners-v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Maven version to publish (for example 0.1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: runners
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Resolve version
+        id: ver
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "version=${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=${GITHUB_REF_NAME#runners-v}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Test and publish KMP library to GitHub Packages
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ./gradlew jvmTest iosSimulatorArm64Test publishAllPublicationsToGitHubPackagesRepository \
+            -PrunnersVersion="${{ steps.ver.outputs.version }}"

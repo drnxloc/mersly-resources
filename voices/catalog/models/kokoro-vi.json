@@ -1,0 +1,68 @@
+{
+  "id": "kokoro-vi",
+  "family": "kokoro",
+  "name": "Kokoro TTS",
+  "summary": {
+    "en": "Warm & natural",
+    "vi": "Ấm áp & tự nhiên"
+  },
+  "description": {
+    "en": "Selective INT8+FP32 Vietnamese Kokoro ONNX pack with 14 preset voices. Encoder/decoder quantized to INT8 while the iSTFTNet generator (/decoder/generator/) stays FP32 for clean audio. Upstream: https://huggingface.co/contextboxai/Kokoro-Vietnamese (project: https://github.com/iamdinhthuan/Kokoro-Vietnamese).",
+    "vi": "Gói giọng đọc tiếng Việt Kokoro ONNX lượng tử hóa chọn lọc INT8+FP32 gồm 14 giọng. Bộ mã hóa/giải mã dùng INT8 trong khi bộ tạo sóng iSTFTNet (/decoder/generator/) giữ FP32 để âm thanh sạch. Nguồn gốc: https://huggingface.co/contextboxai/Kokoro-Vietnamese (dự án: https://github.com/iamdinhthuan/Kokoro-Vietnamese)."
+  },
+  "version": "models-v6",
+  "languages": [
+    "vi"
+  ],
+  "license": "Apache-2.0",
+  "sourceType": "github",
+  "repository": "drnxloc/mersly-resources",
+  "enabled": true,
+  "files": [
+    {
+      "path": "kokoro-vi.zip",
+      "sizeBytes": 111571061,
+      "sha256": "292ae0a79ff726c71c44c055268f1be9f6fb11a280ebb87204f5d4601d6a2475",
+      "sourceType": "github",
+      "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/kokoro-vi.zip",
+      "archive": true
+    }
+  ],
+  "upstream": {
+    "sourceType": "huggingface",
+    "repository": "contextboxai/Kokoro-Vietnamese",
+    "revision": "main",
+    "url": "https://huggingface.co/contextboxai/Kokoro-Vietnamese",
+    "projectUrl": "https://github.com/iamdinhthuan/Kokoro-Vietnamese"
+  },
+  "build": {
+    "outputArchive": "kokoro-vi.zip",
+    "baseArchive": {
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "revision": "models-v1",
+      "path": "kokoro-vi.zip",
+      "excludePatterns": [
+        "kokoro_vi.onnx"
+      ]
+    },
+    "assets": [
+      {
+        "sourcePath": "kokoro_vi.onnx",
+        "targetPath": "kokoro_vi.onnx"
+      }
+    ],
+    "quantize": {
+      "opTypes": [
+        "MatMul",
+        "Gemm",
+        "Conv",
+        "LSTM"
+      ],
+      "excludePrefixes": [
+        "/decoder/generator/"
+      ],
+      "foldBasic": true
+    }
+  }
+}

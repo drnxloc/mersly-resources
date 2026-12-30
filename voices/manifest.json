@@ -1,0 +1,1239 @@
+{
+  "schemaVersion": 2,
+  "tag": "models-v7",
+  "repository": "drnxloc/mersly-resources",
+  "models": [
+    {
+      "id": "piper-vi",
+      "family": "piper",
+      "name": "NghiTTS",
+      "summary": {
+        "en": "Fast & lightweight",
+        "vi": "Nhanh & siêu nhẹ"
+      },
+      "description": {
+        "en": "Selective INT8+FP32 Vietnamese VITS ONNX pack with 4 generic default voices (Ngọc Huyền, Nữ dịu dàng, Nam trầm, Mạnh Dũng), bundled VietNormalizer dictionaries, and 22 optional downloadable voices. HiFi-GAN vocoder (/dec/) and duration predictor (/dp/) stay in FP32. Upstream: https://github.com/nghimestudio/nghitts and https://github.com/nghimestudio/vietnormalizer.",
+        "vi": "Gói giọng đọc tiếng Việt VITS ONNX lượng tử hóa chọn lọc INT8+FP32 gồm 4 giọng mặc định (Ngọc Huyền, Nữ dịu dàng, Nam trầm, Mạnh Dũng), từ điển VietNormalizer tích hợp sẵn và 22 giọng tùy chọn tải thêm. Bộ giải mã âm thanh (/dec/) và dự đoán thời lượng (/dp/) giữ FP32. Nguồn gốc: https://github.com/nghimestudio/nghitts và https://github.com/nghimestudio/vietnormalizer."
+      },
+      "version": "models-v6",
+      "languages": [
+        "vi"
+      ],
+      "license": "MIT",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": true,
+      "files": [
+        {
+          "path": "piper-vi.zip",
+          "sizeBytes": 72418645,
+          "sha256": "072fc7037384de5fb2e4f7a820be7cc4cd5b3ce93380fe9ca95c10a78953a35b",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/piper-vi.zip",
+          "archive": true
+        }
+      ],
+      "optionalVoices": [
+        {
+          "id": "ngocngan3701",
+          "name": "Ngọc Ngạn",
+          "files": [
+            {
+              "path": "ngocngan3701.onnx",
+              "sizeBytes": 23988215,
+              "sha256": "7ab265d875a4867c40523b4dc8df107b55519b466e20caef54e3f1e0e85c3da2",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/ngocngan3701.onnx"
+            }
+          ]
+        },
+        {
+          "id": "vietthao3886",
+          "name": "Việt Thảo",
+          "files": [
+            {
+              "path": "vietthao3886.onnx",
+              "sizeBytes": 23988215,
+              "sha256": "4a659e03e9958404ffc5c071eab5744843bcfdccbe72846222172ccd668a48c6",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/vietthao3886.onnx"
+            }
+          ]
+        },
+        {
+          "id": "duyoryx3175",
+          "name": "Duy Oryx",
+          "files": [
+            {
+              "path": "duyoryx3175.onnx",
+              "sizeBytes": 23988215,
+              "sha256": "bb419982d3624560eef5ee9b77b5b5e7bf935d046155ce5ec991e678fbb3f06d",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/duyoryx3175.onnx"
+            }
+          ]
+        },
+        {
+          "id": "tranthanh3870",
+          "name": "Trấn Thành",
+          "files": [
+            {
+              "path": "tranthanh3870.onnx",
+              "sizeBytes": 23988215,
+              "sha256": "b1058fae6b8ed00b6408e4604648863cf68575655d66739df8334825823861e5",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/tranthanh3870.onnx"
+            }
+          ]
+        },
+        {
+          "id": "mytam2794",
+          "name": "Mỹ Tâm",
+          "files": [
+            {
+              "path": "mytam2794.onnx",
+              "sizeBytes": 23988215,
+              "sha256": "a83c6ff47f96dccd6616943e18bd6c89e15b1fd3d4acc5cf91ccc94951ad6bb4",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/mytam2794.onnx"
+            }
+          ]
+        },
+        {
+          "id": "banmai",
+          "name": "Ban Mai",
+          "files": [
+            {
+              "path": "banmai.onnx",
+              "sizeBytes": 23988215,
+              "sha256": "4e6690828a185ae60b5326de9447a540ac6b1563805a1866a640512fadf25a55",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/banmai.onnx"
+            }
+          ]
+        },
+        {
+          "id": "maiphuong",
+          "name": "Mai Phương",
+          "files": [
+            {
+              "path": "maiphuong.onnx",
+              "sizeBytes": 23988215,
+              "sha256": "cacc5af11e14ed12283fbb33f732caa1b549423acc627f9c696a41b69fc6891f",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/maiphuong.onnx"
+            }
+          ]
+        },
+        {
+          "id": "phuongtrang",
+          "name": "Phương Trang",
+          "files": [
+            {
+              "path": "phuongtrang.onnx",
+              "sizeBytes": 23988215,
+              "sha256": "faea8d8fe2b1caaf34dd4e7cab5974bb07a844f85878565b429275c3dfc8aee2",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/phuongtrang.onnx"
+            }
+          ]
+        },
+        {
+          "id": "minhkhang",
+          "name": "Minh Khang",
+          "files": [
+            {
+              "path": "minhkhang.onnx",
+              "sizeBytes": 23988215,
+              "sha256": "5121d7889e02841ba94bf78df48254a7cdb10c9da1e010d99f1e5cb57113d7f3",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/minhkhang.onnx"
+            }
+          ]
+        },
+        {
+          "id": "minhquang",
+          "name": "Minh Quang",
+          "files": [
+            {
+              "path": "minhquang.onnx",
+              "sizeBytes": 23988215,
+              "sha256": "7f9233252cc3640a827ea2603c1e38c7931574524f28796c28eb8e8eb0bbba11",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/minhquang.onnx"
+            }
+          ]
+        },
+        {
+          "id": "minhthu",
+          "name": "Minh Thư",
+          "files": [
+            {
+              "path": "minhthu.onnx",
+              "sizeBytes": 24008869,
+              "sha256": "5d99d1975c7c70242228a830b5427363d0d2d3487abfb43440668633de674a32",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/minhthu.onnx"
+            }
+          ]
+        },
+        {
+          "id": "chieuthanh",
+          "name": "Chiều Thành",
+          "files": [
+            {
+              "path": "chieuthanh.onnx",
+              "sizeBytes": 23988215,
+              "sha256": "14b4484723c23d21e58df3feabed3690a8ecc1f8832508ce36fafce1c5b5dbc0",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/chieuthanh.onnx"
+            }
+          ]
+        },
+        {
+          "id": "lacphi",
+          "name": "Lạc Phi",
+          "files": [
+            {
+              "path": "lacphi.onnx",
+              "sizeBytes": 23988215,
+              "sha256": "305869110f68ec91c4ff1fb4a7ca23deeaa62ecfebfd8206caead0995ec16fdf",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/lacphi.onnx"
+            }
+          ]
+        },
+        {
+          "id": "thanhphuong2",
+          "name": "Thanh Phương",
+          "files": [
+            {
+              "path": "thanhphuong2.onnx",
+              "sizeBytes": 23988215,
+              "sha256": "0a9bc23c7cf318fabaae123b528aafd48459c564917622c254da1d14965ec39e",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/thanhphuong2.onnx"
+            }
+          ]
+        },
+        {
+          "id": "thientam",
+          "name": "Thiện Tâm",
+          "files": [
+            {
+              "path": "thientam.onnx",
+              "sizeBytes": 23988215,
+              "sha256": "5eeb31b295403141fb7545e49be4e5eb009dc46cfa66f683e383ba4d45032e4b",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/thientam.onnx"
+            }
+          ]
+        },
+        {
+          "id": "vunga",
+          "name": "Vũ Nga",
+          "files": [
+            {
+              "path": "vunga.onnx",
+              "sizeBytes": 24008869,
+              "sha256": "7f0719d3807f5162197a0c61794614079165d6b123fbc54dc19eff42460751ae",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/vunga.onnx"
+            }
+          ]
+        },
+        {
+          "id": "taian4",
+          "name": "Tài An",
+          "files": [
+            {
+              "path": "taian4.onnx",
+              "sizeBytes": 23988215,
+              "sha256": "6fca06480974d97eef228126d7973744d625e233eb9a105e688ebf91f7a3c9e8",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/taian4.onnx"
+            }
+          ]
+        },
+        {
+          "id": "yannew",
+          "name": "Yan",
+          "files": [
+            {
+              "path": "yannew.onnx",
+              "sizeBytes": 23988215,
+              "sha256": "e1d1ceaa96f38c1affe49a0e3ae55e684566f6ca0587c2e3f464b4505f8dd8d0",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/yannew.onnx"
+            }
+          ]
+        },
+        {
+          "id": "adam1",
+          "name": "Adam",
+          "files": [
+            {
+              "path": "adam1.onnx",
+              "sizeBytes": 24008869,
+              "sha256": "826f04e92c648be8c9b71ae5d0d2582177b575ed1af961278f6fe1dd64ac7cb6",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/adam1.onnx"
+            }
+          ]
+        },
+        {
+          "id": "mattheo1",
+          "name": "Mattheo",
+          "files": [
+            {
+              "path": "mattheo1.onnx",
+              "sizeBytes": 23988215,
+              "sha256": "90f7c894429edb9ebe23251335c3a70754d2f1bd7749330834c727206a1e4438",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/mattheo1.onnx"
+            }
+          ]
+        },
+        {
+          "id": "kinhphat",
+          "name": "Kinh Phật",
+          "files": [
+            {
+              "path": "kinhphat.onnx",
+              "sizeBytes": 24008869,
+              "sha256": "72183b135ad6aca320c4da061939c8277172041fdd21541758094ad16745dd97",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/kinhphat.onnx"
+            }
+          ]
+        },
+        {
+          "id": "trumpviet",
+          "name": "Trump Việt",
+          "files": [
+            {
+              "path": "trumpviet.onnx",
+              "sizeBytes": 24008869,
+              "sha256": "58a2ca7468cb8bb9d84b722b1afa45ecded3742e78c4045fa1259611e8201ed9",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/trumpviet.onnx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "piper-vi-original",
+      "family": "piper",
+      "name": "NghiTTS",
+      "summary": {
+        "en": "Fast & crystal clear",
+        "vi": "Nhanh & trong trẻo"
+      },
+      "description": {
+        "en": "Unquantized FP32 Vietnamese VITS ONNX pack with 4 generic default voices (Ngọc Huyền, Nữ dịu dàng, Nam trầm, Mạnh Dũng), bundled VietNormalizer dictionaries, and 22 optional downloadable FP32 voices. Upstream: https://github.com/nghimestudio/nghitts and https://github.com/nghimestudio/vietnormalizer.",
+        "vi": "Gói giọng đọc tiếng Việt VITS ONNX gốc FP32 gồm 4 giọng mặc định (Ngọc Huyền, Nữ dịu dàng, Nam trầm, Mạnh Dũng), từ điển VietNormalizer tích hợp sẵn và 22 giọng tùy chọn FP32 tải thêm. Nguồn gốc: https://github.com/nghimestudio/nghitts và https://github.com/nghimestudio/vietnormalizer."
+      },
+      "version": "models-v4",
+      "languages": [
+        "vi"
+      ],
+      "license": "MIT",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": true,
+      "files": [
+        {
+          "path": "piper-vi-original.zip",
+          "sizeBytes": 233906884,
+          "sha256": "29ee097140d888f4ff16fca7b6b9dfd60bf6f804b6333b14aa91df0de7dce06c",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/piper-vi-original.zip",
+          "archive": true
+        }
+      ],
+      "optionalVoices": [
+        {
+          "id": "ngocngan3701",
+          "name": "Ngọc Ngạn",
+          "files": [
+            {
+              "path": "original-ngocngan3701.onnx",
+              "sizeBytes": 63516050,
+              "sha256": "c03a71201f51336fe937f12e54781520cb3bf629fa6adb3943314e29a58a9133",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-ngocngan3701.onnx"
+            }
+          ]
+        },
+        {
+          "id": "vietthao3886",
+          "name": "Việt Thảo",
+          "files": [
+            {
+              "path": "original-vietthao3886.onnx",
+              "sizeBytes": 63516050,
+              "sha256": "f8cad266cfed6018390752326373379411b85efcfca21441e41e31a5aa4a6daf",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-vietthao3886.onnx"
+            }
+          ]
+        },
+        {
+          "id": "duyoryx3175",
+          "name": "Duy Oryx",
+          "files": [
+            {
+              "path": "original-duyoryx3175.onnx",
+              "sizeBytes": 63516050,
+              "sha256": "0d6f6b95eee7256f18115c09ad1cbdb69acddf87761549ec1a7decd19a4eba5c",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-duyoryx3175.onnx"
+            }
+          ]
+        },
+        {
+          "id": "tranthanh3870",
+          "name": "Trấn Thành",
+          "files": [
+            {
+              "path": "original-tranthanh3870.onnx",
+              "sizeBytes": 63516050,
+              "sha256": "c3235ad51d99f5ce7d147ceb28db2ad2fe3500131d8ec77e804e6451ec293759",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-tranthanh3870.onnx"
+            }
+          ]
+        },
+        {
+          "id": "mytam2794",
+          "name": "Mỹ Tâm",
+          "files": [
+            {
+              "path": "original-mytam2794.onnx",
+              "sizeBytes": 63516050,
+              "sha256": "9a0c576d3366aa336ab56d782e2a0db174a26f6a1629cf418d2cf059d45ff6c1",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-mytam2794.onnx"
+            }
+          ]
+        },
+        {
+          "id": "banmai",
+          "name": "Ban Mai",
+          "files": [
+            {
+              "path": "original-banmai.onnx",
+              "sizeBytes": 63516050,
+              "sha256": "9f599998f244511edd3df757febc0653ee94bfdbe673740f25c98c9b9b374984",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-banmai.onnx"
+            }
+          ]
+        },
+        {
+          "id": "maiphuong",
+          "name": "Mai Phương",
+          "files": [
+            {
+              "path": "original-maiphuong.onnx",
+              "sizeBytes": 63516050,
+              "sha256": "3d8384d05a0569be1a0a4da12d7582e7d0500b1f55139584e70f310dac92b01b",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-maiphuong.onnx"
+            }
+          ]
+        },
+        {
+          "id": "phuongtrang",
+          "name": "Phương Trang",
+          "files": [
+            {
+              "path": "original-phuongtrang.onnx",
+              "sizeBytes": 63516050,
+              "sha256": "78e7f514503652a666e3e4b4d0d8fdc42f03d81a775a521b3119d1d7e6fc303f",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-phuongtrang.onnx"
+            }
+          ]
+        },
+        {
+          "id": "minhkhang",
+          "name": "Minh Khang",
+          "files": [
+            {
+              "path": "original-minhkhang.onnx",
+              "sizeBytes": 63516050,
+              "sha256": "3c95962901b3c3dd03d6de636625f6f3608877d69d7fb5cb20f9c26b202f3453",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-minhkhang.onnx"
+            }
+          ]
+        },
+        {
+          "id": "minhquang",
+          "name": "Minh Quang",
+          "files": [
+            {
+              "path": "original-minhquang.onnx",
+              "sizeBytes": 63516050,
+              "sha256": "0a559df4c4eaab442e0d2007f32888f87567900dfe1a4e9f1632f64070090e17",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-minhquang.onnx"
+            }
+          ]
+        },
+        {
+          "id": "minhthu",
+          "name": "Minh Thư",
+          "files": [
+            {
+              "path": "original-minhthu.onnx",
+              "sizeBytes": 63531379,
+              "sha256": "2c2f8b7ee799d4db6dbb64446c363e531368cbf9fcff20fa5ac4317f23611aec",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-minhthu.onnx"
+            }
+          ]
+        },
+        {
+          "id": "chieuthanh",
+          "name": "Chiều Thành",
+          "files": [
+            {
+              "path": "original-chieuthanh.onnx",
+              "sizeBytes": 63516050,
+              "sha256": "5b3059395e1d2f3d7499deaf3463615b5281c607465ea274d82ce84d93d61ac3",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-chieuthanh.onnx"
+            }
+          ]
+        },
+        {
+          "id": "lacphi",
+          "name": "Lạc Phi",
+          "files": [
+            {
+              "path": "original-lacphi.onnx",
+              "sizeBytes": 63516050,
+              "sha256": "c6e496c69c05f6043efd9967f0fb98d34b7cf94b0e698de43169253d34b318b2",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-lacphi.onnx"
+            }
+          ]
+        },
+        {
+          "id": "thanhphuong2",
+          "name": "Thanh Phương",
+          "files": [
+            {
+              "path": "original-thanhphuong2.onnx",
+              "sizeBytes": 63516050,
+              "sha256": "f7d806e82e785729caf950893c2caa19a94ca79acfa1cd0deb2fc654cd61df68",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-thanhphuong2.onnx"
+            }
+          ]
+        },
+        {
+          "id": "thientam",
+          "name": "Thiện Tâm",
+          "files": [
+            {
+              "path": "original-thientam.onnx",
+              "sizeBytes": 63516050,
+              "sha256": "2ac4616193b00c68d10997670ad617c6a3798a05262638b4811b2448e77c85dc",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-thientam.onnx"
+            }
+          ]
+        },
+        {
+          "id": "vunga",
+          "name": "Vũ Nga",
+          "files": [
+            {
+              "path": "original-vunga.onnx",
+              "sizeBytes": 63531379,
+              "sha256": "8cd83983d719c97b4928354b709cbf48cfc9928443762fe7279463f7203c04ba",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-vunga.onnx"
+            }
+          ]
+        },
+        {
+          "id": "taian4",
+          "name": "Tài An",
+          "files": [
+            {
+              "path": "original-taian4.onnx",
+              "sizeBytes": 63516050,
+              "sha256": "45f5e1eab57f84361d109f1b0ff9a512151bd78a0a675351a633be12101e2877",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-taian4.onnx"
+            }
+          ]
+        },
+        {
+          "id": "yannew",
+          "name": "Yan",
+          "files": [
+            {
+              "path": "original-yannew.onnx",
+              "sizeBytes": 63516050,
+              "sha256": "8cf8f0ae89cf205da78e515598c09fffb2cdcdb675f6241b90b9472e97a5d58a",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-yannew.onnx"
+            }
+          ]
+        },
+        {
+          "id": "adam1",
+          "name": "Adam",
+          "files": [
+            {
+              "path": "original-adam1.onnx",
+              "sizeBytes": 63531379,
+              "sha256": "90e73d171447825fa8442fea8bf39c54bcfb206958f05170361e0fa3ba5c48eb",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-adam1.onnx"
+            }
+          ]
+        },
+        {
+          "id": "mattheo1",
+          "name": "Mattheo",
+          "files": [
+            {
+              "path": "original-mattheo1.onnx",
+              "sizeBytes": 63516050,
+              "sha256": "ca26161186b359de3bb4e28b2fe86a4e9658c02fe27f369fe5e9469c683b434c",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-mattheo1.onnx"
+            }
+          ]
+        },
+        {
+          "id": "kinhphat",
+          "name": "Kinh Phật",
+          "files": [
+            {
+              "path": "original-kinhphat.onnx",
+              "sizeBytes": 63531379,
+              "sha256": "01e4dc4b3930538f01ae4bef11dd17655e42c87e9bb01bb37f1a7514bdc44eed",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-kinhphat.onnx"
+            }
+          ]
+        },
+        {
+          "id": "trumpviet",
+          "name": "Trump Việt",
+          "files": [
+            {
+              "path": "original-trumpviet.onnx",
+              "sizeBytes": 63531379,
+              "sha256": "5c10ead42416bf160257ecaa0a092b8b9af8277750b93fccdffd2e7c7ea36428",
+              "sourceType": "github",
+              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-trumpviet.onnx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kokoro-vi",
+      "family": "kokoro",
+      "name": "Kokoro TTS",
+      "summary": {
+        "en": "Warm & natural",
+        "vi": "Ấm áp & tự nhiên"
+      },
+      "description": {
+        "en": "Selective INT8+FP32 Vietnamese Kokoro ONNX pack with 14 preset voices. Encoder/decoder quantized to INT8 while the iSTFTNet generator (/decoder/generator/) stays FP32 for clean audio. Upstream: https://huggingface.co/contextboxai/Kokoro-Vietnamese (project: https://github.com/iamdinhthuan/Kokoro-Vietnamese).",
+        "vi": "Gói giọng đọc tiếng Việt Kokoro ONNX lượng tử hóa chọn lọc INT8+FP32 gồm 14 giọng. Bộ mã hóa/giải mã dùng INT8 trong khi bộ tạo sóng iSTFTNet (/decoder/generator/) giữ FP32 để âm thanh sạch. Nguồn gốc: https://huggingface.co/contextboxai/Kokoro-Vietnamese (dự án: https://github.com/iamdinhthuan/Kokoro-Vietnamese)."
+      },
+      "version": "models-v6",
+      "languages": [
+        "vi"
+      ],
+      "license": "Apache-2.0",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": true,
+      "files": [
+        {
+          "path": "kokoro-vi.zip",
+          "sizeBytes": 111571061,
+          "sha256": "292ae0a79ff726c71c44c055268f1be9f6fb11a280ebb87204f5d4601d6a2475",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/kokoro-vi.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "kokoro-vi-original",
+      "family": "kokoro",
+      "name": "Kokoro TTS",
+      "summary": {
+        "en": "Warm & crisp",
+        "vi": "Ấm áp & sắc nét"
+      },
+      "description": {
+        "en": "Unquantized FP32 Vietnamese Kokoro ONNX pack with 14 preset voices. Upstream: https://huggingface.co/contextboxai/Kokoro-Vietnamese (project: https://github.com/iamdinhthuan/Kokoro-Vietnamese).",
+        "vi": "Gói giọng đọc tiếng Việt Kokoro ONNX gốc FP32 gồm 14 giọng. Nguồn gốc: https://huggingface.co/contextboxai/Kokoro-Vietnamese (dự án: https://github.com/iamdinhthuan/Kokoro-Vietnamese)."
+      },
+      "version": "models-v2",
+      "languages": [
+        "vi"
+      ],
+      "license": "Apache-2.0",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": true,
+      "files": [
+        {
+          "path": "kokoro-vi-original.zip",
+          "sizeBytes": 301870658,
+          "sha256": "e81ed23fbe4e1cc4d34e7ac34aaac93a8becfd32d2203dd74e980d81823fb9bd",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v2/kokoro-vi-original.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "piper-en",
+      "family": "piper-en",
+      "name": "Piper TTS",
+      "summary": {
+        "en": "Fast & lightweight",
+        "vi": "Nhanh & siêu nhẹ"
+      },
+      "description": {
+        "en": "Selective INT8+FP32 English Rhasspy Piper ONNX pack with Lessac (US) and Cori (UK) voices plus Misaki US/GB lexicons. HiFi-GAN vocoder (/dec/) and duration predictor (/dp/) stay FP32. Upstream: https://huggingface.co/rhasspy/piper-voices and https://github.com/hexgrad/misaki.",
+        "vi": "Gói giọng đọc tiếng Anh Rhasspy Piper ONNX lượng tử hóa chọn lọc INT8+FP32 gồm giọng Lessac (Mỹ) và Cori (Anh) kèm từ điển Misaki US/GB. Bộ giải mã âm thanh (/dec/) và dự đoán thời lượng (/dp/) giữ FP32. Nguồn gốc: https://huggingface.co/rhasspy/piper-voices và https://github.com/hexgrad/misaki."
+      },
+      "version": "models-v5",
+      "languages": [
+        "en"
+      ],
+      "license": "MIT",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": true,
+      "files": [
+        {
+          "path": "piper-en.zip",
+          "sizeBytes": 37070002,
+          "sha256": "7148492df96c4fee736c04c4402297f31685321cb11f12174d2398a44667045a",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v5/piper-en.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "piper-en-original",
+      "family": "piper-en",
+      "name": "Piper TTS",
+      "summary": {
+        "en": "Fast & crystal clear",
+        "vi": "Nhanh & trong trẻo"
+      },
+      "description": {
+        "en": "Unquantized FP32 English Rhasspy Piper ONNX pack with Lessac (US) and Cori (UK) voices plus Misaki US/GB lexicons. Upstream: https://huggingface.co/rhasspy/piper-voices and https://github.com/hexgrad/misaki.",
+        "vi": "Gói giọng đọc tiếng Anh Rhasspy Piper ONNX gốc FP32 gồm giọng Lessac (Mỹ) và Cori (Anh) kèm từ điển Misaki US/GB. Nguồn gốc: https://huggingface.co/rhasspy/piper-voices và https://github.com/hexgrad/misaki."
+      },
+      "version": "models-v2",
+      "languages": [
+        "en"
+      ],
+      "license": "MIT",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": true,
+      "files": [
+        {
+          "path": "piper-en-original.zip",
+          "sizeBytes": 118178941,
+          "sha256": "d32c48ae98dd5c46ccc6277e0774b8132371574982d6802a2cd4e8f7313ef54c",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v2/piper-en-original.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "kokoro-en",
+      "family": "kokoro-en",
+      "name": "Kokoro TTS",
+      "summary": {
+        "en": "Smooth & natural",
+        "vi": "Mượt mà & tự nhiên"
+      },
+      "description": {
+        "en": "Selective INT8+FP32 English Kokoro-82M v1.0 ONNX pack with 8 US/UK voices and Misaki lexicons. iSTFTNet generator (/decoder/decoder/generator/) stays FP32. Upstream: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX (project: https://github.com/hexgrad/kokoro).",
+        "vi": "Gói giọng đọc tiếng Anh Kokoro-82M v1.0 ONNX lượng tử hóa chọn lọc INT8+FP32 gồm 8 giọng Mỹ/Anh và từ điển Misaki. Bộ tạo sóng iSTFTNet (/decoder/decoder/generator/) giữ FP32. Nguồn gốc: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX (dự án: https://github.com/hexgrad/kokoro)."
+      },
+      "version": "models-v6",
+      "languages": [
+        "en"
+      ],
+      "license": "Apache-2.0",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": true,
+      "files": [
+        {
+          "path": "kokoro-en.zip",
+          "sizeBytes": 116865305,
+          "sha256": "21acd8ba0a5e3672c3ca13a424a92058469e153738c2af13fb1b6b60198ddbca",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/kokoro-en.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "kokoro-en-original",
+      "family": "kokoro-en",
+      "name": "Kokoro TTS",
+      "summary": {
+        "en": "Smooth & crisp",
+        "vi": "Mượt mà & sắc nét"
+      },
+      "description": {
+        "en": "Unquantized FP32 English Kokoro-82M v1.0 ONNX pack with 8 US/UK voices and Misaki lexicons. Upstream: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX (project: https://github.com/hexgrad/kokoro).",
+        "vi": "Gói giọng đọc tiếng Anh Kokoro-82M v1.0 ONNX gốc FP32 gồm 8 giọng Mỹ/Anh và từ điển Misaki. Nguồn gốc: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX (dự án: https://github.com/hexgrad/kokoro)."
+      },
+      "version": "models-v6",
+      "languages": [
+        "en"
+      ],
+      "license": "Apache-2.0",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": true,
+      "files": [
+        {
+          "path": "kokoro-en-original.zip",
+          "sizeBytes": 306830998,
+          "sha256": "ae5c24578e9a5832fa547a2a56850afb048aaf6696db5f65f7b9a84e9f98231f",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/kokoro-en-original.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "vieneu-nano",
+      "family": "vieneu",
+      "name": "VieNeu v3 Nano",
+      "summary": {
+        "en": "Balanced & bilingual",
+        "vi": "Cân bằng & song ngữ"
+      },
+      "description": {
+        "en": "Selective INT8+FP32 bilingual Vietnamese/English VieNeu v3 Nano (24 kHz, 11 preset voices). text_encoder and vector_estimator are INT8 while duration_predictor and codec_decoder stay FP32. Upstream: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano (project: https://github.com/pnnbao97/VieNeu-TTS).",
+        "vi": "Gói giọng đọc song ngữ Việt/Anh VieNeu v3 Nano (24 kHz, 11 giọng) lượng tử hóa chọn lọc INT8+FP32. text_encoder và vector_estimator dùng INT8 trong khi duration_predictor và codec_decoder giữ FP32. Nguồn gốc: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano (dự án: https://github.com/pnnbao97/VieNeu-TTS)."
+      },
+      "version": "models-v6",
+      "languages": [
+        "vi",
+        "en"
+      ],
+      "license": "Apache-2.0",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": true,
+      "files": [
+        {
+          "path": "vieneu-v3-nano.zip",
+          "sizeBytes": 141104914,
+          "sha256": "3118fc592324df31532e9af18335446de4424dfa9e12c39d4e80a62444e2eb1d",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/vieneu-v3-nano.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "vieneu-nano-original",
+      "family": "vieneu",
+      "name": "VieNeu v3 Nano",
+      "summary": {
+        "en": "Crisp & bilingual",
+        "vi": "Sắc nét & song ngữ"
+      },
+      "description": {
+        "en": "Unquantized FP32 bilingual Vietnamese/English VieNeu v3 Nano (24 kHz, 11 preset voices). Upstream: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano (project: https://github.com/pnnbao97/VieNeu-TTS).",
+        "vi": "Gói giọng đọc song ngữ Việt/Anh VieNeu v3 Nano gốc FP32 (24 kHz, 11 giọng). Nguồn gốc: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano (dự án: https://github.com/pnnbao97/VieNeu-TTS)."
+      },
+      "version": "models-v1",
+      "languages": [
+        "vi",
+        "en"
+      ],
+      "license": "Apache-2.0",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": true,
+      "files": [
+        {
+          "path": "vieneu-v3-nano.zip",
+          "sizeBytes": 277919816,
+          "sha256": "9e557762d82bb4c4d8f79ff401cceb513401b213ab556488c3855118bedf3ab0",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v1/vieneu-v3-nano.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "vieneu-turbo",
+      "family": "vieneu-turbo",
+      "name": "VieNeu v3 Turbo",
+      "summary": {
+        "en": "Rich & lifelike",
+        "vi": "Chân thực & sống động"
+      },
+      "description": {
+        "en": "Bilingual Vietnamese/English VieNeu v3 Turbo (48 kHz preset voices) with high expressiveness. Upstream: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo (project: https://github.com/pnnbao97/VieNeu-TTS).",
+        "vi": "Gói giọng đọc song ngữ Việt/Anh VieNeu v3 Turbo (48 kHz) với độ chân thực và biểu cảm cao. Nguồn gốc: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo (dự án: https://github.com/pnnbao97/VieNeu-TTS)."
+      },
+      "version": "models-v1",
+      "languages": [
+        "vi",
+        "en"
+      ],
+      "license": "Apache-2.0",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": true,
+      "files": [
+        {
+          "path": "vieneu-v3-turbo.zip",
+          "sizeBytes": 169211760,
+          "sha256": "dc124523d61d97536d8b197be89b0de1cca7fffb011b0c370b926dd9986f3bc3",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v1/vieneu-v3-turbo.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "zerotts",
+      "family": "zerotts",
+      "name": "ZeroTTS",
+      "summary": {
+        "en": "Expressive storytelling",
+        "vi": "Truyền cảm & giàu cảm xúc"
+      },
+      "description": {
+        "en": "INT8 quantized bilingual Vietnamese/English ZeroTTS (48 kHz preset voices) tuned for expressive storytelling. Upstream: https://huggingface.co/zeroweight-ai/ZeroTTS (project: https://github.com/zeroweight-ai/ZeroTTS).",
+        "vi": "Gói giọng đọc song ngữ Việt/Anh ZeroTTS lượng tử hóa INT8 (48 kHz) giàu cảm xúc cho kể chuyện. Nguồn gốc: https://huggingface.co/zeroweight-ai/ZeroTTS (dự án: https://github.com/zeroweight-ai/ZeroTTS)."
+      },
+      "version": "models-v1",
+      "languages": [
+        "vi",
+        "en"
+      ],
+      "license": "MIT",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": true,
+      "files": [
+        {
+          "path": "zerotts-int8.zip",
+          "sizeBytes": 280254776,
+          "sha256": "f8808af3e4ac01ef3935cea9a6be808ec5be96631603f61bb09a9ddf8770af6f",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v1/zerotts-int8.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "zerotts-original",
+      "family": "zerotts",
+      "name": "ZeroTTS",
+      "summary": {
+        "en": "Studio-grade storytelling",
+        "vi": "Truyền cảm chuẩn phòng thu"
+      },
+      "description": {
+        "en": "Unquantized FP32 bilingual Vietnamese/English ZeroTTS (48 kHz preset voices) for maximum storytelling fidelity. Upstream: https://huggingface.co/zeroweight-ai/ZeroTTS (project: https://github.com/zeroweight-ai/ZeroTTS).",
+        "vi": "Gói giọng đọc song ngữ Việt/Anh ZeroTTS gốc FP32 (48 kHz) chuẩn phòng thu cho kể chuyện. Nguồn gốc: https://huggingface.co/zeroweight-ai/ZeroTTS (dự án: https://github.com/zeroweight-ai/ZeroTTS)."
+      },
+      "version": "models-v2",
+      "languages": [
+        "vi",
+        "en"
+      ],
+      "license": "MIT",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": true,
+      "files": [
+        {
+          "path": "zerotts-original.zip",
+          "sizeBytes": 838170139,
+          "sha256": "889a871e42d9f0778a0a66f5a7a429611a2a16667b5908c0efb241865f2ae0e2",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v2/zerotts-original.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "korva-vi",
+      "family": "supertonic",
+      "name": "KorvaTTS",
+      "summary": {
+        "en": "Code-switching & lightweight",
+        "vi": "Song ngữ mượt & nhẹ"
+      },
+      "description": {
+        "en": "Selective INT8+FP32 Vietnamese-first 44.1 kHz flow-matching TTS with English code-switching (Supertonic 3 architecture trained from scratch) and 10 voices: Bảo Kim, Gia Bảo, Hoàng Nam, Hữu Đạt, Khánh Vy, Ngọc Huyền, Phương Linh, Quang Huy, Quỳnh Như, Thanh Phong. duration_predictor.onnx and vocoder.onnx stay in FP32. Upstream: https://huggingface.co/dogenthq/KorvaTTS and https://github.com/dogenthq/KorvaTTS.",
+        "vi": "Gói giọng đọc tiếng Việt 44.1 kHz (kiến trúc Supertonic 3 flow-matching tự huấn luyện) lượng tử hóa chọn lọc INT8+FP32, đọc tự nhiên từ tiếng Anh xen kẽ, gồm 10 giọng: Bảo Kim, Gia Bảo, Hoàng Nam, Hữu Đạt, Khánh Vy, Ngọc Huyền, Phương Linh, Quang Huy, Quỳnh Như, Thanh Phong. duration_predictor.onnx và vocoder.onnx giữ FP32. Nguồn gốc: https://huggingface.co/dogenthq/KorvaTTS và https://github.com/dogenthq/KorvaTTS."
+      },
+      "version": "models-v7",
+      "languages": [
+        "vi",
+        "en"
+      ],
+      "license": "Apache-2.0",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": false,
+      "files": [
+        {
+          "path": "korva-vi.zip",
+          "sizeBytes": 153834306,
+          "sha256": "e6e6ea4b775ae45d3b4b9845345b1ffbd8c0e3521e79d739c0f55341d3d7ac75",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v7/korva-vi.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "korva-vi-original",
+      "family": "supertonic",
+      "name": "KorvaTTS",
+      "summary": {
+        "en": "Code-switching & studio crisp",
+        "vi": "Song ngữ mượt & sắc nét"
+      },
+      "description": {
+        "en": "Unquantized FP32 Vietnamese-first 44.1 kHz flow-matching TTS with English code-switching (Supertonic 3 architecture trained from scratch) and 10 voices: Bảo Kim, Gia Bảo, Hoàng Nam, Hữu Đạt, Khánh Vy, Ngọc Huyền, Phương Linh, Quang Huy, Quỳnh Như, Thanh Phong. Upstream: https://huggingface.co/dogenthq/KorvaTTS and https://github.com/dogenthq/KorvaTTS.",
+        "vi": "Gói giọng đọc tiếng Việt 44.1 kHz gốc FP32 (kiến trúc Supertonic 3 flow-matching tự huấn luyện), đọc tự nhiên từ tiếng Anh xen kẽ, gồm 10 giọng: Bảo Kim, Gia Bảo, Hoàng Nam, Hữu Đạt, Khánh Vy, Ngọc Huyền, Phương Linh, Quang Huy, Quỳnh Như, Thanh Phong. Nguồn gốc: https://huggingface.co/dogenthq/KorvaTTS và https://github.com/dogenthq/KorvaTTS."
+      },
+      "version": "models-v7",
+      "languages": [
+        "vi",
+        "en"
+      ],
+      "license": "Apache-2.0",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": false,
+      "files": [
+        {
+          "path": "korva-vi-original.zip",
+          "sizeBytes": 370089017,
+          "sha256": "84729b0ff71d44bdb22390630104b80f18e3586df74ff69b1e536abe8f515785",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v7/korva-vi-original.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "supertonic-3",
+      "family": "supertonic",
+      "name": "Supertonic 3",
+      "summary": {
+        "en": "31 languages & fast",
+        "vi": "31 ngôn ngữ & nhanh"
+      },
+      "description": {
+        "en": "Selective INT8+FP32 multilingual 44.1 kHz flow-matching ONNX TTS supporting 31 languages with 10 preset voice styles (F1-F5, M1-M5). duration_predictor.onnx and vocoder.onnx stay in FP32. Licensed under OpenRAIL-M. Upstream: https://huggingface.co/supertone-oss-archive/supertonic-3 and https://github.com/supertone-oss-archive/supertonic.",
+        "vi": "Gói giọng đọc đa ngôn ngữ 44.1 kHz Supertonic 3 lượng tử hóa chọn lọc INT8+FP32, hỗ trợ 31 ngôn ngữ với 10 phong cách giọng (F1-F5, M1-M5). duration_predictor.onnx và vocoder.onnx giữ FP32. Giấy phép OpenRAIL-M. Nguồn gốc: https://huggingface.co/supertone-oss-archive/supertonic-3 và https://github.com/supertone-oss-archive/supertonic."
+      },
+      "version": "models-v7",
+      "languages": [
+        "en",
+        "vi",
+        "ko",
+        "ja",
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "es",
+        "et",
+        "fi",
+        "fr",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "lt",
+        "lv",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sv",
+        "tr",
+        "uk"
+      ],
+      "license": "OpenRAIL-M",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": false,
+      "files": [
+        {
+          "path": "supertonic-3.zip",
+          "sizeBytes": 152699742,
+          "sha256": "77cf8dc6d05a6b25131cad63b134b103638771237c2497ad5ee96fcd03f05c73",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v7/supertonic-3.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "supertonic-3-original",
+      "family": "supertonic",
+      "name": "Supertonic 3",
+      "summary": {
+        "en": "31 languages & studio crisp",
+        "vi": "31 ngôn ngữ & sắc nét"
+      },
+      "description": {
+        "en": "Unquantized FP32 multilingual 44.1 kHz flow-matching ONNX TTS supporting 31 languages with 10 preset voice styles (F1-F5, M1-M5). Licensed under OpenRAIL-M. Upstream: https://huggingface.co/supertone-oss-archive/supertonic-3 and https://github.com/supertone-oss-archive/supertonic.",
+        "vi": "Gói giọng đọc đa ngôn ngữ 44.1 kHz gốc FP32 Supertonic 3, hỗ trợ 31 ngôn ngữ với 10 phong cách giọng (F1-F5, M1-M5). Giấy phép OpenRAIL-M. Nguồn gốc: https://huggingface.co/supertone-oss-archive/supertonic-3 và https://github.com/supertone-oss-archive/supertonic."
+      },
+      "version": "models-v7",
+      "languages": [
+        "en",
+        "vi",
+        "ko",
+        "ja",
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "es",
+        "et",
+        "fi",
+        "fr",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "lt",
+        "lv",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sv",
+        "tr",
+        "uk"
+      ],
+      "license": "OpenRAIL-M",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": false,
+      "files": [
+        {
+          "path": "supertonic-3-original.zip",
+          "sizeBytes": 371048490,
+          "sha256": "5d2c53ed921f2177c28e28208c1cfa6d8472628bd5f40d7d279507d06d2c3cf3",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v7/supertonic-3-original.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "vifasttts-vi",
+      "family": "vifasttts",
+      "name": "ViFastTts",
+      "summary": {
+        "en": "Ultra-fast Vietnamese (research)",
+        "vi": "Siêu nhanh (nghiên cứu)"
+      },
+      "description": {
+        "en": "Selective INT8+FP32 Vietnamese 24 kHz TTS (6.1M syllable-ID acoustic model + 13.5M Vocos ONNX vocoder). acoustic.onnx is quantized to INT8 while preserving ONNX metadata and vocoder.onnx stays in FP32. Non-commercial / research only under CC-BY-NC-4.0 due to the pnnbao-ump/ngochuyen_voice dataset. Upstream: https://huggingface.co/dvchd/vifasttts-ngochuyen-small and https://github.com/vifast-oss/ViFastTts.",
+        "vi": "Gói giọng đọc tiếng Việt 24 kHz ViFastTts lượng tử hóa chọn lọc INT8+FP32 (acoustic 6.1M + Vocos vocoder 13.5M). acoustic.onnx dùng INT8 (giữ nguyên metadata ONNX) và vocoder.onnx giữ FP32. Chỉ dùng cho nghiên cứu / phi thương mại theo giấy phép CC-BY-NC-4.0 (dataset pnnbao-ump/ngochuyen_voice). Nguồn gốc: https://huggingface.co/dvchd/vifasttts-ngochuyen-small và https://github.com/vifast-oss/ViFastTts."
+      },
+      "version": "models-v7",
+      "languages": [
+        "vi"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": false,
+      "files": [
+        {
+          "path": "vifasttts-vi.zip",
+          "sizeBytes": 59153051,
+          "sha256": "f429fba83eb770e50c7506dc2aaf39e51606ba822d42be8067a24197bea0a9ee",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v7/vifasttts-vi.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "vifasttts-vi-original",
+      "family": "vifasttts",
+      "name": "ViFastTts",
+      "summary": {
+        "en": "Ultra-fast FP32 (research)",
+        "vi": "Siêu nhanh FP32 (nghiên cứu)"
+      },
+      "description": {
+        "en": "Unquantized FP32 Vietnamese 24 kHz TTS (6.1M syllable-ID acoustic model + 13.5M Vocos ONNX vocoder). Non-commercial / research only under CC-BY-NC-4.0 due to the pnnbao-ump/ngochuyen_voice dataset. Upstream: https://huggingface.co/dvchd/vifasttts-ngochuyen-small and https://github.com/vifast-oss/ViFastTts.",
+        "vi": "Gói giọng đọc tiếng Việt 24 kHz gốc FP32 ViFastTts (acoustic 6.1M + Vocos vocoder 13.5M). Chỉ dùng cho nghiên cứu / phi thương mại theo giấy phép CC-BY-NC-4.0 (dataset pnnbao-ump/ngochuyen_voice). Nguồn gốc: https://huggingface.co/dvchd/vifasttts-ngochuyen-small và https://github.com/vifast-oss/ViFastTts."
+      },
+      "version": "models-v7",
+      "languages": [
+        "vi"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": false,
+      "files": [
+        {
+          "path": "vifasttts-vi-original.zip",
+          "sizeBytes": 79426868,
+          "sha256": "afe0b8d94d7ff6090ce7c24a293cdf8c37e0f2fbe82dd18762d91eb4e5ba8b78",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v7/vifasttts-vi-original.zip",
+          "archive": true
+        }
+      ]
+    }
+  ]
+}

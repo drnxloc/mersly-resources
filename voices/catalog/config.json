@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "tag": "models-v7",
+  "repository": "drnxloc/mersly-resources",
+  "modelOrder": [
+    "piper-vi",
+    "piper-vi-original",
+    "kokoro-vi",
+    "kokoro-vi-original",
+    "piper-en",
+    "piper-en-original",
+    "kokoro-en",
+    "kokoro-en-original",
+    "vieneu-nano",
+    "vieneu-nano-original",
+    "vieneu-turbo",
+    "zerotts",
+    "zerotts-original",
+    "korva-vi",
+    "korva-vi-original",
+    "supertonic-3",
+    "supertonic-3-original",
+    "vifasttts-vi",
+    "vifasttts-vi-original"
+  ]
+}

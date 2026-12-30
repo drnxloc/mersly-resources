@@ -1,0 +1,169 @@
+{
+  "languages": [
+    { "code": "en", "segmentation": "words", "maxWindow": 4, "foldDiacritics": false, "aliases": ["en"], "inflection": "none" },
+    { "code": "vi", "segmentation": "words", "maxWindow": 4, "foldDiacritics": true, "aliases": ["vi"], "inflection": "none" },
+    { "code": "zh", "segmentation": "chars", "maxWindow": 8, "foldDiacritics": false, "aliases": ["zh", "zh-hk"], "inflection": "none" },
+    { "code": "ja", "segmentation": "chars", "maxWindow": 10, "foldDiacritics": false, "aliases": ["ja"], "inflection": "ja" },
+    { "code": "ko", "segmentation": "prefix", "maxWindow": 10, "foldDiacritics": false, "aliases": ["ko"], "inflection": "ko" }
+  ],
+  "sources": [
+    {
+      "key": "cc-cedict",
+      "adapter": "cedict",
+      "name": "CC-CEDICT",
+      "url": "https://cc-cedict.org/wiki/",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "CC-CEDICT by MDBG and its contributors",
+      "options": { "glossLang": "en" }
+    },
+    {
+      "key": "cvdict",
+      "adapter": "cedict",
+      "name": "CVDICT",
+      "url": "https://github.com/ph0ngp/CVDICT",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "CVDICT by Phong Phan, derived from CC-CEDICT",
+      "options": { "glossLang": "vi" }
+    },
+    {
+      "key": "jmdict",
+      "adapter": "jmdict",
+      "name": "JMdict",
+      "url": "https://www.edrdg.org/jmdict/j_jmdict.html",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://www.edrdg.org/edrdg/licence.html",
+      "attribution": "JMdict by the Electronic Dictionary Research and Development Group",
+      "options": { "glossLang": "en" }
+    },
+    {
+      "key": "krdict",
+      "adapter": "krdict",
+      "name": "한국어기초사전 (KRDict)",
+      "url": "https://krdict.korean.go.kr/",
+      "licence": "CC BY-SA 2.0 KR",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/",
+      "attribution": "National Institute of Korean Language, 한국어기초사전",
+      "options": { "equivalentLanguage": "베트남어" }
+    },
+    {
+      "key": "fvdp-en-vi",
+      "adapter": "fvdp",
+      "name": "Free Vietnamese Dictionary Project (Anh-Việt)",
+      "url": "https://www.informatik.uni-leipzig.de/~duc/Dict/",
+      "licence": "GPL-2.0-or-later",
+      "licenceUrl": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+      "attribution": "Free Vietnamese Dictionary Project (FVDP) by Ho Ngoc Duc and contributors (incorporating VACETS technical terms)",
+      "options": { "glossLang": "vi" }
+    },
+    {
+      "key": "fvdp-vi-en",
+      "adapter": "fvdp",
+      "name": "Free Vietnamese Dictionary Project (Việt-Anh)",
+      "url": "https://www.informatik.uni-leipzig.de/~duc/Dict/",
+      "licence": "GPL-2.0-or-later",
+      "licenceUrl": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+      "attribution": "Free Vietnamese Dictionary Project (FVDP) by Ho Ngoc Duc and contributors",
+      "options": { "glossLang": "en" }
+    },
+    {
+      "key": "kaikki-simple-en-en",
+      "adapter": "kaikki",
+      "name": "Simple English Wiktionary via kaikki.org",
+      "url": "https://kaikki.org/dictionary/rawdata.html",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Simple English Wiktionary contributors; extracted with wiktextract by Tatu Ylonen",
+      "options": { "mode": "definitions", "glossLang": "en" }
+    },
+    {
+      "key": "kaikki-viwikt-vi-vi",
+      "adapter": "kaikki",
+      "name": "Wiktionary (Vietnamese edition) via kaikki.org",
+      "url": "https://kaikki.org/viwiktionary/",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Vietnamese Wiktionary contributors (incorporating FVDP by Ho Ngoc Duc); extracted with wiktextract by Tatu Ylonen",
+      "options": { "mode": "definitions", "glossLang": "vi" }
+    },
+    {
+      "key": "kaikki-viwikt-en-vi",
+      "adapter": "kaikki",
+      "name": "Wiktionary (Vietnamese edition) via kaikki.org",
+      "url": "https://kaikki.org/viwiktionary/",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Vietnamese Wiktionary contributors (incorporating FVDP by Ho Ngoc Duc); extracted with wiktextract by Tatu Ylonen",
+      "options": { "mode": "definitions", "glossLang": "vi" }
+    },
+    {
+      "key": "kaikki-en-vi",
+      "adapter": "kaikki",
+      "name": "Wiktionary (English edition) via kaikki.org",
+      "url": "https://kaikki.org/",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Wiktionary contributors; extracted with wiktextract by Tatu Ylonen",
+      "options": { "mode": "translations", "glossLang": "en" }
+    },
+    {
+      "key": "kaikki-vi-en",
+      "adapter": "kaikki",
+      "name": "Wiktionary (English edition) via kaikki.org",
+      "url": "https://kaikki.org/",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Wiktionary contributors; extracted with wiktextract by Tatu Ylonen",
+      "options": { "mode": "definitions", "glossLang": "en" }
+    },
+    {
+      "key": "kaikki-ko-en",
+      "adapter": "kaikki",
+      "name": "Wiktionary (English edition) via kaikki.org",
+      "url": "https://kaikki.org/",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Wiktionary contributors; extracted with wiktextract by Tatu Ylonen",
+      "options": { "mode": "definitions", "glossLang": "en", "romanSystem": "romaja" }
+    }
+  ],
+  "pairs": [
+    {
+      "from": "en",
+      "to": "vi",
+      "sources": ["fvdp-en-vi", "kaikki-viwikt-en-vi"],
+      "licence": "GPL-3.0-or-later",
+      "licenceUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "maxExamplesPerSense": 3
+    },
+    {
+      "from": "vi",
+      "to": "en",
+      "sources": ["fvdp-vi-en", "kaikki-vi-en"],
+      "licence": "GPL-3.0-or-later",
+      "licenceUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "maxExamplesPerSense": 3
+    },
+    {
+      "from": "en",
+      "to": "en",
+      "sources": ["kaikki-simple-en-en"],
+      "maxExamplesPerSense": 3
+    },
+    {
+      "from": "vi",
+      "to": "vi",
+      "sources": ["kaikki-viwikt-vi-vi"],
+      "maxExamplesPerSense": 3
+    },
+    { "from": "zh", "to": "vi", "sources": ["cvdict", "cc-cedict"] },
+    { "from": "ja", "to": "vi", "sources": ["jmdict"] },
+    { "from": "ko", "to": "vi", "sources": ["krdict", "kaikki-ko-en"] }
+  ],
+  "defaults": {
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "maxExamplesPerSense": 2
+  }
+}

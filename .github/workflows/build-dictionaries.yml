@@ -1,0 +1,114 @@
+name: Build and Release Dictionary Pack
+
+on:
+  workflow_dispatch:
+    inputs:
+      pair:
+        description: "Language pair to build"
+        required: true
+        type: choice
+        options:
+          - en-vi
+          - vi-en
+          - en-en
+          - vi-vi
+          - zh-vi
+          - ja-vi
+          - ko-vi
+      tag:
+        description: "Target GitHub Release tag (for example dict-2026-12)"
+        required: true
+        type: string
+      snapshot:
+        description: "Snapshot label (defaults to current UTC date YYYY-MM-DD)"
+        required: false
+        default: ""
+        type: string
+      source_overrides:
+        description: "Optional URL overrides (comma or newline separated key=https://... , required for krdict)"
+        required: false
+        default: ""
+        type: string
+      publish_release:
+        description: "Upload generated .jsonl.gz and .sha256 to GitHub Release"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Free disk space for large Wiktionary dumps
+        if: inputs.pair == 'en-vi' || inputs.pair == 'vi-en' || inputs.pair == 'en-en' || inputs.pair == 'vi-vi' || inputs.pair == 'ko-vi'
+        shell: bash
+        run: |
+          sudo rm -rf /usr/local/lib/android /opt/ghc || true
+          df -h
+      - name: Download source dumps
+        env:
+          PAIR: ${{ inputs.pair }}
+          OVERRIDES: ${{ inputs.source_overrides }}
+        shell: bash
+        run: |
+          ARGS=(--pair "$PAIR" --out-dir /tmp/dict-dumps --map-out /tmp/dict-dumps/map.json)
+          if [ -n "$OVERRIDES" ]; then
+            ARGS+=(--url-override "$OVERRIDES")
+          fi
+          dotnet run --configuration Release --project dictionaries/src/Mersly.DictionaryBuilder -- fetch-sources "${ARGS[@]}"
+      - name: Build dictionary import document
+        env:
+          PAIR: ${{ inputs.pair }}
+          SNAPSHOT_INPUT: ${{ inputs.snapshot }}
+        shell: bash
+        run: |
+          SNAP="${SNAPSHOT_INPUT:-$(date -u +%Y-%m-%d)}"
+          mkdir -p /tmp/dict-out
+          OUT="/tmp/dict-out/${PAIR}.jsonl.gz"
+
+          BUILD_ARGS=(--pair "$PAIR" --out "$OUT")
+          while IFS=$'\t' read -r key path; do
+            BUILD_ARGS+=(--source "${key}=${path}" --snapshot "${key}=${SNAP}")
+          done < <(jq -r 'to_entries[] | "\(.key)\t\(.value)"' /tmp/dict-dumps/map.json)
+
+          dotnet run --configuration Release --no-build --project dictionaries/src/Mersly.DictionaryBuilder -- build "${BUILD_ARGS[@]}" | tee /tmp/dict-out/build.log
+          sha256sum "$OUT" | tee "${OUT}.sha256"
+          echo "### Dictionary build (${PAIR}, snapshot=${SNAP})" >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/dict-out/build.log >> "$GITHUB_STEP_SUMMARY"
+          ls -lh "$OUT" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dict-${{ inputs.pair }}-${{ inputs.tag }}
+          path: |
+            /tmp/dict-out/${{ inputs.pair }}.jsonl.gz
+            /tmp/dict-out/${{ inputs.pair }}.jsonl.gz.sha256
+          retention-days: 7
+      - name: Publish to GitHub Release
+        if: inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          PAIR: ${{ inputs.pair }}
+        shell: bash
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Dictionary packs $TAG" --notes "Built via GitHub Actions workflow run ${{ github.run_id }}."
+          fi
+          gh release upload "$TAG" \
+            "/tmp/dict-out/${PAIR}.jsonl.gz" \
+            "/tmp/dict-out/${PAIR}.jsonl.gz.sha256" \
+            --clobber

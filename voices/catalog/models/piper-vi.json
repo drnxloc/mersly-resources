@@ -1,0 +1,347 @@
+{
+  "id": "piper-vi",
+  "family": "piper",
+  "name": "NghiTTS",
+  "summary": {
+    "en": "Fast & lightweight",
+    "vi": "Nhanh & siêu nhẹ"
+  },
+  "description": {
+    "en": "Selective INT8+FP32 Vietnamese VITS ONNX pack with 4 generic default voices (Ngọc Huyền, Nữ dịu dàng, Nam trầm, Mạnh Dũng), bundled VietNormalizer dictionaries, and 22 optional downloadable voices. HiFi-GAN vocoder (/dec/) and duration predictor (/dp/) stay in FP32. Upstream: https://github.com/nghimestudio/nghitts and https://github.com/nghimestudio/vietnormalizer.",
+    "vi": "Gói giọng đọc tiếng Việt VITS ONNX lượng tử hóa chọn lọc INT8+FP32 gồm 4 giọng mặc định (Ngọc Huyền, Nữ dịu dàng, Nam trầm, Mạnh Dũng), từ điển VietNormalizer tích hợp sẵn và 22 giọng tùy chọn tải thêm. Bộ giải mã âm thanh (/dec/) và dự đoán thời lượng (/dp/) giữ FP32. Nguồn gốc: https://github.com/nghimestudio/nghitts và https://github.com/nghimestudio/vietnormalizer."
+  },
+  "version": "models-v6",
+  "languages": [
+    "vi"
+  ],
+  "license": "MIT",
+  "sourceType": "github",
+  "repository": "drnxloc/mersly-resources",
+  "enabled": true,
+  "files": [
+    {
+      "path": "piper-vi.zip",
+      "sizeBytes": 72418645,
+      "sha256": "072fc7037384de5fb2e4f7a820be7cc4cd5b3ce93380fe9ca95c10a78953a35b",
+      "sourceType": "github",
+      "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/piper-vi.zip",
+      "archive": true
+    }
+  ],
+  "optionalVoices": [
+    {
+      "id": "ngocngan3701",
+      "name": "Ngọc Ngạn",
+      "files": [
+        {
+          "path": "ngocngan3701.onnx",
+          "sizeBytes": 23988215,
+          "sha256": "7ab265d875a4867c40523b4dc8df107b55519b466e20caef54e3f1e0e85c3da2",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/ngocngan3701.onnx"
+        }
+      ]
+    },
+    {
+      "id": "vietthao3886",
+      "name": "Việt Thảo",
+      "files": [
+        {
+          "path": "vietthao3886.onnx",
+          "sizeBytes": 23988215,
+          "sha256": "4a659e03e9958404ffc5c071eab5744843bcfdccbe72846222172ccd668a48c6",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/vietthao3886.onnx"
+        }
+      ]
+    },
+    {
+      "id": "duyoryx3175",
+      "name": "Duy Oryx",
+      "files": [
+        {
+          "path": "duyoryx3175.onnx",
+          "sizeBytes": 23988215,
+          "sha256": "bb419982d3624560eef5ee9b77b5b5e7bf935d046155ce5ec991e678fbb3f06d",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/duyoryx3175.onnx"
+        }
+      ]
+    },
+    {
+      "id": "tranthanh3870",
+      "name": "Trấn Thành",
+      "files": [
+        {
+          "path": "tranthanh3870.onnx",
+          "sizeBytes": 23988215,
+          "sha256": "b1058fae6b8ed00b6408e4604648863cf68575655d66739df8334825823861e5",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/tranthanh3870.onnx"
+        }
+      ]
+    },
+    {
+      "id": "mytam2794",
+      "name": "Mỹ Tâm",
+      "files": [
+        {
+          "path": "mytam2794.onnx",
+          "sizeBytes": 23988215,
+          "sha256": "a83c6ff47f96dccd6616943e18bd6c89e15b1fd3d4acc5cf91ccc94951ad6bb4",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/mytam2794.onnx"
+        }
+      ]
+    },
+    {
+      "id": "banmai",
+      "name": "Ban Mai",
+      "files": [
+        {
+          "path": "banmai.onnx",
+          "sizeBytes": 23988215,
+          "sha256": "4e6690828a185ae60b5326de9447a540ac6b1563805a1866a640512fadf25a55",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/banmai.onnx"
+        }
+      ]
+    },
+    {
+      "id": "maiphuong",
+      "name": "Mai Phương",
+      "files": [
+        {
+          "path": "maiphuong.onnx",
+          "sizeBytes": 23988215,
+          "sha256": "cacc5af11e14ed12283fbb33f732caa1b549423acc627f9c696a41b69fc6891f",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/maiphuong.onnx"
+        }
+      ]
+    },
+    {
+      "id": "phuongtrang",
+      "name": "Phương Trang",
+      "files": [
+        {
+          "path": "phuongtrang.onnx",
+          "sizeBytes": 23988215,
+          "sha256": "faea8d8fe2b1caaf34dd4e7cab5974bb07a844f85878565b429275c3dfc8aee2",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/phuongtrang.onnx"
+        }
+      ]
+    },
+    {
+      "id": "minhkhang",
+      "name": "Minh Khang",
+      "files": [
+        {
+          "path": "minhkhang.onnx",
+          "sizeBytes": 23988215,
+          "sha256": "5121d7889e02841ba94bf78df48254a7cdb10c9da1e010d99f1e5cb57113d7f3",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/minhkhang.onnx"
+        }
+      ]
+    },
+    {
+      "id": "minhquang",
+      "name": "Minh Quang",
+      "files": [
+        {
+          "path": "minhquang.onnx",
+          "sizeBytes": 23988215,
+          "sha256": "7f9233252cc3640a827ea2603c1e38c7931574524f28796c28eb8e8eb0bbba11",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/minhquang.onnx"
+        }
+      ]
+    },
+    {
+      "id": "minhthu",
+      "name": "Minh Thư",
+      "files": [
+        {
+          "path": "minhthu.onnx",
+          "sizeBytes": 24008869,
+          "sha256": "5d99d1975c7c70242228a830b5427363d0d2d3487abfb43440668633de674a32",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/minhthu.onnx"
+        }
+      ]
+    },
+    {
+      "id": "chieuthanh",
+      "name": "Chiều Thành",
+      "files": [
+        {
+          "path": "chieuthanh.onnx",
+          "sizeBytes": 23988215,
+          "sha256": "14b4484723c23d21e58df3feabed3690a8ecc1f8832508ce36fafce1c5b5dbc0",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/chieuthanh.onnx"
+        }
+      ]
+    },
+    {
+      "id": "lacphi",
+      "name": "Lạc Phi",
+      "files": [
+        {
+          "path": "lacphi.onnx",
+          "sizeBytes": 23988215,
+          "sha256": "305869110f68ec91c4ff1fb4a7ca23deeaa62ecfebfd8206caead0995ec16fdf",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/lacphi.onnx"
+        }
+      ]
+    },
+    {
+      "id": "thanhphuong2",
+      "name": "Thanh Phương",
+      "files": [
+        {
+          "path": "thanhphuong2.onnx",
+          "sizeBytes": 23988215,
+          "sha256": "0a9bc23c7cf318fabaae123b528aafd48459c564917622c254da1d14965ec39e",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/thanhphuong2.onnx"
+        }
+      ]
+    },
+    {
+      "id": "thientam",
+      "name": "Thiện Tâm",
+      "files": [
+        {
+          "path": "thientam.onnx",
+          "sizeBytes": 23988215,
+          "sha256": "5eeb31b295403141fb7545e49be4e5eb009dc46cfa66f683e383ba4d45032e4b",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/thientam.onnx"
+        }
+      ]
+    },
+    {
+      "id": "vunga",
+      "name": "Vũ Nga",
+      "files": [
+        {
+          "path": "vunga.onnx",
+          "sizeBytes": 24008869,
+          "sha256": "7f0719d3807f5162197a0c61794614079165d6b123fbc54dc19eff42460751ae",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/vunga.onnx"
+        }
+      ]
+    },
+    {
+      "id": "taian4",
+      "name": "Tài An",
+      "files": [
+        {
+          "path": "taian4.onnx",
+          "sizeBytes": 23988215,
+          "sha256": "6fca06480974d97eef228126d7973744d625e233eb9a105e688ebf91f7a3c9e8",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/taian4.onnx"
+        }
+      ]
+    },
+    {
+      "id": "yannew",
+      "name": "Yan",
+      "files": [
+        {
+          "path": "yannew.onnx",
+          "sizeBytes": 23988215,
+          "sha256": "e1d1ceaa96f38c1affe49a0e3ae55e684566f6ca0587c2e3f464b4505f8dd8d0",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/yannew.onnx"
+        }
+      ]
+    },
+    {
+      "id": "adam1",
+      "name": "Adam",
+      "files": [
+        {
+          "path": "adam1.onnx",
+          "sizeBytes": 24008869,
+          "sha256": "826f04e92c648be8c9b71ae5d0d2582177b575ed1af961278f6fe1dd64ac7cb6",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/adam1.onnx"
+        }
+      ]
+    },
+    {
+      "id": "mattheo1",
+      "name": "Mattheo",
+      "files": [
+        {
+          "path": "mattheo1.onnx",
+          "sizeBytes": 23988215,
+          "sha256": "90f7c894429edb9ebe23251335c3a70754d2f1bd7749330834c727206a1e4438",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/mattheo1.onnx"
+        }
+      ]
+    },
+    {
+      "id": "kinhphat",
+      "name": "Kinh Phật",
+      "files": [
+        {
+          "path": "kinhphat.onnx",
+          "sizeBytes": 24008869,
+          "sha256": "72183b135ad6aca320c4da061939c8277172041fdd21541758094ad16745dd97",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/kinhphat.onnx"
+        }
+      ]
+    },
+    {
+      "id": "trumpviet",
+      "name": "Trump Việt",
+      "files": [
+        {
+          "path": "trumpviet.onnx",
+          "sizeBytes": 24008869,
+          "sha256": "58a2ca7468cb8bb9d84b722b1afa45ecded3742e78c4045fa1259611e8201ed9",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/trumpviet.onnx"
+        }
+      ]
+    }
+  ],
+  "upstream": {
+    "sourceType": "github",
+    "repository": "nghimestudio/nghitts",
+    "revision": "main",
+    "url": "https://github.com/nghimestudio/nghitts",
+    "projectUrl": "https://github.com/nghimestudio/vietnormalizer"
+  },
+  "build": {
+    "outputArchive": "piper-vi.zip",
+    "baseArchive": {
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "revision": "models-v4",
+      "path": "piper-vi-original.zip"
+    },
+    "quantize": {
+      "opTypes": [
+        "MatMul",
+        "Gemm",
+        "Conv"
+      ],
+      "excludePrefixes": [
+        "/dec/",
+        "/dp/"
+      ]
+    },
+    "optionalSourcesFromModel": "piper-vi-original"
+  }
+}

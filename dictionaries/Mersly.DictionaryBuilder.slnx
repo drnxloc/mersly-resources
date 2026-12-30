@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Mersly.DictionaryBuilder/Mersly.DictionaryBuilder.csproj" />
+  <Project Path="tests/Mersly.DictionaryBuilder.Tests/Mersly.DictionaryBuilder.Tests.csproj" />
+</Solution>

@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+.vs/
+
+# macOS
+.DS_Store
+
+# Local build and scratch directories
+work/
+out/
+dist/
+tmp/
+dumps/
+
+# Large binary and generated artifacts (distributed via GitHub Releases, never committed)
+*.onnx
+*.onnx.opt
+*.zip
+*.wav
+*.bin
+*.part
+*.jsonl.gz
+*.sqlite
+
+# Gradle
+.gradle/
+runners/build/
+runners/.gradle/
+local.properties

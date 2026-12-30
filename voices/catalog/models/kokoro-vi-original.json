@@ -1,0 +1,38 @@
+{
+  "id": "kokoro-vi-original",
+  "family": "kokoro",
+  "name": "Kokoro TTS",
+  "summary": {
+    "en": "Warm & crisp",
+    "vi": "Ấm áp & sắc nét"
+  },
+  "description": {
+    "en": "Unquantized FP32 Vietnamese Kokoro ONNX pack with 14 preset voices. Upstream: https://huggingface.co/contextboxai/Kokoro-Vietnamese (project: https://github.com/iamdinhthuan/Kokoro-Vietnamese).",
+    "vi": "Gói giọng đọc tiếng Việt Kokoro ONNX gốc FP32 gồm 14 giọng. Nguồn gốc: https://huggingface.co/contextboxai/Kokoro-Vietnamese (dự án: https://github.com/iamdinhthuan/Kokoro-Vietnamese)."
+  },
+  "version": "models-v2",
+  "languages": [
+    "vi"
+  ],
+  "license": "Apache-2.0",
+  "sourceType": "github",
+  "repository": "drnxloc/mersly-resources",
+  "enabled": true,
+  "files": [
+    {
+      "path": "kokoro-vi-original.zip",
+      "sizeBytes": 301870658,
+      "sha256": "e81ed23fbe4e1cc4d34e7ac34aaac93a8becfd32d2203dd74e980d81823fb9bd",
+      "sourceType": "github",
+      "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v2/kokoro-vi-original.zip",
+      "archive": true
+    }
+  ],
+  "upstream": {
+    "sourceType": "huggingface",
+    "repository": "contextboxai/Kokoro-Vietnamese",
+    "revision": "main",
+    "url": "https://huggingface.co/contextboxai/Kokoro-Vietnamese",
+    "projectUrl": "https://github.com/iamdinhthuan/Kokoro-Vietnamese"
+  }
+}

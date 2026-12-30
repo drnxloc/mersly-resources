@@ -1,0 +1,39 @@
+{
+  "id": "zerotts-original",
+  "family": "zerotts",
+  "name": "ZeroTTS",
+  "summary": {
+    "en": "Studio-grade storytelling",
+    "vi": "Truyền cảm chuẩn phòng thu"
+  },
+  "description": {
+    "en": "Unquantized FP32 bilingual Vietnamese/English ZeroTTS (48 kHz preset voices) for maximum storytelling fidelity. Upstream: https://huggingface.co/zeroweight-ai/ZeroTTS (project: https://github.com/zeroweight-ai/ZeroTTS).",
+    "vi": "Gói giọng đọc song ngữ Việt/Anh ZeroTTS gốc FP32 (48 kHz) chuẩn phòng thu cho kể chuyện. Nguồn gốc: https://huggingface.co/zeroweight-ai/ZeroTTS (dự án: https://github.com/zeroweight-ai/ZeroTTS)."
+  },
+  "version": "models-v2",
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "license": "MIT",
+  "sourceType": "github",
+  "repository": "drnxloc/mersly-resources",
+  "enabled": true,
+  "files": [
+    {
+      "path": "zerotts-original.zip",
+      "sizeBytes": 838170139,
+      "sha256": "889a871e42d9f0778a0a66f5a7a429611a2a16667b5908c0efb241865f2ae0e2",
+      "sourceType": "github",
+      "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v2/zerotts-original.zip",
+      "archive": true
+    }
+  ],
+  "upstream": {
+    "sourceType": "huggingface",
+    "repository": "zeroweight-ai/ZeroTTS",
+    "revision": "18d6681518a4becaed3c125ceb3c7db59905fe86",
+    "url": "https://huggingface.co/zeroweight-ai/ZeroTTS",
+    "projectUrl": "https://github.com/zeroweight-ai/ZeroTTS"
+  }
+}

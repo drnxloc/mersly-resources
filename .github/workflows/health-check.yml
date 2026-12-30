@@ -1,0 +1,36 @@
+name: Weekly Resource Health Check
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+jobs:
+  voices-health:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Check voice manifest sync and all asset URLs
+        run: dotnet run --configuration Release --project voices/src/Mersly.VoiceBuilder -- validate --check-sync --verify-urls --summary-file "$GITHUB_STEP_SUMMARY"
+
+  dictionaries-health:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Validate dictionary registry
+        run: dotnet run --configuration Release --project dictionaries/src/Mersly.DictionaryBuilder -- validate-registry
+      - name: Check public dictionary source URLs
+        run: dotnet run --configuration Release --no-build --project dictionaries/src/Mersly.DictionaryBuilder -- check-urls --summary-file "$GITHUB_STEP_SUMMARY"

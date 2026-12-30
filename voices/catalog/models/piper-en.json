@@ -1,0 +1,78 @@
+{
+  "id": "piper-en",
+  "family": "piper-en",
+  "name": "Piper TTS",
+  "summary": {
+    "en": "Fast & lightweight",
+    "vi": "Nhanh & siêu nhẹ"
+  },
+  "description": {
+    "en": "Selective INT8+FP32 English Rhasspy Piper ONNX pack with Lessac (US) and Cori (UK) voices plus Misaki US/GB lexicons. HiFi-GAN vocoder (/dec/) and duration predictor (/dp/) stay FP32. Upstream: https://huggingface.co/rhasspy/piper-voices and https://github.com/hexgrad/misaki.",
+    "vi": "Gói giọng đọc tiếng Anh Rhasspy Piper ONNX lượng tử hóa chọn lọc INT8+FP32 gồm giọng Lessac (Mỹ) và Cori (Anh) kèm từ điển Misaki US/GB. Bộ giải mã âm thanh (/dec/) và dự đoán thời lượng (/dp/) giữ FP32. Nguồn gốc: https://huggingface.co/rhasspy/piper-voices và https://github.com/hexgrad/misaki."
+  },
+  "version": "models-v5",
+  "languages": [
+    "en"
+  ],
+  "license": "MIT",
+  "sourceType": "github",
+  "repository": "drnxloc/mersly-resources",
+  "enabled": true,
+  "files": [
+    {
+      "path": "piper-en.zip",
+      "sizeBytes": 37070002,
+      "sha256": "7148492df96c4fee736c04c4402297f31685321cb11f12174d2398a44667045a",
+      "sourceType": "github",
+      "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v5/piper-en.zip",
+      "archive": true
+    }
+  ],
+  "upstream": {
+    "sourceType": "huggingface",
+    "repository": "rhasspy/piper-voices",
+    "revision": "3aa81dc90fa03bbac332095ba85e1f705d495d13",
+    "url": "https://huggingface.co/rhasspy/piper-voices",
+    "projectUrl": "https://github.com/hexgrad/misaki"
+  },
+  "build": {
+    "outputArchive": "piper-en.zip",
+    "assets": [
+      {
+        "sourcePath": "en/en_US/lessac/medium/en_US-lessac-medium.onnx",
+        "targetPath": "en_US-lessac-medium.onnx"
+      },
+      {
+        "sourcePath": "en/en_US/lessac/medium/en_US-lessac-medium.onnx.json",
+        "targetPath": "en_US-lessac-medium.onnx.json"
+      },
+      {
+        "sourcePath": "en/en_GB/cori/medium/en_GB-cori-medium.onnx",
+        "targetPath": "en_GB-cori-medium.onnx"
+      },
+      {
+        "sourcePath": "en/en_GB/cori/medium/en_GB-cori-medium.onnx.json",
+        "targetPath": "en_GB-cori-medium.onnx.json"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/hexgrad/misaki/fba1236595f2d2bf21d414ba6e57d25256afada3/misaki/data/us_gold.json",
+        "targetPath": "us_gold.json"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/hexgrad/misaki/fba1236595f2d2bf21d414ba6e57d25256afada3/misaki/data/gb_gold.json",
+        "targetPath": "gb_gold.json"
+      }
+    ],
+    "quantize": {
+      "opTypes": [
+        "MatMul",
+        "Gemm",
+        "Conv"
+      ],
+      "excludePrefixes": [
+        "/dec/",
+        "/dp/"
+      ]
+    }
+  }
+}

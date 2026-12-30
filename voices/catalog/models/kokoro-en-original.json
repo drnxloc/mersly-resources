@@ -1,0 +1,91 @@
+{
+  "id": "kokoro-en-original",
+  "family": "kokoro-en",
+  "name": "Kokoro TTS",
+  "summary": {
+    "en": "Smooth & crisp",
+    "vi": "Mượt mà & sắc nét"
+  },
+  "description": {
+    "en": "Unquantized FP32 English Kokoro-82M v1.0 ONNX pack with 8 US/UK voices and Misaki lexicons. Upstream: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX (project: https://github.com/hexgrad/kokoro).",
+    "vi": "Gói giọng đọc tiếng Anh Kokoro-82M v1.0 ONNX gốc FP32 gồm 8 giọng Mỹ/Anh và từ điển Misaki. Nguồn gốc: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX (dự án: https://github.com/hexgrad/kokoro)."
+  },
+  "version": "models-v6",
+  "languages": [
+    "en"
+  ],
+  "license": "Apache-2.0",
+  "sourceType": "github",
+  "repository": "drnxloc/mersly-resources",
+  "enabled": true,
+  "files": [
+    {
+      "path": "kokoro-en-original.zip",
+      "sizeBytes": 306830998,
+      "sha256": "ae5c24578e9a5832fa547a2a56850afb048aaf6696db5f65f7b9a84e9f98231f",
+      "sourceType": "github",
+      "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/kokoro-en-original.zip",
+      "archive": true
+    }
+  ],
+  "upstream": {
+    "sourceType": "huggingface",
+    "repository": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+    "projectUrl": "https://github.com/hexgrad/kokoro"
+  },
+  "build": {
+    "outputArchive": "kokoro-en-original.zip",
+    "assets": [
+      {
+        "sourcePath": "onnx/model.onnx",
+        "targetPath": "onnx/model.onnx"
+      },
+      {
+        "sourcePath": "tokenizer.json",
+        "targetPath": "tokenizer.json"
+      },
+      {
+        "sourcePath": "voices/af_heart.bin",
+        "targetPath": "voices/af_heart.bin"
+      },
+      {
+        "sourcePath": "voices/af_bella.bin",
+        "targetPath": "voices/af_bella.bin"
+      },
+      {
+        "sourcePath": "voices/af_sarah.bin",
+        "targetPath": "voices/af_sarah.bin"
+      },
+      {
+        "sourcePath": "voices/am_michael.bin",
+        "targetPath": "voices/am_michael.bin"
+      },
+      {
+        "sourcePath": "voices/am_adam.bin",
+        "targetPath": "voices/am_adam.bin"
+      },
+      {
+        "sourcePath": "voices/bf_emma.bin",
+        "targetPath": "voices/bf_emma.bin"
+      },
+      {
+        "sourcePath": "voices/bf_isabella.bin",
+        "targetPath": "voices/bf_isabella.bin"
+      },
+      {
+        "sourcePath": "voices/bm_george.bin",
+        "targetPath": "voices/bm_george.bin"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/hexgrad/misaki/fba1236595f2d2bf21d414ba6e57d25256afada3/misaki/data/us_gold.json",
+        "targetPath": "us_gold.json"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/hexgrad/misaki/fba1236595f2d2bf21d414ba6e57d25256afada3/misaki/data/gb_gold.json",
+        "targetPath": "gb_gold.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LexicalResource dtdVersion="1.0">
+<Lexicon>
+<LexicalEntry>
+<Lemma><feat att="writtenForm" val="먹다"/></Lemma>
+<feat att="partOfSpeech" val="동사"/>
+<WordForm><feat att="type" val="발음"/><feat att="pronunciation" val="먹따"/></WordForm>
+<Sense>
+<Equivalent><feat att="language" val="베트남어"/><feat att="lemma" val="ăn"/><feat att="definition" val="đưa thức ăn vào miệng"/></Equivalent>
+<SenseExample><feat att="example" val="밥을 먹다."/></SenseExample>
+</Sense>
+<Sense>
+<Equivalent><feat att="language" val="영어"/><feat att="lemma" val="eat"/></Equivalent>
+<Equivalent><feat att="language" val="베트남어"/><feat att="lemma" val="hút"/></Equivalent>
+<SenseExample><feat att="example" val="담배를 먹다."/></SenseExample>
+</Sense>
+</LexicalEntry>
+<LexicalEntry>
+<Lemma><feat att="writtenForm" val="학교"/></Lemma>
+<feat att="partOfSpeech" val="명사"/>
+<Sense>
+<Equivalent><feat att="language" val="베트남어"/><feat att="lemma" val="trường học"/></Equivalent>
+</Sense>
+</LexicalEntry>
+<LexicalEntry>
+<Lemma><feat att="writtenForm" val="사과1"/></Lemma>
+<feat att="partOfSpeech" val="명사"/>
+<Sense>
+<Equivalent><feat att="language" val="영어"/><feat att="lemma" val="apology"/></Equivalent>
+</Sense>
+</LexicalEntry>
+</Lexicon>
+</LexicalResource>
