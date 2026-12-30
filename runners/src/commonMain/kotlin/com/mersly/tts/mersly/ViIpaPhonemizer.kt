@@ -83,7 +83,7 @@ object ViIpaPhonemizer {
         return out.toString().trim()
     }
 
-    /** Encodes [ipa] into Piper-style interspersed phoneme IDs (`^`, `_` between symbols, `$`). */
+    /** Encodes [ipa] into Piper-style interspersed phoneme IDs (`^`, `_` between symbols, `$`), preferring 2-char keys when present (e.g. UK diphthongs `aɪ`, `eɪ`, `oʊ`, `aʊ`, `ɔɪ`). */
     fun encodeIds(ipa: String, phonemeIdMap: Map<String, List<Int>>): LongArray {
         val bos = phonemeIdMap["^"]?.firstOrNull() ?: 1
         val eos = phonemeIdMap["$"]?.firstOrNull() ?: 2
@@ -91,11 +91,24 @@ object ViIpaPhonemizer {
         val ids = ArrayList<Long>(ipa.length * 2 + 4)
         ids.add(bos.toLong())
         ids.add(pad.toLong())
-        for (ch in ipa) {
-            val mapped = phonemeIdMap[ch.toString()] ?: continue
-            for (pid in mapped) {
-                ids.add(pid.toLong())
-                ids.add(pad.toLong())
+        var i = 0
+        while (i < ipa.length) {
+            val pair = if (i + 1 < ipa.length) phonemeIdMap[ipa.substring(i, i + 2)] else null
+            if (pair != null) {
+                for (pid in pair) {
+                    ids.add(pid.toLong())
+                    ids.add(pad.toLong())
+                }
+                i += 2
+            } else {
+                val single = phonemeIdMap[ipa[i].toString()]
+                if (single != null) {
+                    for (pid in single) {
+                        ids.add(pid.toLong())
+                        ids.add(pad.toLong())
+                    }
+                }
+                i += 1
             }
         }
         ids.add(eos.toLong())
@@ -104,13 +117,13 @@ object ViIpaPhonemizer {
 
     fun syllableToIpa(raw: String, region: String): String {
         if (raw.isEmpty()) return ""
-        var tone = '1'
+        var tone = ""
         val base = StringBuilder(raw.length)
         for (ch in raw) {
             val hit = toneTable[ch]
             if (hit != null) {
                 base.append(hit.first)
-                tone = hit.second
+                tone = hit.second.toString()
             } else {
                 base.append(ch)
             }
@@ -122,8 +135,8 @@ object ViIpaPhonemizer {
         var rest = word
         for (prefix in initialPrefixes) {
             if (word.startsWith(prefix)) {
-                // "gi" followed by nothing or consonant (e.g. "gì" -> "gi", "giá" -> "gia")
-                if (prefix == "gi" && (word.length == 2 || word[2] !in baseVowels)) {
+                // "gi" followed by end, consonant, or "ê" (e.g. "gì" -> "gi", "giết" -> "giêt")
+                if (prefix == "gi" && (word.length == 2 || word[2] !in baseVowels || word[2] == 'ê')) {
                     onset = "gi"
                     rest = "i" + word.substring(2)
                 } else {
@@ -139,11 +152,10 @@ object ViIpaPhonemizer {
         var glide = ""
         if (onset == "qu") {
             glide = "w"
-        } else if (rest.length >= 2 && (rest[0] == 'o' || rest[0] == 'u') && rest[1] in setOf('a', 'ă', 'â', 'e', 'ê', 'ơ', 'y', 'i')) {
-            // Avoid stripping u in uô / ua / ươ / ưa diphthongs
-            val isDiphthong = (rest[0] == 'u' && rest[1] in setOf('ô', 'a', 'ơ')) ||
-                (rest[0] == 'o' && rest.length == 2 && rest[1] == 'i')
-            if (!isDiphthong && !(rest[0] == 'u' && rest.length == 2 && rest[1] == 'i')) {
+        } else if (rest.length >= 2) {
+            val isOGlide = rest[0] == 'o' && rest[1] in setOf('a', 'ă', 'e')
+            val isUGlide = rest[0] == 'u' && rest[1] in setOf('y', 'ê', 'â', 'ơ')
+            if (isOGlide || isUGlide) {
                 glide = "w"
                 rest = rest.substring(1)
             }
@@ -156,20 +168,18 @@ object ViIpaPhonemizer {
             if (rest.length > suffix.length && rest.endsWith(suffix)) {
                 val candidateNucleus = rest.substring(0, rest.length - suffix.length)
                 if (candidateNucleus.isNotEmpty() && candidateNucleus.all { it in baseVowels }) {
-                    // Keep standalone diphthongs ia, ua, ưa intact (a is part of nucleus, not coda)
-                    if (suffix !in setOf("i", "y", "o", "u") || candidateNucleus !in setOf("i", "u", "ư")) {
-                        nucleus = candidateNucleus
-                        coda = suffix
-                        break
-                    }
+                    nucleus = candidateNucleus
+                    coda = suffix
+                    break
                 }
             }
         }
 
         val ipaOnset = mapOnset(onset, region)
         val ipaNucleus = mapNucleus(nucleus, coda)
-        val ipaCoda = mapCoda(coda, nucleus)
-        return "$ipaOnset${glide}ˈ$ipaNucleus$tone$ipaCoda"
+        val effectiveTone = if (tone.isEmpty() && nucleus == "â" && coda == "u") "1" else tone
+        val ipaCoda = if (nucleus == "â" && coda == "y") "" else mapCoda(coda, nucleus)
+        return "$ipaOnset${glide}ˈ$ipaNucleus$effectiveTone$ipaCoda"
     }
 
     private fun mapOnset(onset: String, region: String): String = when (onset) {
@@ -179,7 +189,8 @@ object ViIpaPhonemizer {
         "đ" -> "ɗ"
         "tr", "ch" -> "tʃ"
         "s", "x" -> "s"
-        "d", "gi", "r" -> if (region == "bac") "z" else "j"
+        "d", "gi" -> if (region == "bac") "z" else "j"
+        "r" -> if (region == "bac") "ɹ" else "j"
         "ph" -> "f"
         "kh" -> "x"
         "nh" -> "ɲ"
@@ -191,12 +202,17 @@ object ViIpaPhonemizer {
     }
 
     private fun mapNucleus(nucleus: String, coda: String): String = when (nucleus) {
-        "iê", "yê", "ia", "ya" -> "iɛ"
+        "ia", "ya" -> "iə"
+        "iê", "yê" -> "iɛ"
         "uô", "ua" -> "uə"
         "ươ", "ưa" -> "yə"
-        "a" -> if (coda in setOf("nh", "ch", "y", "u")) "a" else "aː"
+        "a" -> when (coda) {
+            "nh", "ch" -> "e-"
+            "y", "u" -> "a"
+            else -> "aː"
+        }
         "ă" -> "a"
-        "â" -> "ə"
+        "â" -> if (coda == "y") "əɪ" else "ə"
         "e" -> "ɛ"
         "ê" -> "e"
         "i", "y" -> "i"
@@ -204,14 +220,14 @@ object ViIpaPhonemizer {
         "ô" -> "o"
         "ơ" -> "əː"
         "u" -> "u"
-        "ư" -> "y"
+        "ư" -> if (coda == "u") "i" else "y"
         else -> nucleus
     }
 
     private fun mapCoda(coda: String, nucleus: String): String = when (coda) {
         "" -> ""
         "t" -> "t̪"
-        "c" -> if (nucleus in setOf("u", "o", "ô")) "c" else "k"
+        "c" -> if (nucleus == "o" || nucleus == "ô") "k" else "c"
         "ch" -> "c"
         "ng" -> "ŋ"
         "nh" -> "ɲ"

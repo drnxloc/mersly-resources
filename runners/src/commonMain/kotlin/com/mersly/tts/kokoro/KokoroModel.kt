@@ -7,7 +7,6 @@ import com.mersly.tts.ModelRuntime
 import com.mersly.tts.ModelSession
 import com.mersly.tts.Tensor
 import com.mersly.tts.VoiceModel
-import com.mersly.tts.mersly.ViIpaPhonemizer
 import com.mersly.tts.PackFileReader
 import com.mersly.tts.zerotts.ViNormalizer
 import kotlinx.serialization.json.Json
@@ -62,19 +61,11 @@ class KokoroModel private constructor(
         if (chunks.isEmpty()) return FloatArray(0)
         val parts = chunks.mapNotNull { chunk -> synthesizeChunk(chunk, styleTable, rows).takeIf { it.isNotEmpty() } }
         if (parts.isEmpty()) return FloatArray(0)
-        val gap = (GAP_SECONDS * SAMPLE_RATE).toInt()
-        val out = FloatArray(parts.sumOf { it.size } + gap * (parts.size - 1))
-        var at = 0
-        parts.forEachIndexed { i, p ->
-            if (i > 0) at += gap
-            p.copyInto(out, at)
-            at += p.size
-        }
-        return out
+        return mergeAudioChunks(parts, CROSSFADE_SAMPLES)
     }
 
     private suspend fun synthesizeChunk(text: String, styleTable: FloatArray, rows: Int): FloatArray {
-        val ipa = ViIpaPhonemizer.toIpa(text)
+        val ipa = KokoroViPhonemizer.toPhonemes(text)
         val tokenIds = ipa.mapNotNull { ch -> vocab[ch.toString()] }.take(MAX_TOKENS)
         if (tokenIds.isEmpty()) return FloatArray(0)
         val inputIds = LongArray(tokenIds.size + 2)
@@ -107,7 +98,38 @@ class KokoroModel private constructor(
         private const val SAMPLE_RATE = 24_000
         private const val STYLE_DIM = 256
         private const val MAX_TOKENS = 508
-        private const val GAP_SECONDS = 0.08
+        private const val CROSSFADE_MS = 50
+        private const val CROSSFADE_SAMPLES = SAMPLE_RATE * CROSSFADE_MS / 1000
+
+        /** Merges consecutive PCM chunks with a linear crossfade matching upstream `core.py`. */
+        internal fun mergeAudioChunks(chunks: List<FloatArray>, crossfadeSamples: Int): FloatArray {
+            val valid = chunks.filter { it.isNotEmpty() }
+            if (valid.isEmpty()) return FloatArray(0)
+            var merged = valid[0]
+            for (idx in 1 until valid.size) {
+                val chunk = valid[idx]
+                val overlap = minOf(crossfadeSamples.coerceAtLeast(0), merged.size, chunk.size)
+                if (overlap <= 0) {
+                    val combined = FloatArray(merged.size + chunk.size)
+                    merged.copyInto(combined, 0)
+                    chunk.copyInto(combined, merged.size)
+                    merged = combined
+                    continue
+                }
+                val combined = FloatArray(merged.size + chunk.size - overlap)
+                val prefixLen = merged.size - overlap
+                merged.copyInto(combined, 0, 0, prefixLen)
+                val denom = (overlap + 1).toFloat()
+                for (i in 0 until overlap) {
+                    val fadeIn = (i + 1).toFloat() / denom
+                    val fadeOut = 1.0f - fadeIn
+                    combined[prefixLen + i] = merged[prefixLen + i] * fadeOut + chunk[i] * fadeIn
+                }
+                chunk.copyInto(combined, merged.size, overlap, chunk.size)
+                merged = combined
+            }
+            return merged
+        }
 
         fun readSpeakerNames(
             directory: String,
