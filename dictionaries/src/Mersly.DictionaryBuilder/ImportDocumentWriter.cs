@@ -89,6 +89,12 @@ internal static class ImportDocumentWriter
         }
     }
 
+    internal static string Body(BuiltEntry built)
+    {
+        var wire = ToWire(built);
+        return JsonSerializer.Serialize(new { wire.Pronunciations, wire.Groups, wire.Variants }, Options);
+    }
+
     private static WireEntry ToWire(BuiltEntry built)
     {
         var entry = built.Entry;
