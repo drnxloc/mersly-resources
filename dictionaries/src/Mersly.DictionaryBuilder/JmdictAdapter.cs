@@ -28,7 +28,8 @@ internal sealed partial class JmdictAdapter : IDictionarySourceAdapter
             Async = true,
             DtdProcessing = DtdProcessing.Parse,
             XmlResolver = null,
-            MaxCharactersFromEntities = 10_000_000
+            MaxCharactersInDocument = 536_870_912,
+            MaxCharactersFromEntities = 64_000_000
         };
         using var reader = XmlReader.Create(input, settingsXml);
         while (true)
