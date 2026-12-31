@@ -8,6 +8,9 @@ internal static class Program
     {
         var root = new RootCommand("Build and validate offline reader dictionary import documents for Mersly.");
         root.Subcommands.Add(DictionaryBuildCommand.Create());
+        root.Subcommands.Add(DictionaryBuildCommand.Create(pack: true));
+        root.Subcommands.Add(ReleaseCatalog.Create(validate: false));
+        root.Subcommands.Add(ReleaseCatalog.Create(validate: true));
         root.Subcommands.Add(CreateValidateRegistryCommand());
         root.Subcommands.Add(CreateListPairsCommand());
         root.Subcommands.Add(CreateFetchSourcesCommand());

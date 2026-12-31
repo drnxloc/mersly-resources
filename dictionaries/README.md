@@ -34,11 +34,14 @@ dotnet run --project dictionaries/src/Mersly.DictionaryBuilder -- build \
   --out /tmp/zh-vi.jsonl.gz
 ```
 
-The generated `.jsonl.gz` is uploaded to the Mersly API with:
+The JSON Lines document is for debugging. Use the same sources with `build-pack --tag dict-v1 --out /tmp/packs/zh-vi.zip` in a dedicated output directory. Set each pair's positive version and enabled flag in `catalog/packs`. Increment the version when the data changes.
 
 ```bash
-just cli dictionary import --file /tmp/zh-vi.jsonl.gz --api-url https://<api-origin>
+dotnet run --project dictionaries/src/Mersly.DictionaryBuilder -- build-manifest --dir /tmp/packs --tag dict-v1
+dotnet run --project dictionaries/src/Mersly.DictionaryBuilder -- validate --dir /tmp/packs
 ```
+
+For each pair the workflow uploads the archive, checksum and metadata and merges the other pairs on that tag. Run one pair at a time. Supply the licensed KRDict XML export through the source override. After verifying all seven assets, download the release manifest into `dictionaries/manifest.json` and commit it for remote sync. Without release data, plain `validate` checks the definitions only.
 
 ## Licences and Attribution
 

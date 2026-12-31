@@ -16,7 +16,7 @@ on:
           - ja-vi
           - ko-vi
       tag:
-        description: "Target GitHub Release tag (for example dict-2026-12)"
+        description: "Target GitHub Release tag (for example dict-v1)"
         required: true
         type: string
       snapshot:
@@ -30,10 +30,12 @@ on:
         default: ""
         type: string
       publish_release:
-        description: "Upload generated .jsonl.gz and .sha256 to GitHub Release"
+        description: "Upload generated .zip and .sha256 to GitHub Release"
         required: false
         default: false
         type: boolean
+
+concurrency: dictionary-release-${{ inputs.tag }}
 
 permissions:
   contents: write
@@ -67,35 +69,42 @@ jobs:
             ARGS+=(--url-override "$OVERRIDES")
           fi
           dotnet run --configuration Release --project dictionaries/src/Mersly.DictionaryBuilder -- fetch-sources "${ARGS[@]}"
-      - name: Build dictionary import document
+      - name: Build SQLite dictionary archive
         env:
           PAIR: ${{ inputs.pair }}
+          TAG: ${{ inputs.tag }}
           SNAPSHOT_INPUT: ${{ inputs.snapshot }}
         shell: bash
         run: |
           SNAP="${SNAPSHOT_INPUT:-$(date -u +%Y-%m-%d)}"
           mkdir -p /tmp/dict-out
-          OUT="/tmp/dict-out/${PAIR}.jsonl.gz"
+          OUT="/tmp/dict-out/${PAIR}.zip"
 
           BUILD_ARGS=(--pair "$PAIR" --out "$OUT")
           while IFS=$'\t' read -r key path; do
             BUILD_ARGS+=(--source "${key}=${path}" --snapshot "${key}=${SNAP}")
           done < <(jq -r 'to_entries[] | "\(.key)\t\(.value)"' /tmp/dict-dumps/map.json)
 
-          dotnet run --configuration Release --no-build --project dictionaries/src/Mersly.DictionaryBuilder -- build "${BUILD_ARGS[@]}" | tee /tmp/dict-out/build.log
-          sha256sum "$OUT" | tee "${OUT}.sha256"
-          echo "### Dictionary build (${PAIR}, snapshot=${SNAP})" >> "$GITHUB_STEP_SUMMARY"
-          echo '```text' >> "$GITHUB_STEP_SUMMARY"
-          cat /tmp/dict-out/build.log >> "$GITHUB_STEP_SUMMARY"
-          ls -lh "$OUT" >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          dotnet run --configuration Release --no-build --project dictionaries/src/Mersly.DictionaryBuilder -- build-pack --tag "$TAG" "${BUILD_ARGS[@]}" | tee /tmp/dict-out/build.log
+          rm -rf /tmp/dict-dumps
+          (cd /tmp/dict-out && sha256sum -c "${PAIR}.zip.sha256")
+          dotnet run --configuration Release --no-build --project dictionaries/src/Mersly.DictionaryBuilder -- build-manifest --tag "$TAG" --dir /tmp/dict-out --out /tmp/dict-out/manifest.json
+          {
+            echo "### Dictionary build (${PAIR}, snapshot=${SNAP})"
+            echo '```text'
+            cat /tmp/dict-out/build.log
+            ls -lh "$OUT"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: dict-${{ inputs.pair }}-${{ inputs.tag }}
           path: |
-            /tmp/dict-out/${{ inputs.pair }}.jsonl.gz
-            /tmp/dict-out/${{ inputs.pair }}.jsonl.gz.sha256
+            /tmp/dict-out/${{ inputs.pair }}.zip
+            /tmp/dict-out/${{ inputs.pair }}.zip.sha256
+            /tmp/dict-out/*.zip.json
+            /tmp/dict-out/manifest.json
           retention-days: 7
       - name: Publish to GitHub Release
         if: inputs.publish_release
@@ -105,10 +114,11 @@ jobs:
           PAIR: ${{ inputs.pair }}
         shell: bash
         run: |
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --title "Dictionary packs $TAG" --notes "Built via GitHub Actions workflow run ${{ github.run_id }}."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release download "$TAG" --pattern '*.zip*' --dir /tmp/dict-out --skip-existing
+          else
+            gh release create "$TAG" --title "Dictionary packs $TAG" --notes "Built via GitHub Actions."
           fi
-          gh release upload "$TAG" \
-            "/tmp/dict-out/${PAIR}.jsonl.gz" \
-            "/tmp/dict-out/${PAIR}.jsonl.gz.sha256" \
-            --clobber
+          dotnet run --configuration Release --no-build --project dictionaries/src/Mersly.DictionaryBuilder -- build-manifest --tag "$TAG" --dir /tmp/dict-out
+          dotnet run --configuration Release --no-build --project dictionaries/src/Mersly.DictionaryBuilder -- validate --dir /tmp/dict-out
+          gh release upload "$TAG" "/tmp/dict-out/${PAIR}.zip" "/tmp/dict-out/${PAIR}.zip.sha256" "/tmp/dict-out/${PAIR}.zip.json" dictionaries/manifest.json --clobber

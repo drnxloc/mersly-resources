@@ -14,6 +14,23 @@ public sealed class DictionaryBuildCommandTests : IDisposable
     public void Dispose() => Directory.Delete(_directory, recursive: true);
 
     [Fact]
+    public async Task ReleaseManifestIsVerifiedAgainstPackBytes()
+    {
+        var output = Path.Combine(_directory, "zh-vi.zip");
+        var manifest = Path.Combine(_directory, "manifest.json");
+        var cvdict = CleanCopy("cvdict.u8");
+        var cedict = CleanCopy("cc-cedict.u8");
+        var result = await Program.Main(["build-pack", "--pair", "zh-vi", "--tag", "dict-v1",
+            "--source", $"cvdict={cvdict}", "--source", $"cc-cedict={cedict}",
+            "--snapshot", "cvdict=t1", "--snapshot", "cc-cedict=t1", "--out", output]);
+        Assert.Equal(0, result);
+        Assert.Equal(0, await Program.Main(["build-manifest", "--dir", _directory, "--tag", "dict-v1", "--out", manifest]));
+        Assert.Equal(0, await Program.Main(["validate", "--file", manifest, "--dir", _directory]));
+        File.AppendAllText(output, "damage");
+        Assert.NotEqual(0, await Program.Main(["validate", "--file", manifest, "--dir", _directory]));
+    }
+
+    [Fact]
     public async Task A_two_source_build_writes_the_document_and_prints_a_line_per_source()
     {
         var cvdict = CleanCopy("cvdict.u8");

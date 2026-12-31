@@ -10,11 +10,14 @@ internal static partial class DictionaryBuildCommand
     [GeneratedRegex("^[A-Za-z0-9._-]{1,40}$")]
     private static partial Regex SnapshotLabel();
 
-    public static Command Create()
+    public static Command Create(bool pack = false)
     {
         var command = new Command(
-            "build",
-            "Build a dictionary import document (.jsonl.gz) for a language pair from open source dumps. Upload it with `dictionary import`.");
+            pack ? "build-pack" : "build",
+            pack ? "Build a SQLite release archive." : "Build a debug dictionary document.");
+        var tag = new Option<string>("--tag") { Required = true };
+        if (pack)
+            command.Options.Add(tag);
         var pair = new Option<string>("--pair") { Description = "Language pair as <from>-<to>, for example zh-vi.", Required = true };
         var sources = new Option<string[]>("--source")
         {
@@ -28,7 +31,7 @@ internal static partial class DictionaryBuildCommand
             Arity = ArgumentArity.OneOrMore,
             AllowMultipleArgumentsPerToken = false
         };
-        var output = new Option<string>("--out") { Description = "Output path ending in .jsonl.gz.", Required = true };
+        var output = new Option<string>("--out") { Description = pack ? "Output path ending in .zip." : "Output path ending in .jsonl.gz.", Required = true };
         var registryPath = new Option<FileInfo?>("--registry") { Description = "Registry JSON file; defaults to the built-in registry." };
         command.Options.Add(pair);
         command.Options.Add(sources);
@@ -46,6 +49,7 @@ internal static partial class DictionaryBuildCommand
                     result.GetValue(snapshots) ?? [],
                     result.GetValue(output)!,
                     result.GetValue(registryPath),
+                    pack ? result.GetValue(tag) : null,
                     configuration.Output,
                     cancellationToken);
                 configuration.Output.WriteLine(line);
@@ -66,6 +70,7 @@ internal static partial class DictionaryBuildCommand
         string[] snapshotArguments,
         string outputPath,
         FileInfo? registryFile,
+        string? tag,
         TextWriter output,
         CancellationToken cancellationToken)
     {
@@ -106,7 +111,9 @@ internal static partial class DictionaryBuildCommand
                 throw new DictionaryBuildException($"The file for source {key} does not exist: {paths[key]}");
         }
 
-        if (!outputPath.EndsWith(".jsonl.gz", StringComparison.Ordinal))
+        if (tag is not null && Path.GetFileName(outputPath) != $"{registryPair.From}-{registryPair.To}.zip")
+            throw new DictionaryBuildException("--out must end in <pair>.zip.");
+        if (tag is null && !outputPath.EndsWith(".jsonl.gz", StringComparison.Ordinal))
             throw new DictionaryBuildException("--out must end with .jsonl.gz.");
 
         var fromLanguage = registry.Language(registryPair.From);
@@ -142,6 +149,12 @@ internal static partial class DictionaryBuildCommand
             registryPair.LicenceUrl,
             fromLanguage,
             built.Sources);
+
+        if (tag is not null)
+        {
+            var metadata = ReleaseCatalog.Build(header, built.Entries, tag, outputPath);
+            return $"Built {metadata.From}-{metadata.To}, entries={metadata.Entries}, sha256={metadata.Sha256}";
+        }
 
         var temporary = outputPath + ".tmp";
         try
