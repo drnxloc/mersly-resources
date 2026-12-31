@@ -64,6 +64,45 @@ internal static partial class DictionaryBuildCommand
         return command;
     }
 
+    private static readonly string[] ZipDumpExtensions = [".xml", ".txt", ".u8", ".jsonl", ".dict"];
+
+    internal static async Task ReadSourceFileAsync(
+        string path,
+        IDictionarySourceAdapter adapter,
+        SourceSettings settings,
+        SourceReport report,
+        List<BuildEntry> entries,
+        CancellationToken cancellationToken)
+    {
+        if (path.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+        {
+            using var archive = ZipFile.OpenRead(path);
+            var zipEntries = archive.Entries
+                .Where(e => !string.IsNullOrEmpty(e.Name)
+                    && ZipDumpExtensions.Any(ext => e.Name.EndsWith(ext, StringComparison.OrdinalIgnoreCase)))
+                .OrderBy(e => e.FullName, StringComparer.Ordinal)
+                .ToArray();
+            if (zipEntries.Length == 0)
+                throw new InvalidDataException($"The zip source {Path.GetFileName(path)} contains no readable dump files.");
+
+            foreach (var zipEntry in zipEntries)
+            {
+                await using var entryStream = zipEntry.Open();
+                await foreach (var entry in adapter.ReadAsync(entryStream, settings, report, cancellationToken))
+                    entries.Add(entry);
+            }
+
+            return;
+        }
+
+        await using var file = File.OpenRead(path);
+        await using Stream stream = path.EndsWith(".gz", StringComparison.OrdinalIgnoreCase)
+            ? new GZipStream(file, CompressionMode.Decompress)
+            : file;
+        await foreach (var entry in adapter.ReadAsync(stream, settings, report, cancellationToken))
+            entries.Add(entry);
+    }
+
     private static async Task<string> RunAsync(
         string pairText,
         string[] sourceArguments,
@@ -125,16 +164,9 @@ internal static partial class DictionaryBuildCommand
             var hash = await HashAsync(path, cancellationToken);
             var report = new SourceReport();
             var entries = new List<BuildEntry>();
-            await using (var file = File.OpenRead(path))
-            {
-                await using Stream stream = path.EndsWith(".gz", StringComparison.OrdinalIgnoreCase)
-                    ? new GZipStream(file, CompressionMode.Decompress)
-                    : file;
-                var settings = new SourceSettings(registryPair.From, registryPair.To, registrySource.Options);
-                var adapter = SourceAdapters.All[registrySource.Adapter];
-                await foreach (var entry in adapter.ReadAsync(stream, settings, report, cancellationToken))
-                    entries.Add(entry);
-            }
+            var settings = new SourceSettings(registryPair.From, registryPair.To, registrySource.Options);
+            var adapter = SourceAdapters.All[registrySource.Adapter];
+            await ReadSourceFileAsync(path, adapter, settings, report, entries, cancellationToken);
 
             CheckTolerance(key, report, entries.Count);
             await output.WriteLineAsync($"dictionary build: source={key} read={report.Read} kept={entries.Count} skipped={report.Skipped}");

@@ -64,7 +64,7 @@ public sealed class SourceFetcherTests : IDisposable
         var cfg = await SourceFetcher.LoadSourcesAsync(sourcesPath, CancellationToken.None);
 
         cfg.Sources.Should().ContainKeys("cc-cedict", "cvdict", "jmdict", "krdict", "fvdp-en-vi", "fvdp-vi-en");
-        cfg.Sources["krdict"].Url.Should().BeNull();
+        cfg.Sources["krdict"].Url.Should().Be("https://krdict.korean.go.kr/dicBatchDownload?seq=225");
     }
 
     private static string FindRepoRoot()

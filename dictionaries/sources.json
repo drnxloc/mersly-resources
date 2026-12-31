@@ -16,26 +16,22 @@
       "notes": "EDRDG JMdict English XML gzipped dump."
     },
     "krdict": {
-      "url": null,
-      "filename": "krdict.xml",
-      "notes": "National Institute of Korean Language KRDict LMF XML requires manual download/export from https://krdict.korean.go.kr/ or passing --url-override krdict=<https-url>."
+      "url": "https://krdict.korean.go.kr/dicBatchDownload?seq=225",
+      "filename": "krdict.zip",
+      "notes": "National Institute of Korean Language KRDict LMF XML full batch zip export from https://krdict.korean.go.kr/download/downloadPopup."
     },
     "fvdp-en-vi": {
-      "url": "https://www.informatik.uni-leipzig.de/~duc/Dict/install/dictd/anhviet109K.zip",
+      "url": "https://raw.githubusercontent.com/yenthanh132/avdict-database-sqlite-converter/master/anhviet109K.txt",
       "filename": "anhviet109K.txt",
-      "archive": "zip",
-      "extractMember": "anhviet109K.txt",
-      "notes": "Free Vietnamese Dictionary Project Anh-Viet dictd dump."
+      "notes": "Free Vietnamese Dictionary Project (Ho Ngoc Duc) Anh-Viet dictd UTF-8 text dump (GitHub mirror; original Uni Leipzig URL retired)."
     },
     "fvdp-vi-en": {
-      "url": "https://www.informatik.uni-leipzig.de/~duc/Dict/install/dictd/vietanh.zip",
+      "url": "https://raw.githubusercontent.com/yenthanh132/avdict-database-sqlite-converter/master/vietanh.txt",
       "filename": "vietanh.txt",
-      "archive": "zip",
-      "extractMember": "vietanh.txt",
-      "notes": "Free Vietnamese Dictionary Project Viet-Anh dictd dump."
+      "notes": "Free Vietnamese Dictionary Project (Ho Ngoc Duc) Viet-Anh dictd UTF-8 text dump (GitHub mirror; original Uni Leipzig URL retired)."
     },
     "kaikki-simple-en-en": {
-      "url": "https://kaikki.org/dictionary/Simple/raw-wiktextract-data.jsonl.gz",
+      "url": "https://kaikki.org/simplewiktionary/raw-wiktextract-data.jsonl.gz",
       "filename": "kaikki-simple-en.jsonl.gz",
       "notes": "Simple English Wiktionary raw wiktextract JSONL.gz from kaikki.org."
     },

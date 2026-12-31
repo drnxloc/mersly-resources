@@ -28,7 +28,7 @@ internal sealed partial class KrdictAdapter : IDictionarySourceAdapter
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
         var equivalentLanguage = settings.Option("equivalentLanguage");
-        var xmlSettings = new XmlReaderSettings { Async = true, DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null };
+        var xmlSettings = new XmlReaderSettings { Async = true, DtdProcessing = DtdProcessing.Ignore, XmlResolver = null };
         using var reader = XmlReader.Create(input, xmlSettings);
         while (true)
         {
