@@ -27,7 +27,7 @@
         {
           "path": "chotu-en.zip",
           "sizeBytes": 927317,
-          "sha256": "2709cb28f6076861173f1e457f9b8c8da78eec209cae197eaa667af2f05a81f4",
+          "sha256": "a002c49d7a00821f91bf996063a0f0829f9b37f8eb44449250777e20b0c43c92",
           "sourceType": "github",
           "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v8/chotu-en.zip",
           "archive": true
@@ -58,7 +58,7 @@
         {
           "path": "chotu-en-original.zip",
           "sizeBytes": 3312596,
-          "sha256": "d3c0b38a934ea69cfa8ee0b1c0fc36c382e5da9bb79eeab08feb7f1a53505ffb",
+          "sha256": "5812e9cc47278667c00df340fc6df244b20b30ccfddc2a1ce1fbc1cfc5072309",
           "sourceType": "github",
           "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v8/chotu-en-original.zip",
           "archive": true
@@ -90,7 +90,7 @@
         {
           "path": "viettiny.zip",
           "sizeBytes": 7940429,
-          "sha256": "5bdbc93d122ec8fa0d4dcbb2de4ccfd19c10924ff17dda3c2dabf505ef09b2bd",
+          "sha256": "831f108a141b862e747b22353083a93ca0277c6e52f2e16110f86c04f75c7d19",
           "sourceType": "github",
           "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v8/viettiny.zip",
           "archive": true
@@ -122,7 +122,7 @@
         {
           "path": "viettiny-original.zip",
           "sizeBytes": 21147254,
-          "sha256": "60b6efb61297f7f879042e4b172a4ebb3ce3e07fe9be76bd9795b5f763f4a837",
+          "sha256": "690a425a843cb2bab71561248be967a8378bc9f0ee58b454400b70d1385222c3",
           "sourceType": "github",
           "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v8/viettiny-original.zip",
           "archive": true

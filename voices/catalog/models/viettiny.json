@@ -23,7 +23,7 @@
     {
       "path": "viettiny.zip",
       "sizeBytes": 7940429,
-      "sha256": "5bdbc93d122ec8fa0d4dcbb2de4ccfd19c10924ff17dda3c2dabf505ef09b2bd",
+      "sha256": "831f108a141b862e747b22353083a93ca0277c6e52f2e16110f86c04f75c7d19",
       "sourceType": "github",
       "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v8/viettiny.zip",
       "archive": true
