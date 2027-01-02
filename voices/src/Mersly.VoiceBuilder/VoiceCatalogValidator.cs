@@ -23,7 +23,7 @@ internal sealed record ValidationOutcome(
 
 internal static partial class VoiceCatalogValidator
 {
-    public const int MaxModels = 20;
+    public const int MaxModels = 50;
     public const int MaxOptionalVoicesPerModel = 100;
     public const int MaxUrlLength = 2048;
     public const int MaxPathLength = 260;
@@ -37,8 +37,12 @@ internal static partial class VoiceCatalogValidator
     private static readonly HashSet<string> AllowedRegions = new(["bac", "trung", "nam"], StringComparer.OrdinalIgnoreCase);
 
     internal static readonly HashSet<string> KnownFamilies = new(
-        ["piper", "kokoro", "piper-en", "kokoro-en", "vieneu", "vieneu-turbo", "zerotts", "supertonic", "vifasttts"],
+        ["piper", "kokoro", "piper-en", "kokoro-en", "vieneu", "vieneu-turbo", "zerotts", "supertonic", "viettiny", "chotu-en"],
         StringComparer.Ordinal);
+
+    internal static readonly HashSet<string> AllowedLicenses = new(
+        ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MPL-2.0", "CC0-1.0", "Unlicense", "CC-BY-4.0"],
+        StringComparer.OrdinalIgnoreCase);
 
     private static readonly HashSet<string> AllowedVoiceHosts = new(
         [
@@ -290,6 +294,8 @@ internal static partial class VoiceCatalogValidator
 
         if (string.IsNullOrWhiteSpace(model.License) || model.License.Trim().Length > 120)
             errors.Add($"{ctx}: license must be a non-empty string (<= 120 chars).");
+        else if (!AllowedLicenses.Contains(model.License.Trim()))
+            errors.Add($"{ctx}: license '{model.License}' is not in the closed-source-compatible allowlist ({string.Join(", ", AllowedLicenses.Order())}).");
 
         if (model.Languages is null || model.Languages.Count == 0)
             errors.Add($"{ctx}: languages must be a non-empty list.");

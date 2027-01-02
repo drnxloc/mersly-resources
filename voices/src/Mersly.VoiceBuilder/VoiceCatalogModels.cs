@@ -47,7 +47,8 @@ internal sealed record BuildAssetSpec(
     string? Repository = null,
     string? Revision = null,
     string? SourcePath = null,
-    string? Url = null);
+    string? Url = null,
+    bool DecompressGzip = false);
 
 internal sealed record CsvMergeSpec(
     string TargetPath,
@@ -75,7 +76,8 @@ internal sealed record VoiceBuildRecipe(
     IReadOnlyList<CsvMergeSpec>? CsvMerges = null,
     SplitVoicesSpec? SplitVoices = null,
     QuantizeSpec? Quantize = null,
-    string? OptionalSourcesFromModel = null);
+    string? OptionalSourcesFromModel = null,
+    bool EmitOnnxIoSchema = false);
 
 internal sealed record VoiceCatalogModel(
     string Id,

@@ -1,0 +1,109 @@
+{
+  "id": "chotu-en",
+  "family": "chotu-en",
+  "name": "Chotu TTS",
+  "summary": {
+    "en": "Ultra-fast sub-2MB English",
+    "vi": "Tiếng Anh siêu nhanh dưới 2 MB"
+  },
+  "description": {
+    "en": "Quantized INT8 MatMul 24 kHz English streaming TTS with 8 US and UK voices using native uccharan G2P.",
+    "vi": "Gói giọng đọc tiếng Anh 24 kHz lượng tử hóa INT8 MatMul siêu nhanh gồm 8 giọng Mỹ/Anh dùng G2P native uccharan."
+  },
+  "version": "models-v8",
+  "languages": [
+    "en"
+  ],
+  "license": "Apache-2.0",
+  "sourceType": "github",
+  "repository": "drnxloc/mersly-resources",
+  "enabled": true,
+  "files": [
+    {
+      "path": "chotu-en.zip",
+      "sizeBytes": 927317,
+      "sha256": "2709cb28f6076861173f1e457f9b8c8da78eec209cae197eaa667af2f05a81f4",
+      "sourceType": "github",
+      "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v8/chotu-en.zip",
+      "archive": true
+    }
+  ],
+  "upstream": {
+    "sourceType": "huggingface",
+    "url": "https://huggingface.co/KingNish/Chotu-TTS-v0.3",
+    "repository": "KingNish/Chotu-TTS-v0.3",
+    "revision": "662392cb74844d8e829ca5a0a444a9cab77346ee",
+    "projectUrl": "https://github.com/KingNish24/chotu-tts"
+  },
+  "build": {
+    "outputArchive": "chotu-en.zip",
+    "assets": [
+      {
+        "targetPath": "chotu_tts_v0_3_int8_mm.onnx",
+        "sourcePath": "chotu_tts_v0_3_int8_mm.onnx",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "vocab.json",
+        "sourcePath": "vocab.json",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "config.json",
+        "sourcePath": "config.json",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/index.json",
+        "sourcePath": "voices/index.json",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/af_heart.bin",
+        "sourcePath": "voices/af_heart.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/af_bella.bin",
+        "sourcePath": "voices/af_bella.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/af_nicole.bin",
+        "sourcePath": "voices/af_nicole.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/am_adam.bin",
+        "sourcePath": "voices/am_adam.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/am_fenrir.bin",
+        "sourcePath": "voices/am_fenrir.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/am_michael.bin",
+        "sourcePath": "voices/am_michael.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/bf_emma.bin",
+        "sourcePath": "voices/bf_emma.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/bm_lewis.bin",
+        "sourcePath": "voices/bm_lewis.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "LICENSE",
+        "url": "https://raw.githubusercontent.com/KingNish24/chotu-tts/30d1d3dd36adf39a04eb87bda7cde4e3535dafb7/LICENSE",
+        "decompressGzip": false
+      }
+    ],
+    "emitOnnxIoSchema": true
+  }
+}

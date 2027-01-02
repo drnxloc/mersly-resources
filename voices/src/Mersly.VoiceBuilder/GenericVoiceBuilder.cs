@@ -178,7 +178,7 @@ internal static class GenericVoiceBuilder
                 var cached = Path.Combine(cacheDir, $"{urlHash}_{urlFileName}");
                 await DownloadCachedAsync(httpClient, url, cached, output, cancellationToken);
                 Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-                File.Copy(cached, dst, overwrite: true);
+                CopyAsset(cached, dst, asset.DecompressGzip);
             }
 
             // 3. CSV merges (optional)
@@ -257,9 +257,27 @@ internal static class GenericVoiceBuilder
             }
 
             // 7. Verify all staged ONNX files load cleanly in native C# ONNX Runtime
+            var onnxIoModels = new SortedDictionary<string, object>(StringComparer.Ordinal);
             foreach (var onnxFile in Directory.GetFiles(stageDir, "*.onnx", SearchOption.AllDirectories).Order(StringComparer.Ordinal))
             {
-                using var _ = new InferenceSession(onnxFile);
+                using var session = new InferenceSession(onnxFile);
+                if (recipe.EmitOnnxIoSchema)
+                {
+                    var relPath = Path.GetRelativePath(stageDir, onnxFile).Replace('\\', '/');
+                    onnxIoModels[relPath] = ExtractOnnxIoSchema(session);
+                }
+            }
+
+            if (recipe.EmitOnnxIoSchema && onnxIoModels.Count > 0)
+            {
+                var schemaPath = Path.Combine(stageDir, "onnx_io_schema.json");
+                var schemaPayload = new { models = onnxIoModels };
+                await File.WriteAllTextAsync(
+                    schemaPath,
+                    ManifestCompiler.SerializeJson(schemaPayload),
+                    new UTF8Encoding(false),
+                    cancellationToken);
+                await output.WriteLineAsync($"  emitted onnx_io_schema.json ({onnxIoModels.Count} model(s))");
             }
 
             // 8. Create deterministic zip and record SHA-256
@@ -277,6 +295,44 @@ internal static class GenericVoiceBuilder
         await File.WriteAllTextAsync(summaryPath, ManifestCompiler.SerializeJson(summary), cancellationToken);
         await output.WriteLineAsync($"\nWrote build summary: {summaryPath}");
         return summaryPath;
+    }
+
+    internal static void CopyAsset(string cachedPath, string dstPath, bool decompressGzip)
+    {
+        var dir = Path.GetDirectoryName(dstPath);
+        if (!string.IsNullOrEmpty(dir))
+            Directory.CreateDirectory(dir);
+
+        if (!decompressGzip)
+        {
+            File.Copy(cachedPath, dstPath, overwrite: true);
+            return;
+        }
+
+        using var input = File.OpenRead(cachedPath);
+        using var gzip = new GZipStream(input, CompressionMode.Decompress);
+        using var output = File.Create(dstPath);
+        gzip.CopyTo(output);
+    }
+
+    internal static object ExtractOnnxIoSchema(InferenceSession session)
+    {
+        static object MapMeta(string name, NodeMetadata meta)
+        {
+            var type = meta.ElementType == typeof(float) ? "float"
+                : meta.ElementType == typeof(long) ? "int64"
+                : meta.ElementType == typeof(int) ? "int32"
+                : meta.ElementType == typeof(bool) ? "bool"
+                : meta.ElementType.Name.ToLowerInvariant();
+            var shape = meta.Dimensions.Select(d => d > 0 ? (int?)d : null).ToArray();
+            return new { name, type, shape };
+        }
+
+        return new
+        {
+            inputs = session.InputMetadata.Select(kv => MapMeta(kv.Key, kv.Value)).ToArray(),
+            outputs = session.OutputMetadata.Select(kv => MapMeta(kv.Key, kv.Value)).ToArray()
+        };
     }
 
     private static async Task<Dictionary<string, BuildSummaryOptionalItem>> SplitVoicesAsync(

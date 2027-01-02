@@ -1,8 +1,134 @@
 {
   "schemaVersion": 2,
-  "tag": "models-v7",
+  "tag": "models-v8",
   "repository": "drnxloc/mersly-resources",
   "models": [
+    {
+      "id": "chotu-en",
+      "family": "chotu-en",
+      "name": "Chotu TTS",
+      "summary": {
+        "en": "Ultra-fast sub-2MB English",
+        "vi": "Tiếng Anh siêu nhanh dưới 2 MB"
+      },
+      "description": {
+        "en": "Quantized INT8 MatMul 24 kHz English streaming TTS with 8 US and UK voices using native uccharan G2P.",
+        "vi": "Gói giọng đọc tiếng Anh 24 kHz lượng tử hóa INT8 MatMul siêu nhanh gồm 8 giọng Mỹ/Anh dùng G2P native uccharan."
+      },
+      "version": "models-v8",
+      "languages": [
+        "en"
+      ],
+      "license": "Apache-2.0",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": true,
+      "files": [
+        {
+          "path": "chotu-en.zip",
+          "sizeBytes": 927317,
+          "sha256": "2709cb28f6076861173f1e457f9b8c8da78eec209cae197eaa667af2f05a81f4",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v8/chotu-en.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "chotu-en-original",
+      "family": "chotu-en",
+      "name": "Chotu TTS",
+      "summary": {
+        "en": "Lightweight FP32 English",
+        "vi": "Tiếng Anh nhẹ bản gốc FP32"
+      },
+      "description": {
+        "en": "Original FP32 24 kHz English streaming TTS with 8 US and UK voices using native uccharan G2P.",
+        "vi": "Gói giọng đọc tiếng Anh 24 kHz bản gốc FP32 gồm 8 giọng Mỹ/Anh dùng G2P native uccharan."
+      },
+      "version": "models-v8",
+      "languages": [
+        "en"
+      ],
+      "license": "Apache-2.0",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": true,
+      "files": [
+        {
+          "path": "chotu-en-original.zip",
+          "sizeBytes": 3312596,
+          "sha256": "d3c0b38a934ea69cfa8ee0b1c0fc36c382e5da9bb79eeab08feb7f1a53505ffb",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v8/chotu-en-original.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "viettiny",
+      "family": "viettiny",
+      "name": "VietTiny TTS",
+      "summary": {
+        "en": "Ultra-light bilingual VI/EN",
+        "vi": "Siêu nhẹ song ngữ Việt/Anh"
+      },
+      "description": {
+        "en": "Quantized 24 kHz bilingual Vietnamese and English TTS with 30 Northern, Central, and Southern voices.",
+        "vi": "Gói giọng đọc song ngữ Việt/Anh 24 kHz lượng tử hóa nhẹ gồm 30 giọng Bắc, Trung, Nam."
+      },
+      "version": "models-v8",
+      "languages": [
+        "vi",
+        "en"
+      ],
+      "license": "Apache-2.0",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": true,
+      "files": [
+        {
+          "path": "viettiny.zip",
+          "sizeBytes": 7940429,
+          "sha256": "5bdbc93d122ec8fa0d4dcbb2de4ccfd19c10924ff17dda3c2dabf505ef09b2bd",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v8/viettiny.zip",
+          "archive": true
+        }
+      ]
+    },
+    {
+      "id": "viettiny-original",
+      "family": "viettiny",
+      "name": "VietTiny TTS",
+      "summary": {
+        "en": "Bilingual VI/EN full precision",
+        "vi": "Song ngữ Việt/Anh bản gốc FP32"
+      },
+      "description": {
+        "en": "Original FP32 24 kHz bilingual Vietnamese and English TTS with 30 Northern, Central, and Southern voices.",
+        "vi": "Gói giọng đọc song ngữ Việt/Anh 24 kHz bản gốc FP32 gồm 30 giọng Bắc, Trung, Nam."
+      },
+      "version": "models-v8",
+      "languages": [
+        "vi",
+        "en"
+      ],
+      "license": "Apache-2.0",
+      "sourceType": "github",
+      "repository": "drnxloc/mersly-resources",
+      "enabled": true,
+      "files": [
+        {
+          "path": "viettiny-original.zip",
+          "sizeBytes": 21147254,
+          "sha256": "60b6efb61297f7f879042e4b172a4ebb3ce3e07fe9be76bd9795b5f763f4a837",
+          "sourceType": "github",
+          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v8/viettiny-original.zip",
+          "archive": true
+        }
+      ]
+    },
     {
       "id": "piper-vi",
       "family": "piper",
@@ -12,14 +138,14 @@
         "vi": "Nhanh & siêu nhẹ"
       },
       "description": {
-        "en": "Quantized Vietnamese NghiTTS pack with 4 default voices and 19 optional downloadable voices.",
-        "vi": "Gói giọng đọc tiếng Việt NghiTTS lượng tử hóa nhẹ gồm 4 giọng mặc định và 19 giọng tùy chọn tải thêm."
+        "en": "Quantized Vietnamese NghiTTS pack with 4 default voices and 16 optional downloadable voices.",
+        "vi": "Gói giọng đọc tiếng Việt NghiTTS lượng tử hóa nhẹ gồm 4 giọng mặc định và 16 giọng tùy chọn tải thêm."
       },
       "version": "models-v6",
       "languages": [
         "vi"
       ],
-      "license": "MIT",
+      "license": "Apache-2.0",
       "sourceType": "github",
       "repository": "drnxloc/mersly-resources",
       "enabled": true,
@@ -34,45 +160,6 @@
         }
       ],
       "optionalVoices": [
-        {
-          "id": "ngocngan3701",
-          "name": "Ngọc Ngạn",
-          "files": [
-            {
-              "path": "ngocngan3701.onnx",
-              "sizeBytes": 23988215,
-              "sha256": "7ab265d875a4867c40523b4dc8df107b55519b466e20caef54e3f1e0e85c3da2",
-              "sourceType": "github",
-              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/ngocngan3701.onnx"
-            }
-          ]
-        },
-        {
-          "id": "vietthao3886",
-          "name": "Việt Thảo",
-          "files": [
-            {
-              "path": "vietthao3886.onnx",
-              "sizeBytes": 23988215,
-              "sha256": "4a659e03e9958404ffc5c071eab5744843bcfdccbe72846222172ccd668a48c6",
-              "sourceType": "github",
-              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/vietthao3886.onnx"
-            }
-          ]
-        },
-        {
-          "id": "duyoryx3175",
-          "name": "Duy Oryx",
-          "files": [
-            {
-              "path": "duyoryx3175.onnx",
-              "sizeBytes": 23988215,
-              "sha256": "bb419982d3624560eef5ee9b77b5b5e7bf935d046155ce5ec991e678fbb3f06d",
-              "sourceType": "github",
-              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v6/duyoryx3175.onnx"
-            }
-          ]
-        },
         {
           "id": "banmai",
           "name": "Ban Mai",
@@ -292,14 +379,14 @@
         "vi": "Nhanh & trong trẻo"
       },
       "description": {
-        "en": "Original FP32 Vietnamese NghiTTS pack with 4 default voices and 19 optional downloadable voices.",
-        "vi": "Gói giọng đọc tiếng Việt NghiTTS bản gốc FP32 gồm 4 giọng mặc định và 19 giọng tùy chọn tải thêm."
+        "en": "Original FP32 Vietnamese NghiTTS pack with 4 default voices and 16 optional downloadable voices.",
+        "vi": "Gói giọng đọc tiếng Việt NghiTTS bản gốc FP32 gồm 4 giọng mặc định và 16 giọng tùy chọn tải thêm."
       },
       "version": "models-v4",
       "languages": [
         "vi"
       ],
-      "license": "MIT",
+      "license": "Apache-2.0",
       "sourceType": "github",
       "repository": "drnxloc/mersly-resources",
       "enabled": true,
@@ -314,45 +401,6 @@
         }
       ],
       "optionalVoices": [
-        {
-          "id": "ngocngan3701",
-          "name": "Ngọc Ngạn",
-          "files": [
-            {
-              "path": "original-ngocngan3701.onnx",
-              "sizeBytes": 63516050,
-              "sha256": "c03a71201f51336fe937f12e54781520cb3bf629fa6adb3943314e29a58a9133",
-              "sourceType": "github",
-              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-ngocngan3701.onnx"
-            }
-          ]
-        },
-        {
-          "id": "vietthao3886",
-          "name": "Việt Thảo",
-          "files": [
-            {
-              "path": "original-vietthao3886.onnx",
-              "sizeBytes": 63516050,
-              "sha256": "f8cad266cfed6018390752326373379411b85efcfca21441e41e31a5aa4a6daf",
-              "sourceType": "github",
-              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-vietthao3886.onnx"
-            }
-          ]
-        },
-        {
-          "id": "duyoryx3175",
-          "name": "Duy Oryx",
-          "files": [
-            {
-              "path": "original-duyoryx3175.onnx",
-              "sizeBytes": 63516050,
-              "sha256": "0d6f6b95eee7256f18115c09ad1cbdb69acddf87761549ec1a7decd19a4eba5c",
-              "sourceType": "github",
-              "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-duyoryx3175.onnx"
-            }
-          ]
-        },
         {
           "id": "banmai",
           "name": "Ban Mai",
@@ -969,190 +1017,6 @@
           "sha256": "84729b0ff71d44bdb22390630104b80f18e3586df74ff69b1e536abe8f515785",
           "sourceType": "github",
           "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v7/korva-vi-original.zip",
-          "archive": true
-        }
-      ]
-    },
-    {
-      "id": "supertonic-3",
-      "family": "supertonic",
-      "name": "Supertonic 3",
-      "summary": {
-        "en": "31 languages & fast",
-        "vi": "31 ngôn ngữ & nhanh"
-      },
-      "description": {
-        "en": "Quantized 44.1 kHz multilingual TTS supporting 31 languages with 10 voice styles.",
-        "vi": "Gói giọng đọc đa ngôn ngữ 44.1 kHz lượng tử hóa nhẹ, hỗ trợ 31 ngôn ngữ với 10 phong cách giọng."
-      },
-      "version": "models-v7",
-      "languages": [
-        "en",
-        "vi",
-        "ko",
-        "ja",
-        "ar",
-        "bg",
-        "cs",
-        "da",
-        "de",
-        "el",
-        "es",
-        "et",
-        "fi",
-        "fr",
-        "hi",
-        "hr",
-        "hu",
-        "id",
-        "it",
-        "lt",
-        "lv",
-        "nl",
-        "pl",
-        "pt",
-        "ro",
-        "ru",
-        "sk",
-        "sl",
-        "sv",
-        "tr",
-        "uk"
-      ],
-      "license": "OpenRAIL-M",
-      "sourceType": "github",
-      "repository": "drnxloc/mersly-resources",
-      "enabled": false,
-      "files": [
-        {
-          "path": "supertonic-3.zip",
-          "sizeBytes": 152699742,
-          "sha256": "77cf8dc6d05a6b25131cad63b134b103638771237c2497ad5ee96fcd03f05c73",
-          "sourceType": "github",
-          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v7/supertonic-3.zip",
-          "archive": true
-        }
-      ]
-    },
-    {
-      "id": "supertonic-3-original",
-      "family": "supertonic",
-      "name": "Supertonic 3",
-      "summary": {
-        "en": "31 languages & studio crisp",
-        "vi": "31 ngôn ngữ & sắc nét"
-      },
-      "description": {
-        "en": "Original FP32 44.1 kHz multilingual TTS supporting 31 languages with 10 voice styles.",
-        "vi": "Gói giọng đọc đa ngôn ngữ 44.1 kHz bản gốc FP32, hỗ trợ 31 ngôn ngữ với 10 phong cách giọng."
-      },
-      "version": "models-v7",
-      "languages": [
-        "en",
-        "vi",
-        "ko",
-        "ja",
-        "ar",
-        "bg",
-        "cs",
-        "da",
-        "de",
-        "el",
-        "es",
-        "et",
-        "fi",
-        "fr",
-        "hi",
-        "hr",
-        "hu",
-        "id",
-        "it",
-        "lt",
-        "lv",
-        "nl",
-        "pl",
-        "pt",
-        "ro",
-        "ru",
-        "sk",
-        "sl",
-        "sv",
-        "tr",
-        "uk"
-      ],
-      "license": "OpenRAIL-M",
-      "sourceType": "github",
-      "repository": "drnxloc/mersly-resources",
-      "enabled": false,
-      "files": [
-        {
-          "path": "supertonic-3-original.zip",
-          "sizeBytes": 371048490,
-          "sha256": "5d2c53ed921f2177c28e28208c1cfa6d8472628bd5f40d7d279507d06d2c3cf3",
-          "sourceType": "github",
-          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v7/supertonic-3-original.zip",
-          "archive": true
-        }
-      ]
-    },
-    {
-      "id": "vifasttts-vi",
-      "family": "vifasttts",
-      "name": "ViFastTts",
-      "summary": {
-        "en": "Ultra-fast Vietnamese (research)",
-        "vi": "Siêu nhanh (nghiên cứu)"
-      },
-      "description": {
-        "en": "Quantized ultra-fast 24 kHz Vietnamese TTS (non-commercial / research use only).",
-        "vi": "Gói giọng đọc tiếng Việt 24 kHz siêu nhanh lượng tử hóa nhẹ (chỉ dùng cho nghiên cứu / phi thương mại)."
-      },
-      "version": "models-v7",
-      "languages": [
-        "vi"
-      ],
-      "license": "CC-BY-NC-4.0",
-      "sourceType": "github",
-      "repository": "drnxloc/mersly-resources",
-      "enabled": false,
-      "files": [
-        {
-          "path": "vifasttts-vi.zip",
-          "sizeBytes": 59153051,
-          "sha256": "f429fba83eb770e50c7506dc2aaf39e51606ba822d42be8067a24197bea0a9ee",
-          "sourceType": "github",
-          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v7/vifasttts-vi.zip",
-          "archive": true
-        }
-      ]
-    },
-    {
-      "id": "vifasttts-vi-original",
-      "family": "vifasttts",
-      "name": "ViFastTts",
-      "summary": {
-        "en": "Ultra-fast FP32 (research)",
-        "vi": "Siêu nhanh FP32 (nghiên cứu)"
-      },
-      "description": {
-        "en": "Original FP32 ultra-fast 24 kHz Vietnamese TTS (non-commercial / research use only).",
-        "vi": "Gói giọng đọc tiếng Việt 24 kHz siêu nhanh bản gốc FP32 (chỉ dùng cho nghiên cứu / phi thương mại)."
-      },
-      "version": "models-v7",
-      "languages": [
-        "vi"
-      ],
-      "license": "CC-BY-NC-4.0",
-      "sourceType": "github",
-      "repository": "drnxloc/mersly-resources",
-      "enabled": false,
-      "files": [
-        {
-          "path": "vifasttts-vi-original.zip",
-          "sizeBytes": 79426868,
-          "sha256": "afe0b8d94d7ff6090ce7c24a293cdf8c37e0f2fbe82dd18762d91eb4e5ba8b78",
-          "sourceType": "github",
-          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v7/vifasttts-vi-original.zip",
           "archive": true
         }
       ]

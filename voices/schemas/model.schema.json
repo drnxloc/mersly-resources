@@ -41,7 +41,8 @@
         "vieneu-turbo",
         "zerotts",
         "supertonic",
-        "vifasttts"
+        "viettiny",
+        "chotu-en"
       ]
     },
     "name": {
@@ -212,7 +213,8 @@
               "revision": { "type": ["string", "null"] },
               "sourcePath": { "type": ["string", "null"] },
               "url": { "type": ["string", "null"], "pattern": "^https://" },
-              "targetPath": { "type": "string", "minLength": 1 }
+              "targetPath": { "type": "string", "minLength": 1 },
+              "decompressGzip": { "type": "boolean" }
             }
           }
         },
@@ -224,6 +226,7 @@
             "required": ["targetPath", "header", "sources"],
             "properties": {
               "targetPath": { "type": "string", "minLength": 1 },
+              "decompressGzip": { "type": "boolean" },
               "header": { "type": "string", "minLength": 1 },
               "sources": {
                 "type": "array",
@@ -276,6 +279,9 @@
         },
         "optionalSourcesFromModel": {
           "type": ["string", "null"]
+        },
+        "emitOnnxIoSchema": {
+          "type": "boolean"
         }
       },
       "description": "Declarative recipe executed by Mersly.VoiceBuilder. Stripped from compiled voices/manifest.json."

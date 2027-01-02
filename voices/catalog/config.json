@@ -1,8 +1,12 @@
 {
   "schemaVersion": 2,
-  "tag": "models-v7",
+  "tag": "models-v8",
   "repository": "drnxloc/mersly-resources",
   "modelOrder": [
+    "chotu-en",
+    "chotu-en-original",
+    "viettiny",
+    "viettiny-original",
     "piper-vi",
     "piper-vi-original",
     "kokoro-vi",
@@ -17,10 +21,6 @@
     "zerotts",
     "zerotts-original",
     "korva-vi",
-    "korva-vi-original",
-    "supertonic-3",
-    "supertonic-3-original",
-    "vifasttts-vi",
-    "vifasttts-vi-original"
+    "korva-vi-original"
   ]
 }

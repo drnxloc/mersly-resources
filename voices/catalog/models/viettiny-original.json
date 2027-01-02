@@ -1,0 +1,390 @@
+{
+  "id": "viettiny-original",
+  "family": "viettiny",
+  "name": "VietTiny TTS",
+  "summary": {
+    "en": "Bilingual VI/EN full precision",
+    "vi": "Song ngữ Việt/Anh bản gốc FP32"
+  },
+  "description": {
+    "en": "Original FP32 24 kHz bilingual Vietnamese and English TTS with 30 Northern, Central, and Southern voices.",
+    "vi": "Gói giọng đọc song ngữ Việt/Anh 24 kHz bản gốc FP32 gồm 30 giọng Bắc, Trung, Nam."
+  },
+  "version": "models-v8",
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "license": "Apache-2.0",
+  "sourceType": "github",
+  "repository": "drnxloc/mersly-resources",
+  "enabled": true,
+  "files": [
+    {
+      "path": "viettiny-original.zip",
+      "sizeBytes": 21147254,
+      "sha256": "60b6efb61297f7f879042e4b172a4ebb3ce3e07fe9be76bd9795b5f763f4a837",
+      "sourceType": "github",
+      "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v8/viettiny-original.zip",
+      "archive": true
+    }
+  ],
+  "upstream": {
+    "sourceType": "huggingface",
+    "url": "https://huggingface.co/anhnq1130/VietTiny-TTS",
+    "repository": "anhnq1130/VietTiny-TTS",
+    "revision": "5338816208699f3727f68a93657ddea4afd28719",
+    "projectUrl": "https://github.com/quzanh1130/VietTiny-TTS"
+  },
+  "build": {
+    "outputArchive": "viettiny-original.zip",
+    "assets": [
+      {
+        "targetPath": "viettiny_fp32.onnx",
+        "sourcePath": "viettiny_fp32.onnx",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "viettiny_rhythm.onnx",
+        "sourcePath": "viettiny_rhythm.onnx",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "vocab.json",
+        "sourcePath": "vocab.json",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "config.json",
+        "sourcePath": "config.json",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "LICENSE",
+        "sourcePath": "LICENSE",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "NOTICE",
+        "sourcePath": "NOTICE",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/index.json",
+        "sourcePath": "voices/index.json",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/truc_ly.bin",
+        "sourcePath": "voices/truc_ly.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/truc_ly.bin",
+        "sourcePath": "voices/en/truc_ly.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/ngoc_huyen.bin",
+        "sourcePath": "voices/ngoc_huyen.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/ngoc_huyen.bin",
+        "sourcePath": "voices/en/ngoc_huyen.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/hai_dang.bin",
+        "sourcePath": "voices/hai_dang.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/hai_dang.bin",
+        "sourcePath": "voices/en/hai_dang.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/quang_son.bin",
+        "sourcePath": "voices/quang_son.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/quang_son.bin",
+        "sourcePath": "voices/en/quang_son.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/ngoc_tran.bin",
+        "sourcePath": "voices/ngoc_tran.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/ngoc_tran.bin",
+        "sourcePath": "voices/en/ngoc_tran.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/thai_son.bin",
+        "sourcePath": "voices/thai_son.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/thai_son.bin",
+        "sourcePath": "voices/en/thai_son.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/thuc_doan.bin",
+        "sourcePath": "voices/thuc_doan.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/thuc_doan.bin",
+        "sourcePath": "voices/en/thuc_doan.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/adam_bua.bin",
+        "sourcePath": "voices/adam_bua.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/adam_bua.bin",
+        "sourcePath": "voices/en/adam_bua.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/thien_minh.bin",
+        "sourcePath": "voices/thien_minh.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/thien_minh.bin",
+        "sourcePath": "voices/en/thien_minh.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/mai_anh.bin",
+        "sourcePath": "voices/mai_anh.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/mai_anh.bin",
+        "sourcePath": "voices/en/mai_anh.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/thuy_dung.bin",
+        "sourcePath": "voices/thuy_dung.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/thuy_dung.bin",
+        "sourcePath": "voices/en/thuy_dung.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/thien_tam_duc.bin",
+        "sourcePath": "voices/thien_tam_duc.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/thien_tam_duc.bin",
+        "sourcePath": "voices/en/thien_tam_duc.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/minh_duc.bin",
+        "sourcePath": "voices/minh_duc.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/minh_duc.bin",
+        "sourcePath": "voices/en/minh_duc.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/pham_tuyen.bin",
+        "sourcePath": "voices/pham_tuyen.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/pham_tuyen.bin",
+        "sourcePath": "voices/en/pham_tuyen.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/xuan_vinh.bin",
+        "sourcePath": "voices/xuan_vinh.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/xuan_vinh.bin",
+        "sourcePath": "voices/en/xuan_vinh.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/thanh_binh.bin",
+        "sourcePath": "voices/thanh_binh.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/thanh_binh.bin",
+        "sourcePath": "voices/en/thanh_binh.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/ngoc_linh.bin",
+        "sourcePath": "voices/ngoc_linh.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/ngoc_linh.bin",
+        "sourcePath": "voices/en/ngoc_linh.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/doan_trang.bin",
+        "sourcePath": "voices/doan_trang.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/doan_trang.bin",
+        "sourcePath": "voices/en/doan_trang.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/minh_triet.bin",
+        "sourcePath": "voices/minh_triet.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/minh_triet.bin",
+        "sourcePath": "voices/en/minh_triet.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/my_duyen.bin",
+        "sourcePath": "voices/my_duyen.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/my_duyen.bin",
+        "sourcePath": "voices/en/my_duyen.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/quynh_anh.bin",
+        "sourcePath": "voices/quynh_anh.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/quynh_anh.bin",
+        "sourcePath": "voices/en/quynh_anh.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/duc_tri.bin",
+        "sourcePath": "voices/duc_tri.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/duc_tri.bin",
+        "sourcePath": "voices/en/duc_tri.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/kim_thanh.bin",
+        "sourcePath": "voices/kim_thanh.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/kim_thanh.bin",
+        "sourcePath": "voices/en/kim_thanh.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/quoc_tuan.bin",
+        "sourcePath": "voices/quoc_tuan.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/quoc_tuan.bin",
+        "sourcePath": "voices/en/quoc_tuan.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/an_nhien.bin",
+        "sourcePath": "voices/an_nhien.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/an_nhien.bin",
+        "sourcePath": "voices/en/an_nhien.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/nhat_minh.bin",
+        "sourcePath": "voices/nhat_minh.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/nhat_minh.bin",
+        "sourcePath": "voices/en/nhat_minh.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/hoang_long.bin",
+        "sourcePath": "voices/hoang_long.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/hoang_long.bin",
+        "sourcePath": "voices/en/hoang_long.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/tuong_vy.bin",
+        "sourcePath": "voices/tuong_vy.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/tuong_vy.bin",
+        "sourcePath": "voices/en/tuong_vy.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/tuan_kiet.bin",
+        "sourcePath": "voices/tuan_kiet.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/tuan_kiet.bin",
+        "sourcePath": "voices/en/tuan_kiet.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/bao_ngoc.bin",
+        "sourcePath": "voices/bao_ngoc.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "voices/en/bao_ngoc.bin",
+        "sourcePath": "voices/en/bao_ngoc.bin",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "letters.onnx",
+        "url": "https://raw.githubusercontent.com/quzanh1130/VietTiny-TTS/3c1f8442604b89a6260f9e5b3d920cca92f9eb21/web/letters.onnx",
+        "decompressGzip": false
+      },
+      {
+        "targetPath": "lexicon.txt",
+        "url": "https://raw.githubusercontent.com/quzanh1130/VietTiny-TTS/3c1f8442604b89a6260f9e5b3d920cca92f9eb21/web/lexicon.txt.gz",
+        "decompressGzip": true
+      }
+    ],
+    "emitOnnxIoSchema": true
+  }
+}

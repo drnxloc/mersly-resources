@@ -50,4 +50,21 @@ public sealed class GenericVoiceBuilderTests : IDisposable
         using var zip = ZipFile.OpenRead(zipPath);
         zip.Entries.Select(e => e.FullName).Should().Equal("a/one.txt", "b/two.txt");
     }
+
+    [Fact]
+    public void CopyAsset_decompresses_gzip_when_requested()
+    {
+        var gzPath = Path.Combine(_dir, "lexicon.txt.gz");
+        var dstPath = Path.Combine(_dir, "out", "lexicon.txt");
+        using (var fs = File.Create(gzPath))
+        using (var gz = new GZipStream(fs, CompressionLevel.Optimal))
+        using (var writer = new StreamWriter(gz, System.Text.Encoding.UTF8))
+        {
+            writer.Write("xin chào\ts i n tʃ aː2 w\n");
+        }
+
+        GenericVoiceBuilder.CopyAsset(gzPath, dstPath, decompressGzip: true);
+
+        File.ReadAllText(dstPath, System.Text.Encoding.UTF8).Should().Be("xin chào\ts i n tʃ aː2 w\n");
+    }
 }

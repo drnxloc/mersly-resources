@@ -7,14 +7,14 @@
     "vi": "Nhanh & trong trẻo"
   },
   "description": {
-    "en": "Original FP32 Vietnamese NghiTTS pack with 4 default voices and 19 optional downloadable voices.",
-    "vi": "Gói giọng đọc tiếng Việt NghiTTS bản gốc FP32 gồm 4 giọng mặc định và 19 giọng tùy chọn tải thêm."
+    "en": "Original FP32 Vietnamese NghiTTS pack with 4 default voices and 16 optional downloadable voices.",
+    "vi": "Gói giọng đọc tiếng Việt NghiTTS bản gốc FP32 gồm 4 giọng mặc định và 16 giọng tùy chọn tải thêm."
   },
   "version": "models-v4",
   "languages": [
     "vi"
   ],
-  "license": "MIT",
+  "license": "Apache-2.0",
   "sourceType": "github",
   "repository": "drnxloc/mersly-resources",
   "enabled": true,
@@ -29,73 +29,6 @@
     }
   ],
   "optionalVoices": [
-    {
-      "id": "ngocngan3701",
-      "name": "Ngọc Ngạn",
-      "files": [
-        {
-          "path": "original-ngocngan3701.onnx",
-          "sizeBytes": 63516050,
-          "sha256": "c03a71201f51336fe937f12e54781520cb3bf629fa6adb3943314e29a58a9133",
-          "sourceType": "github",
-          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-ngocngan3701.onnx"
-        }
-      ]
-    },
-    {
-      "id": "vietthao3886",
-      "name": "Việt Thảo",
-      "files": [
-        {
-          "path": "original-vietthao3886.onnx",
-          "sizeBytes": 63516050,
-          "sha256": "f8cad266cfed6018390752326373379411b85efcfca21441e41e31a5aa4a6daf",
-          "sourceType": "github",
-          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-vietthao3886.onnx"
-        }
-      ]
-    },
-    {
-      "id": "duyoryx3175",
-      "name": "Duy Oryx",
-      "files": [
-        {
-          "path": "original-duyoryx3175.onnx",
-          "sizeBytes": 63516050,
-          "sha256": "0d6f6b95eee7256f18115c09ad1cbdb69acddf87761549ec1a7decd19a4eba5c",
-          "sourceType": "github",
-          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-duyoryx3175.onnx"
-        }
-      ]
-    },
-    {
-      "id": "tranthanh3870",
-      "name": "Trấn Thành",
-      "enabled": false,
-      "files": [
-        {
-          "path": "original-tranthanh3870.onnx",
-          "sizeBytes": 63516050,
-          "sha256": "c3235ad51d99f5ce7d147ceb28db2ad2fe3500131d8ec77e804e6451ec293759",
-          "sourceType": "github",
-          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-tranthanh3870.onnx"
-        }
-      ]
-    },
-    {
-      "id": "mytam2794",
-      "name": "Mỹ Tâm",
-      "enabled": false,
-      "files": [
-        {
-          "path": "original-mytam2794.onnx",
-          "sizeBytes": 63516050,
-          "sha256": "9a0c576d3366aa336ab56d782e2a0db174a26f6a1629cf418d2cf059d45ff6c1",
-          "sourceType": "github",
-          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-mytam2794.onnx"
-        }
-      ]
-    },
     {
       "id": "banmai",
       "name": "Ban Mai",
@@ -301,20 +234,6 @@
           "sha256": "01e4dc4b3930538f01ae4bef11dd17655e42c87e9bb01bb37f1a7514bdc44eed",
           "sourceType": "github",
           "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-kinhphat.onnx"
-        }
-      ]
-    },
-    {
-      "id": "trumpviet",
-      "name": "Trump Việt",
-      "enabled": false,
-      "files": [
-        {
-          "path": "original-trumpviet.onnx",
-          "sizeBytes": 63531379,
-          "sha256": "5c10ead42416bf160257ecaa0a092b8b9af8277750b93fccdffd2e7c7ea36428",
-          "sourceType": "github",
-          "url": "https://github.com/drnxloc/mersly-resources/releases/download/models-v4/original-trumpviet.onnx"
         }
       ]
     }
