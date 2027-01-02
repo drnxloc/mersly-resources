@@ -36,6 +36,18 @@
     },
     {
       "sourceType": "huggingface",
+      "repository": "anhnq1130/VietTiny-TTS",
+      "branch": "main",
+      "latestRevision": "5338816208699f3727f68a93657ddea4afd28719",
+      "pinnedRevision": "5338816208699f3727f68a93657ddea4afd28719",
+      "hasUpdate": false,
+      "affectedModels": [
+        "viettiny",
+        "viettiny-original"
+      ]
+    },
+    {
+      "sourceType": "huggingface",
       "repository": "contextboxai/Kokoro-Vietnamese",
       "branch": "main",
       "latestRevision": "9f210d622209fcc216fe2ac6159fed2ff381cb8a",
@@ -59,14 +71,14 @@
     },
     {
       "sourceType": "huggingface",
-      "repository": "dvchd/vifasttts-ngochuyen-small",
+      "repository": "KingNish/Chotu-TTS-v0.3",
       "branch": "main",
-      "latestRevision": "f596bd4d139471463d1eb9c85d73307fe0e864d4",
-      "pinnedRevision": "f596bd4d139471463d1eb9c85d73307fe0e864d4",
+      "latestRevision": "662392cb74844d8e829ca5a0a444a9cab77346ee",
+      "pinnedRevision": "662392cb74844d8e829ca5a0a444a9cab77346ee",
       "hasUpdate": false,
       "affectedModels": [
-        "vifasttts-vi",
-        "vifasttts-vi-original"
+        "chotu-en",
+        "chotu-en-original"
       ]
     },
     {
@@ -107,24 +119,12 @@
       "sourceType": "huggingface",
       "repository": "rhasspy/piper-voices",
       "branch": "main",
-      "latestRevision": "b35e8d70c72a6e090b48d2886a80bce91d8a9593",
+      "latestRevision": "8d2c956a41f53fda9e69322732b123196795ab29",
       "pinnedRevision": "3aa81dc90fa03bbac332095ba85e1f705d495d13",
       "hasUpdate": true,
       "affectedModels": [
         "piper-en",
         "piper-en-original"
-      ]
-    },
-    {
-      "sourceType": "huggingface",
-      "repository": "supertone-oss-archive/supertonic-3",
-      "branch": "main",
-      "latestRevision": "aafc6e32416a594460b32413efc49d7fe4ce6d46",
-      "pinnedRevision": "aafc6e32416a594460b32413efc49d7fe4ce6d46",
-      "hasUpdate": false,
-      "affectedModels": [
-        "supertonic-3",
-        "supertonic-3-original"
       ]
     },
     {
