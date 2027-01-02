@@ -441,7 +441,7 @@ class VietTinyG2p(
             if (m.groupValues[1].isNotEmpty()) "việt tai ni, ti ti ét" else "việt tai ni"
         }
         s = HYPHEN_TTS_RE.replace(s, ", TTS")
-        s = SPACE_TTS_RE.replace(s, "$1, TTS")
+        s = SPACE_TTS_RE.replace(s, "$1$2, TTS")
         s = VI_SPELL_RE.replace(s) { SPELL[it.value] ?: it.value }
         s = VN_FLIGHT_RE.replace(s, "§vn ")
 
@@ -999,14 +999,14 @@ class VietTinyG2p(
         private val FORMULA_PART_RE = Regex("""[A-Za-z]|\d+""")
         private val VIETTINY_NAME_RE = Regex("""\bviet\s?tiny(([\s-]?tts)\b|\b)""", RegexOption.IGNORE_CASE)
         private val HYPHEN_TTS_RE = Regex("""(?<=\p{L})-tts\b""", RegexOption.IGNORE_CASE)
-        private val SPACE_TTS_RE = Regex("""(?<=[^\s.!?:]\s+)(\p{Lu}\p{L}*\p{Ll}) TTS\b""")
+        private val SPACE_TTS_RE = Regex("""([^\s.!?:]\s+)(\p{Lu}\p{L}*\p{Ll}) TTS\b""")
         private val VI_SPELL_RE = Regex("""\b(?:LAN|NLP|OEM|UI)\b""")
         private val VN_FLIGHT_RE = Regex("""\bVN-?(?=\d)""")
         private val PRICE_RE = Regex("""(đ|₫|k|K|\$|€|VND|VNĐ|đồng|nghìn|ngàn|triệu|tr|USD)/(kg|g|h|giờ|km|m²|m2|lít|l|người|tháng|ngày|năm|tuần|đêm|cái|chiếc|hộp|ly|suất|lượt|buổi|khóa|tiếng|phút|gói|chai|con|cuốn|vé|phần|bộ|đôi|căn|phòng)(?!\p{L})""")
         private val NUMERAL_UP_RE = Regex("""(?<!\p{L})($VI_ROMAN_KW)\s+($IS_ROMAN)(?![\p{L}\d])""")
         private val NUMERAL_LOW_RE = Regex("""(?<!\p{L})($VI_ROMAN_KW)\s+(?!(?:vi|xi)(?!\p{L}))([ivx]{2,})(?![\p{L}\d])""")
         private val VI_YEAR_ROMAN_RE = Regex("""(?<!\p{L})([Nn]ăm) (M[MDCLXVI]*)(?![\p{L}\d])""")
-        private val VI_FRAC_UNIT_RE = Regex("""(?<![\d/.,]|\d )([1-9])/([2-9]|10)\s?(kg|g|m|l|cm|km|lít|tấn|cốc|chén|muỗng|thìa|gói|quả|trái|ổ|ly|giờ|tiếng)(?!\p{L})""")
+        private val VI_FRAC_UNIT_RE = Regex("""(?<![\d/.,])(?<!\d )([1-9])/([2-9]|10)\s?(kg|g|m|l|cm|km|lít|tấn|cốc|chén|muỗng|thìa|gói|quả|trái|ổ|ly|giờ|tiếng)(?!\p{L})""")
         private val VI_MIXED_FRAC_RE = Regex("""(?<![\d/.,])(\d+) ([1-9])/([2-9])(?![\d/])""")
         private val VI_DATE_DASH_RE = Regex("""(?<!\p{L})([Nn]gày|[Mm]ùng) (\d{1,2})-(\d{1,2})(?![\d/-])""")
         private val VI_CODE_SECRET_RE = Regex("""(?<!\p{L})((?:OTP|PIN|[Mm]ã|[Mm]ật khẩu|STK|[Tt]ài khoản|CCCD|CMND)(?: số)?(?: là|:)? ?)(\d{4,})(?![.,-]?\d)""")
