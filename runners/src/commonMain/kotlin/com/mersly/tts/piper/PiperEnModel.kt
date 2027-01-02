@@ -7,7 +7,10 @@ import com.mersly.tts.ModelRuntime
 import com.mersly.tts.ModelSession
 import com.mersly.tts.Tensor
 import com.mersly.tts.VoiceModel
+import com.mersly.tts.english.EnglishPhonemeProfile
+import com.mersly.tts.english.EnglishPhonemizer
 import com.mersly.tts.english.MisakiEnglishPhonemizer
+import com.mersly.tts.english.NoEnglishPhonemizer
 import com.mersly.tts.mersly.ViIpaPhonemizer
 import com.mersly.tts.PackFileReader
 import com.mersly.tts.systemFileSystem
@@ -25,7 +28,8 @@ class PiperEnModel private constructor(
     private val directory: String,
     private val runtime: ModelRuntime,
     private val reader: PackFileReader,
-    private val voices: List<VoiceEntry>
+    private val voices: List<VoiceEntry>,
+    private val englishPhonemizer: EnglishPhonemizer = NoEnglishPhonemizer
 ) : VoiceModel {
 
     data class VoiceEntry(
@@ -51,11 +55,11 @@ class PiperEnModel private constructor(
         if (cleaned.isEmpty()) return FloatArray(0)
         val entry = voices.firstOrNull { it.name == speaker || it.id == speaker } ?: voices.first()
         val (session, config) = ensureVoice(entry)
-        val phonemizer = phonemizerFor(entry.british)
         val chunks = splitSentences(cleaned)
         if (chunks.isEmpty()) return FloatArray(0)
-        val parts = chunks.mapNotNull { chunk ->
-            synthesizeChunk(session, config, phonemizer, chunk).takeIf { it.isNotEmpty() }
+        val ipaLines = chunks.flatMap { chunk -> phonemizeLines(chunk, entry.british) }
+        val parts = ipaLines.mapNotNull { ipa ->
+            synthesizeIpa(session, config, ipa).takeIf { it.isNotEmpty() }
         }
         if (parts.isEmpty()) return FloatArray(0)
         val gap = (GAP_SECONDS * config.sampleRate).toInt()
@@ -103,13 +107,24 @@ class PiperEnModel private constructor(
         return session to config
     }
 
-    private suspend fun synthesizeChunk(
+    internal fun phonemizeLines(text: String, british: Boolean): List<String> {
+        if (englishPhonemizer.available()) {
+            val native = englishPhonemizer.phonemize(text, british, EnglishPhonemeProfile.Piper)
+            if (!native.isNullOrBlank()) {
+                // Native uccharan emits one sentence per line for the "piper" profile; preserve sentence gaps.
+                val lines = native.lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.toList()
+                if (lines.isNotEmpty()) return lines
+            }
+        }
+        val ipa = phonemizerFor(british).toEspeakIpa(text).trim()
+        return if (ipa.isEmpty()) emptyList() else listOf(ipa)
+    }
+
+    private suspend fun synthesizeIpa(
         session: ModelSession,
         config: PiperModel.Config,
-        phonemizer: MisakiEnglishPhonemizer,
-        text: String
+        ipa: String
     ): FloatArray {
-        val ipa = phonemizer.toEspeakIpa(text)
         val idArray = ViIpaPhonemizer.encodeIds(ipa, config.phonemeIdMap)
         if (idArray.size <= 2) return FloatArray(0)
         val inputs = mapOf(
@@ -152,13 +167,14 @@ class PiperEnModel private constructor(
             directory: String,
             runtime: ModelRuntime,
             reader: PackFileReader = DirectoryPackFileReader(directory),
-            optionalVoices: List<OptionalVoiceInstall> = emptyList()
+            optionalVoices: List<OptionalVoiceInstall> = emptyList(),
+            englishPhonemizer: EnglishPhonemizer = NoEnglishPhonemizer
         ): PiperEnModel? {
             if (!runtime.available()) return null
             return try {
                 val voices = discoverVoices(directory, reader, optionalVoices)
                 if (voices.isEmpty()) return null
-                PiperEnModel(directory, runtime, reader, voices)
+                PiperEnModel(directory, runtime, reader, voices, englishPhonemizer)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {

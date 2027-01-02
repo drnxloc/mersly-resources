@@ -9,6 +9,7 @@ import com.mersly.tts.Tensor
 import com.mersly.tts.VoiceModel
 import com.mersly.tts.mersly.ViIpaPhonemizer
 import com.mersly.tts.PackFileReader
+import com.mersly.tts.VietnameseVoiceNames
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.float
 import kotlinx.serialization.json.int
@@ -215,7 +216,7 @@ class PiperModel private constructor(
                 val optDir = opt.directory.trimEnd('/')
                 VoiceEntry(
                     id = opt.voiceId,
-                    name = opt.name,
+                    name = VietnameseVoiceNames.normalize(opt.name, nfc = { it }),
                     file = onnx,
                     modelPath = "$optDir/$onnx",
                     configPath = siblingJson?.let { "$optDir/$it" },
@@ -234,7 +235,8 @@ class PiperModel private constructor(
                 val file = o["file"]?.jsonPrimitive?.content ?: "$id.onnx"
                 val region = o["region"]?.jsonPrimitive?.content?.takeIf { it.isNotBlank() } ?: DEFAULT_REGION
                 val speakerId = o["speaker_id"]?.jsonPrimitive?.intOrNull ?: o["speakerId"]?.jsonPrimitive?.intOrNull
-                VoiceEntry(id = id, name = name, file = file, region = region, speakerId = speakerId)
+                val display = VietnameseVoiceNames.normalize(name, nfc = { it })
+            VoiceEntry(id = id, name = display, file = file, region = region, speakerId = speakerId)
             }
         }
 

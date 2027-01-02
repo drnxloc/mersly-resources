@@ -5,6 +5,7 @@ import com.mersly.tts.ModelRuntime
 import com.mersly.tts.ModelSession
 import com.mersly.tts.PackFileReader
 import com.mersly.tts.Tensor
+import com.mersly.tts.VietnameseVoiceNames
 import com.mersly.tts.VoiceModel
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -59,7 +60,9 @@ class SupertonicModel private constructor(
     override suspend fun synthesize(text: String, speaker: String, language: String?): FloatArray {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return FloatArray(0)
-        val entry = voiceEntries.firstOrNull { it.name == speaker || it.id == speaker } ?: voiceEntries.first()
+        val entry = voiceEntries.firstOrNull {
+            it.name.equals(speaker, ignoreCase = true) || it.id.equals(speaker, ignoreCase = true)
+        } ?: voiceEntries.first()
         val style = styleCache.getOrPut(entry.id) { parseVoiceStyle(reader.read(entry.file).decodeToString()) }
         val lang = SupertonicTextProcessor.resolveLang(language, defaultLanguage)
         val maxLen = if (lang == "ko" || lang == "ja") CJK_MAX_CHUNK_LEN else DEFAULT_MAX_CHUNK_LEN
@@ -330,7 +333,8 @@ class SupertonicModel private constructor(
                 .sorted()
                 .map { fileName ->
                     val stem = fileName.removeSuffix(".json")
-                    VoiceEntry(id = stem, name = stem, file = "$VOICE_STYLES_DIR/$fileName")
+                    val display = if ('_' in stem) VietnameseVoiceNames.formatKorvaName(stem) else stem
+                    VoiceEntry(id = stem, name = display, file = "$VOICE_STYLES_DIR/$fileName")
                 }
         }
 
@@ -340,7 +344,8 @@ class SupertonicModel private constructor(
             return arr.map { elem ->
                 val obj = elem.jsonObject
                 val id = obj.getValue("id").jsonPrimitive.content
-                val name = obj["name"]?.jsonPrimitive?.content ?: id
+                val rawName = obj["name"]?.jsonPrimitive?.content ?: id
+                val name = if ('_' in rawName) VietnameseVoiceNames.formatKorvaName(rawName) else VietnameseVoiceNames.normalize(rawName)
                 val file = obj["file"]?.jsonPrimitive?.content ?: "$VOICE_STYLES_DIR/$id.json"
                 VoiceEntry(id = id, name = name, file = file)
             }

@@ -1,5 +1,8 @@
 package com.mersly.tts
 
+import com.mersly.tts.chotu.ChotuEnModel
+import com.mersly.tts.english.EnglishPhonemizer
+import com.mersly.tts.english.NoEnglishPhonemizer
 import com.mersly.tts.kokoro.KokoroEnModel
 import com.mersly.tts.kokoro.KokoroModel
 import com.mersly.tts.piper.PiperEnModel
@@ -9,7 +12,7 @@ import com.mersly.tts.vieneu.G2pLoader
 import com.mersly.tts.vieneu.NoG2pLoader
 import com.mersly.tts.vieneu.VieneuModel
 import com.mersly.tts.vieneu.VieneuTurboModel
-import com.mersly.tts.vifasttts.ViFastTtsModel
+import com.mersly.tts.viettiny.VietTinyModel
 import com.mersly.tts.zerotts.ZeroTtsModel
 
 /**
@@ -20,7 +23,8 @@ import com.mersly.tts.zerotts.ZeroTtsModel
  */
 class TtsRunnerRegistry(
     private val normalizer: TextNormalizer = defaultTextNormalizer(),
-    private val g2p: G2pLoader = NoG2pLoader
+    private val g2p: G2pLoader = NoG2pLoader,
+    private val englishPhonemizer: EnglishPhonemizer = NoEnglishPhonemizer
 ) {
     private val nfc: (String) -> String = normalizer::nfc
     private val nfkd: (String) -> String = normalizer::nfkd
@@ -32,10 +36,16 @@ class TtsRunnerRegistry(
         KokoroModel.open(directory, runtime, nfc, reader, optionals)
     }
     private val openPiperEn: Opener = { directory, optionals, runtime, reader ->
-        PiperEnModel.open(directory, runtime, reader, optionals)
+        PiperEnModel.open(directory, runtime, reader, optionals, englishPhonemizer)
     }
     private val openKokoroEn: Opener = { directory, _, runtime, reader ->
-        KokoroEnModel.open(directory, runtime, reader)
+        KokoroEnModel.open(directory, runtime, reader, englishPhonemizer)
+    }
+    private val openChotuEn: Opener = { directory, _, runtime, reader ->
+        ChotuEnModel.open(directory, runtime, reader, englishPhonemizer)
+    }
+    private val openVietTiny: Opener = { directory, _, runtime, reader ->
+        VietTinyModel.open(directory, runtime, nfc, nfkd, reader)
     }
     private val openVieneuNano: Opener = { directory, _, runtime, reader ->
         VieneuModel.open(directory, runtime, g2p, reader)
@@ -48,9 +58,6 @@ class TtsRunnerRegistry(
     }
     private val openSupertonic: Opener = { directory, _, runtime, reader ->
         SupertonicModel.open(directory, runtime, nfkd, reader)
-    }
-    private val openViFastTts: Opener = { directory, _, runtime, reader ->
-        ViFastTtsModel.open(directory, runtime, normalizer, reader)
     }
 
     private val readPiperViSpeakers: SpeakerReader = { directory, optionals, reader ->
@@ -65,6 +72,12 @@ class TtsRunnerRegistry(
     private val readKokoroEnSpeakers: SpeakerReader = { directory, _, _ ->
         KokoroEnModel.readSpeakerNames(directory)
     }
+    private val readChotuEnSpeakers: SpeakerReader = { directory, _, reader ->
+        ChotuEnModel.readSpeakerNames(directory, reader)
+    }
+    private val readVietTinySpeakers: SpeakerReader = { directory, _, reader ->
+        VietTinyModel.readSpeakerNames(directory, reader)
+    }
     private val readVieneuNanoSpeakers: SpeakerReader = { directory, _, reader ->
         VieneuModel.readSpeakerNames(directory, reader)
     }
@@ -77,9 +90,6 @@ class TtsRunnerRegistry(
     private val readSupertonicSpeakers: SpeakerReader = { directory, _, reader ->
         SupertonicModel.readSpeakerNames(directory, reader)
     }
-    private val readViFastTtsSpeakers: SpeakerReader = { directory, _, reader ->
-        ViFastTtsModel.readSpeakerNames(directory, reader)
-    }
 
     private val openers: Map<String, Opener> = mapOf(
         "piper" to openPiperVi,
@@ -88,15 +98,15 @@ class TtsRunnerRegistry(
         "kokoro-vi" to openKokoroVi,
         "piper-en" to openPiperEn,
         "kokoro-en" to openKokoroEn,
+        "chotu-en" to openChotuEn,
+        "chotu" to openChotuEn,
+        "viettiny" to openVietTiny,
         "vieneu" to openVieneuNano,
         "vieneu-nano" to openVieneuNano,
         "vieneu-turbo" to openVieneuTurbo,
         "zerotts" to openZeroTts,
         "supertonic" to openSupertonic,
-        "korva-vi" to openSupertonic,
-        "supertonic-3" to openSupertonic,
-        "vifasttts" to openViFastTts,
-        "vifasttts-vi" to openViFastTts
+        "korva-vi" to openSupertonic
     )
 
     private val speakerReaders: Map<String, SpeakerReader> = mapOf(
@@ -106,15 +116,15 @@ class TtsRunnerRegistry(
         "kokoro-vi" to readKokoroViSpeakers,
         "piper-en" to readPiperEnSpeakers,
         "kokoro-en" to readKokoroEnSpeakers,
+        "chotu-en" to readChotuEnSpeakers,
+        "chotu" to readChotuEnSpeakers,
+        "viettiny" to readVietTinySpeakers,
         "vieneu" to readVieneuNanoSpeakers,
         "vieneu-nano" to readVieneuNanoSpeakers,
         "vieneu-turbo" to readVieneuTurboSpeakers,
         "zerotts" to readZeroTtsSpeakers,
         "supertonic" to readSupertonicSpeakers,
-        "korva-vi" to readSupertonicSpeakers,
-        "supertonic-3" to readSupertonicSpeakers,
-        "vifasttts" to readViFastTtsSpeakers,
-        "vifasttts-vi" to readViFastTtsSpeakers
+        "korva-vi" to readSupertonicSpeakers
     )
 
     /** Canonical engine family names supported by this library. */
@@ -123,11 +133,12 @@ class TtsRunnerRegistry(
         "kokoro",
         "piper-en",
         "kokoro-en",
+        "chotu-en",
+        "viettiny",
         "vieneu",
         "vieneu-turbo",
         "zerotts",
-        "supertonic",
-        "vifasttts"
+        "supertonic"
     )
 
     /** Returns true when either [family] or [packId] resolves to a registered runner. */

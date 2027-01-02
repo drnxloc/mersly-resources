@@ -46,8 +46,11 @@ class VieneuFrontEnd(private val vocab: VieneuVocab, private val g2p: G2pEngine)
     }
 
     /** Phonemes of one chunk; an inline cue (`[cười]`, `<|emotion_k|>`) stays an emotion token, not spelled out. */
-    fun phonemize(text: String): String {
-        if (!VieneuChunker.containsCue(text)) return g2p.phonemize(text, puncNorm = true) ?: g2p.fail("phonemize")
+    fun phonemize(text: String): String = phonemize(text, finalClause = true)
+
+    /** Phonemes of one chunk; when [finalClause] is false, trailing period normalization is skipped to preserve flow. */
+    fun phonemize(text: String, finalClause: Boolean): String {
+        if (!VieneuChunker.containsCue(text)) return g2p.phonemize(text, puncNorm = finalClause) ?: g2p.fail("phonemize")
         var out = ""
         VieneuChunker.splitEmotionParts(text).forEachIndexed { index, part ->
             val token = if (index % 2 == 1) VieneuChunker.emotionTagToken(part) else null
@@ -64,7 +67,7 @@ class VieneuFrontEnd(private val vocab: VieneuVocab, private val g2p: G2pEngine)
                 else -> "$out $phonemes"
             }
         }
-        return g2p.mustPuncNorm(out)
+        return if (finalClause) g2p.mustPuncNorm(out) else out
     }
 
     /** `[bos] + ids + [eos]`; a character outside the vocabulary is dropped. */

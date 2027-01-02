@@ -10,18 +10,20 @@ private val ALWAYS_PREFIX_ABBREVIATIONS = setOf(
     "capt", "cpt", "sgt", "cpl", "pvt", "adm", "cmdr", "supt", "insp",
     "messrs", "mme", "mlle", "msgr",
     "vs", "cf", "viz", "vol", "vols", "ch", "chap", "pp", "pg", "pgs",
-    "eq", "eqs", "para", "ver", "tel", "ext"
+    "eq", "eqs", "para", "ver", "tel", "ext",
+    "tp", "gs", "ts", "ths", "bs", "stt"
 )
 
 private val CAPITALIZED_TITLE_PREFIXES = setOf(
     "rev", "fr", "br", "hon", "pres", "gov", "sen", "rep", "amb",
-    "gen", "lt", "col", "maj", "det", "herr", "frau"
+    "gen", "lt", "col", "maj", "det", "herr", "frau",
+    "q", "p"
 )
 
 private val PROPER_NOUN_PREFIXES = setOf("st", "mt", "ft")
 
 private val NUMBER_PREFIXES = setOf(
-    "no", "nos", "p", "fig", "figs", "art", "sec", "par", "pt", "ex", "ref", "refs", "op"
+    "no", "nos", "p", "q", "fig", "figs", "art", "sec", "par", "pt", "ex", "ref", "refs", "op"
 )
 
 private val CAPITALIZED_MONTH_DAY_PREFIXES = setOf(
@@ -35,11 +37,12 @@ private val CONTINUATION_ABBREVIATIONS = setOf(
     "min", "max", "avg", "dept", "div", "univ", "assoc",
     "ave", "blvd", "rd", "ln", "ct", "pl", "sq", "hwy", "pkwy", "ste", "apt", "bldg", "fl", "rm", "dist", "twp",
     "oz", "lb", "lbs", "yd", "mi", "km", "cm", "mm", "kg", "mg", "ml", "hr", "hrs", "secs",
-    "eg", "ie", "nb", "ps", "pps", "ibid", "trans", "misc"
+    "eg", "ie", "nb", "ps", "pps", "ibid", "trans", "misc",
+    "vv"
 )
 
 private val ALWAYS_CONTINUING_DOTTED = setOf(
-    "e.g.", "i.e.", "n.b.", "p.s.", "p.p.s."
+    "e.g.", "i.e.", "n.b.", "p.s.", "p.p.s.", "v.v.", "tp.hcm"
 )
 
 private val ENTITY_PREFIX_DOTTED = setOf(
@@ -117,7 +120,8 @@ private fun sentenceEnd(text: String, start: Int): Int {
 
 private fun shouldKeepAcrossBreak(text: String, termStart: Int, termEnd: Int, after: Int): Boolean {
     val singlePeriod = termEnd == termStart + 1 && text[termStart] == '.' && after == termEnd
-    val isEllipsis = isEllipsisRun(text, termStart, termEnd) && after == termEnd
+    val isEllipsis = isEllipsisRun(text, termStart, termEnd) &&
+        (after == termEnd || (termEnd until after).all { text[it] in CLOSERS })
     return when {
         singlePeriod -> isNonSentencePeriod(text, termStart)
         isEllipsis -> {
@@ -184,6 +188,8 @@ private fun isNonSentenceSingleLetter(
     nextWord: String
 ): Boolean = when {
     ch == 'v' && nextChar.isUpperCase() -> true
+    (ch == 'Q' || ch == 'P') && (nextChar.isDigit() || nextChar.isUpperCase()) -> true
+    (ch == 'q' || ch == 'p') && nextChar.isDigit() -> true
     ch !in 'A'..'Z' -> false
     ch == 'I' -> hasFollowingSurname(text, nextIndex) &&
         (isInitialAt(text, nextIndex) || isMiddleInitialI(text, tokenStart))

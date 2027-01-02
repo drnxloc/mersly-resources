@@ -11,13 +11,12 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 /**
- * End-to-end real ONNX synthesis check against downloaded `models-v7` zip archives.
- * Skipped automatically unless `MERSLY_TEST_MODELS_DIR` points to a folder containing
- * `korva-vi.zip`, `supertonic-3.zip`, and `vifasttts-vi.zip`.
+ * End-to-end real ONNX synthesis check against downloaded `models-v8` zip archives.
+ * Skipped automatically unless `MERSLY_TEST_MODELS_DIR` points to a folder containing `korva-vi.zip`.
  */
 class RealModelSynthesisTest {
     @Test
-    fun `synthesizes real finite non-silent audio for korva-vi, supertonic-3, and vifasttts-vi`() = runTest {
+    fun `synthesizes real finite non-silent audio for korva-vi`() = runTest {
         val modelsDir = System.getenv("MERSLY_TEST_MODELS_DIR")?.takeIf { it.isNotBlank() }?.let(::File) ?: return@runTest
         if (!modelsDir.isDirectory) return@runTest
 
@@ -25,7 +24,6 @@ class RealModelSynthesisTest {
         val registry = TtsRunnerRegistry()
         val tempRoot = java.nio.file.Files.createTempDirectory("mersly-tts-real-").toFile()
         try {
-            // 1. korva-vi (Supertonic architecture, Vietnamese + English code-switching)
             val korvaDir = unzipPack(File(modelsDir, "korva-vi.zip"), File(tempRoot, "korva-vi"))
             val korva = assertNotNull(registry.open("supertonic", "korva-vi", korvaDir.absolutePath, runtime))
             try {
@@ -37,29 +35,6 @@ class RealModelSynthesisTest {
                 assertValidAudio("korva-vi (en)", enWav, minSamples = 10_000)
             } finally {
                 korva.close()
-            }
-
-            // 2. supertonic-3 (Supertonic architecture, 31 languages)
-            val st3Dir = unzipPack(File(modelsDir, "supertonic-3.zip"), File(tempRoot, "supertonic-3"))
-            val st3 = assertNotNull(registry.open("supertonic", "supertonic-3", st3Dir.absolutePath, runtime))
-            try {
-                assertEquals(44100, st3.sampleRate)
-                assertEquals(10, st3.speakers.size)
-                val enWav = st3.synthesize("Hello from Supertonic three.", "F1", "en")
-                assertValidAudio("supertonic-3 (en)", enWav, minSamples = 10_000)
-            } finally {
-                st3.close()
-            }
-
-            // 3. vifasttts-vi (ViFastTts Vietnamese syllable acoustic + Vocos iSTFT)
-            val vfDir = unzipPack(File(modelsDir, "vifasttts-vi.zip"), File(tempRoot, "vifasttts-vi"))
-            val vf = assertNotNull(registry.open("vifasttts", "vifasttts-vi", vfDir.absolutePath, runtime))
-            try {
-                assertEquals(24000, vf.sampleRate)
-                val viWav = vf.synthesize("Xin chào mọi người, hôm nay là ngày đẹp trời.", vf.speakers.first(), "vi")
-                assertValidAudio("vifasttts-vi (vi)", viWav, minSamples = 8_000)
-            } finally {
-                vf.close()
             }
         } finally {
             tempRoot.deleteRecursively()

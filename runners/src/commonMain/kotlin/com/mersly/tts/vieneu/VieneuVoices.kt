@@ -1,5 +1,6 @@
 package com.mersly.tts.vieneu
 
+import com.mersly.tts.VietnameseVoiceNames
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.float
 import kotlinx.serialization.json.jsonArray
@@ -30,7 +31,7 @@ class VieneuVoices(val names: List<String>, private val voices: Map<String, Vien
             require(presets.isNotEmpty()) { "no preset voices" }
             val wanted = root["default_voice"]?.jsonPrimitive?.content ?: DEFAULT_NAME
             val first = if (wanted in presets) wanted else presets.keys.first()
-            return listOf(first) + presets.keys.filter { it != first }
+            return (listOf(first) + presets.keys.filter { it != first }).map { VietnameseVoiceNames.normalize(it) }
         }
 
         fun parse(json: String): VieneuVoices {
@@ -47,7 +48,15 @@ class VieneuVoices(val names: List<String>, private val voices: Map<String, Vien
             require(voices.isNotEmpty()) { "no preset voices" }
             val wanted = root["default_voice"]?.jsonPrimitive?.content ?: DEFAULT_NAME
             val first = if (wanted in voices) wanted else voices.keys.first()
-            return VieneuVoices(listOf(first) + voices.keys.filter { it != first }, voices)
+            val normalizedVoices = LinkedHashMap<String, VieneuVoice>(voices.size)
+            val orderedNames = ArrayList<String>(voices.size)
+            for (raw in listOf(first) + voices.keys.filter { it != first }) {
+                val display = VietnameseVoiceNames.normalize(raw)
+                normalizedVoices[display] = voices.getValue(raw)
+                if (raw !in normalizedVoices) normalizedVoices[raw] = voices.getValue(raw)
+                orderedNames += display
+            }
+            return VieneuVoices(orderedNames, normalizedVoices)
         }
     }
 }

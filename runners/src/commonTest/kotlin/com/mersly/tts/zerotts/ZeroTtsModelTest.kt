@@ -110,7 +110,7 @@ class ZeroTtsModelTest {
     @Test
     fun `the pack lists its voices and speaks at 48 kHz`() = runTest {
         val model = assertNotNull(open(FakeRuntime(eoaAt = 5)))
-        assertEquals(listOf("a", "b"), model.speakers)
+        assertEquals(listOf("A", "B"), model.speakers)
         assertEquals(48000, model.sampleRate)
     }
 
@@ -225,6 +225,19 @@ class ZeroTtsModelTest {
         assertEquals(2, runtime.calls.count { it.graph == "text_encoder" })
         assertEquals(2 * 5 * SAMPLES_PER_FRAME + 7200, samples.size)
         assertEquals(0f, samples[5 * SAMPLES_PER_FRAME + 100])
+    }
+
+    @Test
+    fun `reads display_name and preserves legacy slug lookup`() = runTest {
+        val files = pack.toMutableMap()
+        files["voices/index.json"] = """{"voices":[{"name":"maichi","display_name":"mai chi"},{"name":"b"}]}""".encodeToByteArray()
+        files["voices/maichi/voice.bin"] = bytes(voiceA)
+        val runtime = FakeRuntime(eoaAt = 5)
+        val model = assertNotNull(open(runtime, files = files))
+        assertEquals(listOf("Mai Chi", "B"), model.speakers)
+        val wav = model.synthesize("a.", "maichi")
+        assertTrue(wav.isNotEmpty())
+        assertEquals(0.25f, runtime.calls[1].inputs.getValue("external_embed").floats!![0])
     }
 
     @Test

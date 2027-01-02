@@ -106,7 +106,7 @@ class SupertonicModelTest {
             )
         )
         assertEquals(44100, model.sampleRate)
-        assertEquals(listOf("bao_kim", "quang_huy"), model.speakers)
+        assertEquals(listOf("Bảo Kim", "Quang Huy"), model.speakers)
 
         val wav = model.synthesize("Hello world", "bao_kim", "en")
         assertTrue(wav.isNotEmpty())

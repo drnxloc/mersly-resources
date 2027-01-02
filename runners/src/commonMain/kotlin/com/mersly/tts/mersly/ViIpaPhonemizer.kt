@@ -53,10 +53,15 @@ object ViIpaPhonemizer {
         nfc: (String) -> String = { it },
         skipNormalize: Boolean = false
     ): String {
+        val prepped = text
+            .replace("...", ",")
+            .replace("…", ",")
+            .replace('\u2014', ';')
+            .replace('\u2013', '-')
         val normalized = if (skipNormalize) {
-            nfc(text).lowercase()
+            nfc(prepped).lowercase()
         } else {
-            ViNormalizer(emptyMap(), nfc).normalize(nfc(text)).lowercase()
+            ViNormalizer(emptyMap(), nfc).normalize(nfc(prepped)).lowercase()
         }
         val out = StringBuilder(normalized.length * 2)
         val token = StringBuilder()

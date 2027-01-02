@@ -8,6 +8,7 @@ import com.mersly.tts.ModelSession
 import com.mersly.tts.Tensor
 import com.mersly.tts.VoiceModel
 import com.mersly.tts.PackFileReader
+import com.mersly.tts.VietnameseVoiceNames
 import com.mersly.tts.zerotts.ViNormalizer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.int
@@ -176,7 +177,13 @@ class KokoroModel private constructor(
                 if (!seenIds.add(opt.voiceId.lowercase())) return@mapNotNull null
                 val bin = opt.files.firstOrNull { it.endsWith(".bin", ignoreCase = true) } ?: return@mapNotNull null
                 val path = "${opt.directory.trimEnd('/')}/$bin"
-                VoiceEntry(id = opt.voiceId, name = opt.name, file = path, rows = 1, absolute = true)
+                VoiceEntry(
+                    id = opt.voiceId,
+                    name = VietnameseVoiceNames.normalize(opt.name),
+                    file = path,
+                    rows = 1,
+                    absolute = true
+                )
             }
             return bundled + optionals
         }
@@ -186,7 +193,8 @@ class KokoroModel private constructor(
             return root["voices"]?.jsonArray.orEmpty().mapNotNull { el ->
                 val o = el.jsonObject
                 val id = o["id"]?.jsonPrimitive?.content ?: return@mapNotNull null
-                val name = o["name"]?.jsonPrimitive?.content ?: id
+                val rawName = o["name"]?.jsonPrimitive?.content ?: id
+                val name = VietnameseVoiceNames.normalize(rawName)
                 val file = o["file"]?.jsonPrimitive?.content ?: "voices/$id.bin"
                 val rows = o["rows"]?.jsonPrimitive?.int ?: 510
                 VoiceEntry(id, name, file, rows)

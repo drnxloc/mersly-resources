@@ -61,6 +61,8 @@ object KokoroViPhonemizer {
         nfc: (String) -> String = { it }
     ): String {
         val normalized = nfc(text)
+            .replace("...", "…")
+            .replace(" - ", " \u2014 ")
             .replace('\u2013', '\u2014')
             .lowercase()
 

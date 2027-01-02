@@ -3,6 +3,7 @@ package com.mersly.tts.zerotts
 import com.mersly.tts.ModelRuntime
 import com.mersly.tts.ModelSession
 import com.mersly.tts.PackFileReader
+import com.mersly.tts.VietnameseVoiceNames
 import com.mersly.tts.Tensor
 import com.mersly.tts.VoiceModel
 import kotlinx.serialization.json.Json
@@ -35,6 +36,7 @@ class ZeroTtsModel private constructor(
     private val graphs: Graphs,
     private val config: Config,
     private val voices: Map<String, FloatArray>,
+    private val legacyAliases: Map<String, String>,
     private val nullVoice: FloatArray,
     private val random: Random
 ) : VoiceModel {
@@ -61,11 +63,20 @@ class ZeroTtsModel private constructor(
 
     override val sampleRate: Int = config.sampleRate
     override val speakers: List<String> = voices.keys.toList()
+    private val voicesByAlias: Map<String, FloatArray> = buildMap {
+        putAll(voices)
+        for ((slug, display) in legacyAliases) {
+            voices[display]?.let { vec ->
+                put(slug, vec)
+                put(slug.lowercase(), vec)
+            }
+        }
+    }
 
     override fun close() = graphs.close()
 
     override suspend fun synthesize(text: String, speaker: String): FloatArray {
-        val voice = voices[speaker] ?: nullVoice
+        val voice = voicesByAlias[speaker] ?: voicesByAlias[speaker.lowercase()] ?: voices[speaker] ?: nullVoice
         val normalized = frontEnd.normalize(text)
         val segments = ZeroTtsChunker.chunk(ZeroTtsChunker.normalizePunctuation(normalized))
             .map { ZeroTtsChunker.cleanSegment(it) }
@@ -259,10 +270,15 @@ class ZeroTtsModel private constructor(
         private const val CFG_SCALE = 1.0f
         private val PREFIX_OUTPUTS = listOf("hidden", "new_packed_kv", "full_valid")
 
-        /** Lists voice names from `voices/index.json` without reading voice binaries or opening ONNX sessions. */
+        /** Lists accented voice display names from `voices/index.json` without opening ONNX sessions. */
         fun readSpeakerNames(reader: PackFileReader): List<String>? = try {
             val index = Json.parseToJsonElement(reader.read("voices/index.json").decodeToString()).jsonObject
-            index.getValue("voices").jsonArray.map { it.jsonObject.getValue("name").jsonPrimitive.content }
+            index.getValue("voices").jsonArray.map { elem ->
+                val obj = elem.jsonObject
+                val slug = obj.getValue("name").jsonPrimitive.content
+                val rawDisplay = obj["display_name"]?.jsonPrimitive?.content ?: slug
+                VietnameseVoiceNames.normalize(rawDisplay)
+            }
         } catch (_: Exception) {
             null
         }
@@ -289,7 +305,7 @@ class ZeroTtsModel private constructor(
                     ViNormalizer(abbreviations, nfc),
                     BpeTokenizer.parse(reader.read("tokenizer.json").decodeToString(), nfc)
                 )
-                val voices = readVoices(reader, config)
+                val (voices, aliases) = readVoices(reader, config, nfc)
                 val nullVoice = parseNpy(reader.read("null_voice_emb.npy"), config.voiceQueries * config.dModel)
                 suspend fun session(path: String) = runtime.open("$directory/$path").also { sessions.add(it) }
                 val graphs = Graphs(
@@ -298,7 +314,7 @@ class ZeroTtsModel private constructor(
                     session("onnx/local_frame_decode.onnx"),
                     session("onnx/codec/moss_audio_tokenizer_decode_full.onnx")
                 )
-                ZeroTtsModel(frontEnd, graphs, config, voices, nullVoice, random)
+                ZeroTtsModel(frontEnd, graphs, config, voices, aliases, nullVoice, random)
             } catch (cancelled: CancellationException) {
                 sessions.forEach { it.close() }
                 throw cancelled
@@ -323,11 +339,26 @@ class ZeroTtsModel private constructor(
         }
 
         // `voices/index.json` lists the voices; each `voices/<name>/voice.bin` is float32 little-endian (1, 10, 768).
-        private fun readVoices(reader: PackFileReader, config: Config): Map<String, FloatArray> {
+        private fun readVoices(
+            reader: PackFileReader,
+            config: Config,
+            nfc: (String) -> String
+        ): Pair<Map<String, FloatArray>, Map<String, String>> {
             val index = Json.parseToJsonElement(reader.read("voices/index.json").decodeToString()).jsonObject
-            val names = index.getValue("voices").jsonArray.map { it.jsonObject.getValue("name").jsonPrimitive.content }
+            val entries = index.getValue("voices").jsonArray.map { elem ->
+                val obj = elem.jsonObject
+                val slug = obj.getValue("name").jsonPrimitive.content
+                val rawDisplay = obj["display_name"]?.jsonPrimitive?.content ?: slug
+                slug to VietnameseVoiceNames.normalize(rawDisplay, nfc)
+            }
             val count = config.voiceQueries * config.dModel
-            return names.associateWith { floatsOf(reader.read("voices/$it/voice.bin"), count) }
+            val voices = LinkedHashMap<String, FloatArray>(entries.size)
+            val aliases = LinkedHashMap<String, String>(entries.size)
+            for ((slug, display) in entries) {
+                voices[display] = floatsOf(reader.read("voices/$slug/voice.bin"), count)
+                aliases[slug] = display
+            }
+            return voices to aliases
         }
 
         private fun floatsOf(bytes: ByteArray, count: Int, offset: Int = 0): FloatArray {

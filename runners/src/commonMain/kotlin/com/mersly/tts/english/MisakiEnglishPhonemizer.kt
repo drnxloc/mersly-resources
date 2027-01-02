@@ -17,7 +17,7 @@ class MisakiEnglishPhonemizer private constructor(
 ) {
     /** Converts English [text] into Misaki phonemes matching Kokoro-82M v1.0 `tokenizer.json`. */
     fun toKokoroPhonemes(text: String): String {
-        val normalized = EnglishTextNormalizer.normalize(text)
+        val normalized = EnglishTextNormalizer.normalize(text, preservePausePunct = true)
         if (normalized.isEmpty()) return ""
 
         val tokens = tokenize(normalized)
@@ -449,7 +449,7 @@ class MisakiEnglishPhonemizer private constructor(
     }
 
     companion object {
-        private val KEEP_PUNCT = setOf(',', '.', '!', '?', ';', ':')
+        val KEEP_PUNCT = setOf(',', '.', '!', '?', ';', ':', '…', '—')
         private val VOWELS = setOf('a', 'e', 'i', 'o', 'u', 'y')
         private val SOFT_FOLLOWERS = setOf('e', 'i', 'y')
         private val COLLAPSIBLE_CONSONANTS = setOf('b', 'd', 'f', 'l', 'm', 'n', 'p', 'r', 's', 't', 'z')

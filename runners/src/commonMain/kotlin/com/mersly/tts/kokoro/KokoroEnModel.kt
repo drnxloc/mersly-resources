@@ -6,7 +6,10 @@ import com.mersly.tts.ModelRuntime
 import com.mersly.tts.ModelSession
 import com.mersly.tts.Tensor
 import com.mersly.tts.VoiceModel
+import com.mersly.tts.english.EnglishPhonemeProfile
+import com.mersly.tts.english.EnglishPhonemizer
 import com.mersly.tts.english.MisakiEnglishPhonemizer
+import com.mersly.tts.english.NoEnglishPhonemizer
 import com.mersly.tts.PackFileReader
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.int
@@ -25,7 +28,8 @@ class KokoroEnModel private constructor(
     private val session: ModelSession,
     private val reader: PackFileReader,
     private val voices: List<VoiceEntry>,
-    private val vocab: Map<String, Int>
+    private val vocab: Map<String, Int>,
+    private val englishPhonemizer: EnglishPhonemizer = NoEnglishPhonemizer
 ) : VoiceModel {
 
     data class VoiceEntry(val id: String, val name: String, val file: String, val british: Boolean)
@@ -44,11 +48,10 @@ class KokoroEnModel private constructor(
         val styleTable = styleCache.getOrPut(entry.id) { KokoroModel.readFloat32Le(reader.read(entry.file)) }
         val rows = styleTable.size / STYLE_DIM
         if (rows <= 0) return FloatArray(0)
-        val phonemizer = phonemizerFor(entry.british)
         val chunks = splitSentences(cleaned)
         if (chunks.isEmpty()) return FloatArray(0)
         val parts = chunks.mapNotNull { chunk ->
-            synthesizeChunk(chunk, phonemizer, styleTable, rows).takeIf { it.isNotEmpty() }
+            synthesizeChunk(chunk, entry.british, styleTable, rows).takeIf { it.isNotEmpty() }
         }
         if (parts.isEmpty()) return FloatArray(0)
         val gap = (GAP_SECONDS * SAMPLE_RATE).toInt()
@@ -72,13 +75,21 @@ class KokoroEnModel private constructor(
         runCatching { MisakiEnglishPhonemizer.parse(reader.read(primary).decodeToString()) }
             .getOrElse { MisakiEnglishPhonemizer.parse(reader.read(fallback).decodeToString()) }
 
+    private fun phonemize(text: String, british: Boolean): String {
+        if (englishPhonemizer.available()) {
+            val native = englishPhonemizer.phonemize(text, british, EnglishPhonemeProfile.Kokoro)
+            if (!native.isNullOrBlank()) return native
+        }
+        return phonemizerFor(british).toKokoroPhonemes(text)
+    }
+
     private suspend fun synthesizeChunk(
         text: String,
-        phonemizer: MisakiEnglishPhonemizer,
+        british: Boolean,
         styleTable: FloatArray,
         rows: Int
     ): FloatArray {
-        val ipa = phonemizer.toKokoroPhonemes(text)
+        val ipa = phonemize(text, british)
         val tokenIds = ipa.mapNotNull { ch -> vocab[ch.toString()] }.take(MAX_TOKENS)
         if (tokenIds.isEmpty()) return FloatArray(0)
         val inputIds = LongArray(tokenIds.size + 2)
@@ -121,7 +132,8 @@ class KokoroEnModel private constructor(
         suspend fun open(
             directory: String,
             runtime: ModelRuntime,
-            reader: PackFileReader = DirectoryPackFileReader(directory)
+            reader: PackFileReader = DirectoryPackFileReader(directory),
+            englishPhonemizer: EnglishPhonemizer = NoEnglishPhonemizer
         ): KokoroEnModel? {
             if (!runtime.available()) return null
             var openedSession: ModelSession? = null
@@ -132,7 +144,7 @@ class KokoroEnModel private constructor(
                 val vocab = parseTokenizerVocab(reader.read(TOKENIZER_FILE).decodeToString())
                 if (vocab.isEmpty()) return null
                 openedSession = runtime.open(modelPath)
-                KokoroEnModel(openedSession, reader, voices, vocab)
+                KokoroEnModel(openedSession, reader, voices, vocab, englishPhonemizer)
             } catch (cancelled: CancellationException) {
                 openedSession?.close()
                 throw cancelled

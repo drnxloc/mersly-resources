@@ -107,16 +107,21 @@ object EnglishTextNormalizer {
     private val SPACE_BEFORE_PUNCT_RE = Regex("""\s+([,.!?;:])""")
 
     /** Normalizes English prose [text] into spoken word forms suitable for [MisakiEnglishPhonemizer]. */
-    fun normalize(text: String): String {
+    fun normalize(text: String, preservePausePunct: Boolean = false): String {
         if (text.isBlank()) return ""
         var s = text
             .replace('\u2018', '\'')
             .replace('\u2019', '\'')
             .replace('\u201C', '"')
             .replace('\u201D', '"')
-            .replace("\u2026", "...")
-            .replace("\u2014", ", ")
-            .replace("\u2013", ", ")
+        s = if (preservePausePunct) {
+            s.replace("...", "…")
+                .replace('\u2013', '\u2014')
+        } else {
+            s.replace("\u2026", "...")
+                .replace("\u2014", ", ")
+                .replace("\u2013", ", ")
+        }
 
         s = STANDALONE_AMP_RE.replace(s, " and ")
 
